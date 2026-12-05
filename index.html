@@ -193,12 +193,18 @@
           <form id="renewalForm" class="space-y-7">
             <div>
               <label for="customerLogin" class="mb-2 block text-sm font-bold text-gray-200">Usuário / Login ou WhatsApp cadastrado</label>
-              <div class="relative">
-                <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gold"></i>
-                <input id="customerLogin" name="customerLogin" type="text" required minlength="3" autocomplete="username"
-                  placeholder="Digite seu usuário ou número com DDD"
-                  class="w-full rounded-xl border border-white/15 bg-black/40 py-4 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-gold" />
+                            <div class="flex gap-2">
+                <div class="relative flex-1">
+                  <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gold"></i>
+                  <input id="customerLogin" name="customerLogin" type="text" required minlength="3" autocomplete="username"
+                    placeholder="Digite seu usuário ou WhatsApp"
+                    class="w-full rounded-xl border border-white/15 bg-black/40 py-4 pl-11 pr-3 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-gold" />
+                </div>
+                <button type="button" onclick="btnVerificarAcesso()" class="gold-button rounded-xl px-4 py-4 text-xs font-black sm:px-6">
+                  <i class="fa-solid fa-magnifying-glass mr-1"></i> Buscar
+                </button>
               </div>
+
               <p id="customerMessage" class="mt-2 hidden text-xs text-amber-300"></p>
             </div>
             <div>
@@ -508,6 +514,22 @@
       }
     }
     customerInput.addEventListener('input', verificarClienteInput);
+    function btnVerificarAcesso() {
+      customerInput.blur();
+      const val = customerInput.value.trim();
+      if (val.length < 3) {
+        customerMessage.className = 'mt-2 text-xs text-red-400 font-bold';
+        customerMessage.textContent = 'Digite seu usuário ou WhatsApp para buscar.';
+        customerMessage.classList.remove('hidden');
+        return;
+      }
+      verificarClienteInput();
+      if (customerMessage.classList.contains('hidden')) {
+        customerMessage.className = 'mt-2 text-xs text-red-400 font-bold';
+        customerMessage.textContent = 'Acesso não encontrado no cadastro. Verifique o login ou chame no WhatsApp.';
+        customerMessage.classList.remove('hidden');
+      }
+    }
 
     async function buscarCliente(identificador) {
       const value = String(identificador || '').trim();
