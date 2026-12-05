@@ -7,8 +7,12 @@
   <meta name="description" content="DadoStreaming — entretenimento para assistir na TV, celular e computador." />
   <title>DadoStreaming | Seu entretenimento em um só lugar</title>
 
-  <script src="https://tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cloudflare.com" />
+    <script>
+    document.write('<scr' + 'ipt src="https://cdn.' + 'tailwindcss.com"></scr' + 'ipt>');
+            document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.' + 'net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />');
+
+
+  </script>
 
   <script>
     tailwind.config = {
@@ -434,7 +438,8 @@
           'Authorization': `Bearer ${SUPA_KEY}`
         },
         body: JSON.stringify({
-          cliente,
+                    cliente: cliente.login,
+
           valor: plano.price,
           meses: plano.months
         })
