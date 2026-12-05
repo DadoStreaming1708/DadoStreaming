@@ -92,102 +92,86 @@
   </style>
 </head>
 
-<body class="overflow-x-hidden">
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 border-b border-white/10 glass">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-      <a href="#inicio" class="flex items-center gap-2">
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-gold text-black shadow-gold">
-          <i class="fa-solid fa-play text-lg"></i>
+<body class="overflow-x-hidden antialiased selection:bg-gold selection:text-black">
+  <header class="sticky top-0 z-40 border-b border-white/[0.07] glass">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#inicio" class="group flex items-center gap-2.5 select-none">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-yellow-300 via-yellow-400 to-amber-600 text-black shadow-gold">
+          <i class="fa-solid fa-play text-base"></i>
         </span>
-        <span class="text-lg font-black tracking-tight sm:text-xl">Dado<span class="gold-text">Streaming</span></span>
+        <div class="flex flex-col">
+          <span class="text-lg font-black tracking-tight leading-none sm:text-xl">Dado<span class="gold-text">Streaming</span></span>
+          <span class="text-[10px] font-medium tracking-widest text-zinc-500 uppercase mt-0.5">Entretenimento</span>
+        </div>
       </a>
-
-      <nav class="hidden items-center gap-7 text-sm font-medium text-gray-300 md:flex">
-        <a class="hover:text-gold" href="#conteudos">Conteúdos</a>
-        <a class="hover:text-gold" href="#dispositivos">Dispositivos</a>
-        <a class="hover:text-gold" href="#faq">Dúvidas</a>
+      <nav class="hidden items-center gap-8 text-sm font-medium text-zinc-400 md:flex">
+        <a class="transition hover:text-white" href="#inicio">Início</a>
+        <a class="transition hover:text-white" href="#renovacao">Renovar Acesso</a>
       </nav>
-
-      <div class="flex items-center gap-2">
-        <a href="#renovacao" class="hidden rounded-full border border-gold/60 px-4 py-2 text-xs font-bold text-gold transition hover:bg-gold hover:text-black sm:inline-flex">
-          Renovar Acesso
-        </a>
-                <a href="https://wa.me/5582987075016"
-
-           target="_blank" rel="noopener noreferrer"
-           class="gold-button rounded-full px-4 py-2.5 text-xs font-extrabold sm:px-5">
-          Teste Grátis
+      <div class="flex items-center gap-2.5">
+        <a href="#renovacao" class="hidden rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-bold text-zinc-200 transition hover:border-gold/50 hover:text-gold sm:inline-flex">Renovar Acesso</a>
+        <a href="https://wa.me/5582987075016" target="_blank" rel="noopener noreferrer" class="gold-button inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold sm:px-5">
+          <i class="fa-brands fa-whatsapp text-sm"></i> Teste Grátis
         </a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
     <section id="inicio" class="hero-bg relative overflow-hidden">
-      <div class="absolute -right-24 top-10 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl"></div>
-      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8 lg:py-28">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8 lg:py-24">
         <div>
-          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-gold">
-            <span class="h-2 w-2 animate-pulse rounded-full bg-gold"></span>
-            Entretenimento onde você estiver
+          <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-gold/25 bg-gold/[0.07] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-gold">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-gold"></span> Plataforma Oficial • Ativação Imediata
           </div>
-          <h1 class="max-w-3xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-            A SUA TV COMPLETA NO SEU <span class="gold-text">CELULAR, TV E PC!</span>
+          <h1 class="max-w-2xl text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            A SUA TV COMPLETA NO <span class="gold-text">CELULAR, TV E PC!</span>
           </h1>
-          <p class="mt-6 max-w-xl text-base leading-7 text-gray-300 sm:text-lg">
+          <p class="mt-5 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
             Filmes, séries, canais abertos, fechados e esportes ao vivo em uma experiência prática para os seus dispositivos.
           </p>
-          <div class="mt-8 flex flex-wrap items-end gap-3">
-            <span class="text-4xl font-black gold-text sm:text-5xl">R$ 25,00</span>
-            <span class="pb-1 text-sm text-gray-400">/ mês no plano mensal</span>
+          <div class="mt-8 inline-flex items-baseline gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-5 py-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">A partir de</span>
+            <span class="text-3xl font-black gold-text sm:text-4xl">R$ 25,00</span>
+            <span class="text-xs text-zinc-500">/ mês no plano mensal</span>
           </div>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#renovacao" class="gold-button inline-flex items-center justify-center gap-3 rounded-xl px-6 py-4 text-sm font-black">
-              <i class="fa-solid fa-rotate"></i> RENOVAR MEU ACESSO AGORA
+            <a href="#renovacao" class="gold-button inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-4 text-sm font-extrabold">
+              <i class="fa-solid fa-bolt"></i> RENOVAR MEU ACESSO AGORA
             </a>
-            <a href="https://wa.me."
-               target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-white/5 px-6 py-4 text-sm font-black text-white transition hover:border-gold/60 hover:text-gold">
-              <i class="fa-brands fa-whatsapp text-lg"></i> SOLICITAR TESTE GRÁTIS
+            <a href="https://wa.me/5582987075016" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-6 py-4 text-sm font-bold text-zinc-200 transition hover:border-gold/40 hover:text-white">
+              <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i> SOLICITAR TESTE GRÁTIS
             </a>
-          </div>
-          <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs text-gray-400">
-            <span><i class="fa-solid fa-check text-gold"></i> Atendimento pelo WhatsApp</span>
-            <span><i class="fa-solid fa-check text-gold"></i> Vários dispositivos compatíveis</span>
           </div>
         </div>
 
         <div class="relative mx-auto w-full max-w-lg">
-          <div class="absolute inset-5 rounded-[2rem] bg-amber-500/20 blur-3xl"></div>
-          <div class="relative overflow-hidden rounded-[2rem] border border-gold/30 bg-[#17130c] p-3 shadow-gold">
-            <div class="rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-[#292015] via-[#111] to-black p-6 sm:p-8">
+          <div class="relative overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#121215]/90 p-3 shadow-2xl">
+            <div class="rounded-[1.5rem] border border-white/[0.06] bg-gradient-to-br from-[#191815] via-[#101012] to-[#09090b] p-6 sm:p-8">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-[.22em] text-gold">DadoStreaming</span>
-                <span class="rounded-full border border-green-400/30 bg-green-400/10 px-3 py-1 text-[10px] font-bold text-green-300">ENTRETENIMENTO</span>
+                <span class="text-xs font-black uppercase tracking-[.2em] text-zinc-300">DadoStreaming</span>
+                <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[10px] font-bold text-emerald-300">ONLINE 24H</span>
               </div>
-              <div class="my-12 text-center">
-                <div class="mx-auto grid h-24 w-24 place-items-center rounded-3xl border border-gold/40 bg-gold/10 text-5xl text-gold shadow-gold">
+              <div class="my-10 text-center">
+                <div class="mx-auto grid h-20 w-20 place-items-center rounded-2xl border border-gold/30 bg-gold/10 text-4xl text-gold shadow-gold">
                   <i class="fa-solid fa-play"></i>
                 </div>
-                <p class="mt-7 text-2xl font-black">Sua diversão, <span class="gold-text">do seu jeito.</span></p>
-                <p class="mt-2 text-sm text-gray-400">Assista em telas compatíveis com o serviço.</p>
+                <p class="mt-6 text-2xl font-black tracking-tight text-white">Sua diversão, <span class="gold-text">do seu jeito.</span></p>
+                <p class="mt-2 text-sm text-zinc-400">Assista em telas compatíveis com alta estabilidade.</p>
               </div>
-              <div class="grid grid-cols-3 gap-2">
-                <div class="rounded-xl border border-white/10 bg-white/5 p-3 text-center"><i class="fa-solid fa-tv text-xl text-gold"></i><p class="mt-2 text-[10px] text-gray-300">Smart TV</p></div>
-                <div class="rounded-xl border border-white/10 bg-white/5 p-3 text-center"><i class="fa-solid fa-mobile-screen text-xl text-gold"></i><p class="mt-2 text-[10px] text-gray-300">Celular</p></div>
-                <div class="rounded-xl border border-white/10 bg-white/5 p-3 text-center"><i class="fa-solid fa-laptop text-xl text-gold"></i><p class="mt-2 text-[10px] text-gray-300">Computador</p></div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3.5 text-center"><i class="fa-solid fa-tv text-lg text-gold"></i><p class="mt-2 text-[11px] font-semibold text-zinc-300">Smart TV</p></div>
+                <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3.5 text-center"><i class="fa-solid fa-mobile-screen text-lg text-gold"></i><p class="mt-2 text-[11px] font-semibold text-zinc-300">Celular</p></div>
+                <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3.5 text-center"><i class="fa-solid fa-laptop text-lg text-gold"></i><p class="mt-2 text-[11px] font-semibold text-zinc-300">Computador</p></div>
               </div>
             </div>
           </div>
-          <div class="absolute -bottom-5 -left-3 rounded-2xl border border-gold/30 bg-[#171717] px-5 py-3 shadow-xl sm:-left-8">
-            <p class="text-[10px] uppercase tracking-widest text-gray-400">Planos a partir de</p>
-            <p class="text-xl font-black gold-text">R$ 25/mês</p>
-          </div>
+          <div class="hidden"><p class="text-lg font-black gold-text">R$ 25/mês</p></div>
         </div>
       </div>
     </section>
+
+                
 
     <!-- RENOVAÇÃO -->
     <section id="renovacao" class="scroll-mt-24 bg-[#0d0d0d] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
