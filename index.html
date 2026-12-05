@@ -341,7 +341,11 @@
               <option value="vip">Cliente Antigo VIP (R$ 20,00/mês)</option>
             </select>
           </div>
-          <button type="button" onclick="salvarClienteAdm()" class="gold-button mt-4 w-full rounded-xl py-3 text-xs font-black sm:w-auto sm:px-6">SALVAR CLIENTE</button>
+          <button type="button" onclick="salvarClienteAdm()" class="gold-button mt-4 w-full rounded-xl py-3 text-xs font-black sm:w-auto sm:px-6">SALVAR CLIENTE</button>            <button type="button" id="btnImportWarez" onclick="importarClientesWarez()"
+              class="mt-2 w-full rounded-xl border border-gold/50 bg-gold/10 py-3 text-xs font-black text-gold transition hover:bg-gold hover:text-black sm:w-auto sm:px-6 sm:ml-2">
+              <i class="fa-solid fa-cloud-arrow-down mr-1"></i> IMPORTAR TODOS DO WAREZ
+            </button>
+
         </div>
 
         <div class="flex flex-wrap gap-2">
@@ -936,6 +940,28 @@
             </div>
           </div>`;
       }).join('');
+    }
+    async function importarClientesWarez() {
+      const btn = document.getElementById('btnImportWarez');
+      const txtOrig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Puxando clientes do Warez...';
+      try {
+        const res = await fetch(`${SUPA_URL}/functions/v1/pix`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${SUPA_KEY}` },
+          body: JSON.stringify({ action: 'import_warez' })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Falha ao importar');
+        alert(`Concluído! ${data.importados} novos clientes importados (de ${data.totalWarez} encontrados no Warez).`);
+        await carregarNuvem();
+      } catch (e) {
+        alert('Erro: ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = txtOrig;
+      }
     }
 
     document.getElementById('currentYear').textContent = new Date().getFullYear();
