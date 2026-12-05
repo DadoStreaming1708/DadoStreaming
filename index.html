@@ -7,10 +7,8 @@
   <meta name="description" content="DadoStreaming — entretenimento para assistir na TV, celular e computador." />
   <title>DadoStreaming | Seu entretenimento em um só lugar</title>
 
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cloudflare.com" />
 
   <script>
     tailwind.config = {
@@ -53,7 +51,6 @@
       filter: brightness(1.08);
       box-shadow: 0 10px 28px rgba(245, 158, 11, .2);
     }
-    .outline-gold { border: 1px solid rgba(255, 215, 0, .55); }
     .hero-bg {
       background:
         radial-gradient(ellipse at 80% 20%, rgba(245,158,11,.15), transparent 38%),
@@ -77,28 +74,10 @@
     .plan-option .plan-box:hover { transform: translateY(-2px); }
     .modal-backdrop { background: rgba(0,0,0,.82); backdrop-filter: blur(7px); }
     .qr-placeholder {
-      background:
-        repeating-conic-gradient(#111 0% 25%, #fff 0% 50%) 0 0 / 14px 14px;
+      background: repeating-conic-gradient(#111 0% 25%, #fff 0% 50%) 0 0 / 14px 14px;
       position: relative;
     }
-    .qr-placeholder::after {
-      content: "DEMO";
-      position: absolute;
-      inset: 35% 20%;
-      display: grid;
-      place-items: center;
-      background: #fff;
-      color: #111;
-      font-weight: 900;
-      font-size: 13px;
-      letter-spacing: 2px;
-      transform: rotate(-12deg);
-      border: 2px solid #111;
-    }
     .whatsapp-float { box-shadow: 0 8px 30px rgba(37,211,102,.28); }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
   </style>
 </head>
 
@@ -106,14 +85,14 @@
   <!-- HEADER -->
   <header class="sticky top-0 z-40 border-b border-white/10 glass">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-      <a href="#inicio" class="flex items-center gap-2" aria-label="DadoStreaming - início">
+      <a href="#inicio" class="flex items-center gap-2">
         <span class="grid h-10 w-10 place-items-center rounded-xl bg-gold text-black shadow-gold">
           <i class="fa-solid fa-play text-lg"></i>
         </span>
         <span class="text-lg font-black tracking-tight sm:text-xl">Dado<span class="gold-text">Streaming</span></span>
       </a>
 
-      <nav class="hidden items-center gap-7 text-sm font-medium text-gray-300 md:flex" aria-label="Navegação principal">
+      <nav class="hidden items-center gap-7 text-sm font-medium text-gray-300 md:flex">
         <a class="hover:text-gold" href="#conteudos">Conteúdos</a>
         <a class="hover:text-gold" href="#dispositivos">Dispositivos</a>
         <a class="hover:text-gold" href="#faq">Dúvidas</a>
@@ -123,7 +102,7 @@
         <a href="#renovacao" class="hidden rounded-full border border-gold/60 px-4 py-2 text-xs font-bold text-gold transition hover:bg-gold hover:text-black sm:inline-flex">
           Renovar Acesso
         </a>
-        <a href="https://wa.me/5582987075016?text=Ol%C3%A1%21%20Quero%20solicitar%20um%20teste%20gr%C3%A1tis%20da%20DadoStreaming."
+        <a href="https://wa.me."
            target="_blank" rel="noopener noreferrer"
            class="gold-button rounded-full px-4 py-2.5 text-xs font-extrabold sm:px-5">
           Teste Grátis
@@ -156,7 +135,7 @@
             <a href="#renovacao" class="gold-button inline-flex items-center justify-center gap-3 rounded-xl px-6 py-4 text-sm font-black">
               <i class="fa-solid fa-rotate"></i> RENOVAR MEU ACESSO AGORA
             </a>
-            <a href="https://wa.me/5582987075016?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20DadoStreaming%20e%20quero%20solicitar%20um%20teste%20gr%C3%A1tis."
+            <a href="https://wa.me."
                target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-white/5 px-6 py-4 text-sm font-black text-white transition hover:border-gold/60 hover:text-gold">
               <i class="fa-brands fa-whatsapp text-lg"></i> SOLICITAR TESTE GRÁTIS
@@ -204,122 +183,638 @@
         <div class="mb-9 text-center">
           <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Área do assinante</span>
           <h2 class="mt-3 text-3xl font-black sm:text-4xl">Renove seu <span class="gold-text">acesso</span></h2>
-          <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-gray-400">Informe seus dados, escolha o período e siga as instruções para concluir sua renovação.</p>
-        </div>
+  <div class="bg-black pb-6 text-center">
+    <button type="button" onclick="abrirLoginAdm()" class="text-[11px] text-gray-600 underline transition hover:text-gold">Área Restrita (ADM)</button>
+  </div>
 
-        <div class="rounded-3xl border border-gold/50 bg-gradient-to-b from-[#1b1913] to-[#111] p-5 shadow-gold sm:p-9">
-          <form id="renewalForm" class="space-y-7">
-            <div>
-              <label for="customerLogin" class="mb-2 block text-sm font-bold text-gray-200">Usuário / Login ou WhatsApp cadastrado</label>
-              <div class="relative">
-                <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gold"></i>
-                <input id="customerLogin" name="customerLogin" type="text" required minlength="3" autocomplete="username"
-                  placeholder="Digite seu usuário ou número com DDD"
-                  class="w-full rounded-xl border border-white/15 bg-black/40 py-4 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-gold" />
-              </div>
-              <p id="customerMessage" class="mt-2 hidden text-xs text-amber-300"></p>
-            </div>
-
-            <div>
-              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-sm font-bold text-gray-200">Escolha seu plano</h3>
-                <span class="text-xs text-gray-500">Selecione uma opção</span>
-              </div>
-              <div class="grid gap-3 sm:grid-cols-3">
-                <label class="plan-option relative cursor-pointer">
-                  <input type="radio" name="plan" value="1" data-price="25.00" data-label="1 Mês" checked />
-                  <span class="plan-box block h-full rounded-2xl border border-white/15 bg-black/25 p-4">
-                    <span class="block text-xs text-gray-400">PLANO MENSAL</span>
-                    <span class="mt-2 block text-2xl font-black">R$ 25<span class="text-sm">,00</span></span>
-                    <span class="mt-1 block text-xs text-gray-500">1 mês de acesso</span>
-                    <span class="mt-3 block text-[11px] font-semibold text-gold">1 Tela simultânea • Qualidade HD/4K</span>
-                  </span>
-                </label>
-                <label class="plan-option relative cursor-pointer">
-                  <input type="radio" name="plan" value="3" data-price="70.00" data-label="3 Meses" />
-                  <span class="plan-box relative block h-full rounded-2xl border border-white/15 bg-black/25 p-4">
-                    <span class="absolute -top-2 right-3 rounded-full bg-gold px-2 py-1 text-[9px] font-black uppercase text-black">Mais vendido</span>
-                    <span class="block text-xs text-gray-400">PLANO TRIMESTRAL</span>
-                    <span class="mt-2 block text-2xl font-black">R$ 70<span class="text-sm">,00</span></span>
-                    <span class="mt-1 block text-xs text-gray-500">3 meses de acesso</span>
-                    <span class="mt-3 block text-[11px] font-semibold text-gold">1 Tela simultânea • Qualidade HD/4K</span>
-                  </span>
-                </label>
-                <label class="plan-option relative cursor-pointer">
-                  <input type="radio" name="plan" value="6" data-price="130.00" data-label="6 Meses" />
-                  <span class="plan-box block h-full rounded-2xl border border-white/15 bg-black/25 p-4">
-                    <span class="block text-xs text-gray-400">PLANO SEMESTRAL</span>
-                    <span class="mt-2 block text-2xl font-black">R$ 130<span class="text-sm">,00</span></span>
-                    <span class="mt-1 block text-xs text-gray-500">6 meses de acesso</span>
-                    <span class="mt-3 block text-[11px] font-semibold text-gold">1 Tela simultânea • Qualidade HD/4K</span>
-                  </span>
-                </label>
-              </div>
-            </div>
-
-            <div class="flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p class="text-xs text-gray-500">Total selecionado</p>
-                <p id="selectedPrice" class="text-3xl font-black gold-text">R$ 25,00</p>
-              </div>
-              <button type="submit" class="gold-button inline-flex w-full items-center justify-center gap-3 rounded-xl px-7 py-4 text-sm font-black sm:w-auto">
-                <i class="fa-brands fa-pix text-lg"></i> GERAR PIX DE RENOVAÇÃO
-              </button>
-            </div>
-            <p class="text-center text-[11px] leading-5 text-gray-500">
-              Demonstração de interface: este botão não realiza cobrança nem confirma renovação. A integração de pagamento deverá ser configurada no servidor.
-            </p>
-          </form>
-        </div>
+  <!-- MODAL LOGIN ADM -->
+  <div id="admLoginModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl border border-gold/50 bg-[#151515] p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="text-lg font-black text-gold"><i class="fa-solid fa-lock mr-2"></i>Acesso ADM</h3>
+        <button type="button" onclick="fecharLoginAdm()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
-    </section>
-
-    <!-- CONTEÚDOS -->
-    <section id="conteudos" class="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="mb-10 text-center">
-          <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Explore possibilidades</span>
-          <h2 class="mt-3 text-3xl font-black sm:text-4xl">Conteúdo para <span class="gold-text">todos os momentos</span></h2>
-          <p class="mt-3 text-sm text-gray-400">Consulte a disponibilidade dos conteúdos e canais no seu plano.</p>
-        </div>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <article class="content-card rounded-2xl border border-white/10 bg-panel p-6">
-            <div class="mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-gold/10 text-2xl text-gold"><i class="fa-solid fa-tower-broadcast"></i></div>
-            <h3 class="text-lg font-extrabold">TV aberta e fechada</h3>
-            <p class="mt-2 text-sm leading-6 text-gray-400">Programação variada, notícias, entretenimento e canais para diferentes gostos.</p>
-          </article>
-          <article class="content-card rounded-2xl border border-white/10 bg-panel p-6">
-            <div class="mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-gold/10 text-2xl text-gold"><i class="fa-solid fa-futbol"></i></div>
-            <h3 class="text-lg font-extrabold">Esportes e futebol</h3>
-            <p class="mt-2 text-sm leading-6 text-gray-400">Acompanhe eventos esportivos e competições, conforme os direitos e canais disponíveis.</p>
-            <p class="mt-3 text-xs font-bold text-gold">Premiere • ESPN • SporTV • Combate*</p>
-          </article>
-          <article class="content-card rounded-2xl border border-white/10 bg-panel p-6">
-            <div class="mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-gold/10 text-2xl text-gold"><i class="fa-solid fa-film"></i></div>
-            <h3 class="text-lg font-extrabold">Filmes e séries</h3>
-            <p class="mt-2 text-sm leading-6 text-gray-400">Uma seleção de entretenimento para curtir quando quiser, em telas compatíveis.</p>
-            <p class="mt-3 text-xs font-bold text-gold">Catálogo sujeito à disponibilidade*</p>
-          </article>
-          <article class="content-card rounded-2xl border border-white/10 bg-panel p-6">
-            <div class="mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-gold/10 text-2xl text-gold"><i class="fa-solid fa-child-reaching"></i></div>
-            <h3 class="text-lg font-extrabold">Conteúdo infantil</h3>
-            <p class="mt-2 text-sm leading-6 text-gray-400">Opções para momentos de diversão em família e para o público infantil.</p>
-          </article>
-        </div>
-        <p class="mt-5 text-center text-[10px] leading-5 text-gray-600">*Marcas e nomes de serviços citados pertencem aos seus respectivos titulares. A exibição depende de licenciamento, disponibilidade regional e do plano contratado.</p>
+      <div class="space-y-3">
+        <input type="text" id="admUser" placeholder="Usuário (admin)" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        <input type="password" id="admPass" placeholder="Senha (1234)" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        <button type="button" onclick="entrarAdm()" class="gold-button w-full rounded-xl py-3 text-sm font-black">ENTRAR NO PAINEL</button>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- DISPOSITIVOS -->
-    <section id="dispositivos" class="border-y border-white/5 bg-[#101010] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="mb-10 text-center">
-          <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Assista como preferir</span>
-          <h2 class="mt-3 text-3xl font-black sm:text-4xl">Seus dispositivos <span class="gold-text">compatíveis</span></h2>
-          <p class="mt-3 text-sm text-gray-400">A compatibilidade pode variar conforme o aplicativo e o modelo do aparelho.</p>
+  <!-- PAINEL ADM -->
+  <div id="admPanel" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#0A0A0A] pb-16">
+    <div class="sticky top-0 z-10 border-b border-white/10 bg-[#141414] px-4 py-4">
+      <div class="mx-auto flex max-w-4xl items-center justify-between">
+        <span class="font-black text-gold"><i class="fa-solid fa-sliders mr-2"></i>ADM DadoStreaming</span>
+        <button type="button" onclick="fecharAdm()" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white"><i class="fa-solid fa-arrow-left mr-1"></i> Voltar ao Site</button>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-4xl px-4 pt-5">
+      <div class="mb-6 grid grid-cols-4 gap-1.5 rounded-xl border border-white/10 bg-[#141414] p-1">
+        <button type="button" onclick="trocarAbaAdm('clientes')" id="btnAba-clientes" class="gold-button rounded-lg py-2 text-[11px] font-black">Clientes</button>
+        <button type="button" onclick="trocarAbaAdm('pix')" id="btnAba-pix" class="rounded-lg py-2 text-[11px] font-bold text-gray-400">Chave Pix</button>
+        <button type="button" onclick="trocarAbaAdm('precos')" id="btnAba-precos" class="rounded-lg py-2 text-[11px] font-bold text-gray-400">Planos</button>
+        <button type="button" onclick="trocarAbaAdm('textos')" id="btnAba-textos" class="rounded-lg py-2 text-[11px] font-bold text-gray-400">Textos Site</button>
+      </div>
+
+      <!-- ABA CLIENTES -->
+      <div id="aba-clientes" class="space-y-6">
+        <div class="rounded-2xl border border-white/10 bg-[#141414] p-4 sm:p-6">
+          <h4 class="mb-3 text-sm font-black text-gold">Cadastrar Cliente / Tarifa VIP</h4>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <input type="text" id="cadNome" placeholder="Nome do Cliente" class="rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white">
+            <input type="text" id="cadLogin" placeholder="Login no Painel (ex: 36t51q7)" class="rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white">
+            <input type="tel" id="cadZap" placeholder="WhatsApp com DDD (ex: 82999999999)" class="rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white">
+            <input type="date" id="cadVenc" class="rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white">
+            <select id="cadTipo" class="rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white sm:col-span-2">
+              <option value="padrao">Plano Padrão (R$ 25,00/mês)</option>
+              <option value="vip">Cliente Antigo VIP (R$ 20,00/mês)</option>
+            </select>
+          </div>
+          <button type="button" onclick="salvarClienteAdm()" class="gold-button mt-4 w-full rounded-xl py-3 text-xs font-black sm:w-auto sm:px-6">SALVAR CLIENTE</button>
         </div>
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <div class="device-card rounded-2xl border border-white/10 bg-panel p-5 text-center"><i class="fa-solid fa-tv text-3xl text-gold"></i><p class="mt-3 text-sm font-bold">Smart TV</p><p class="mt-1 text-[11px] text-gray-500">Samsung / LG</p></div>
-          <div class="device-card rounded-2xl border border-white/10 bg-panel p-5 text-center"><i class="fa-brands fa-android text-3xl text-gold"></i><p class="mt-3 text-sm font-bold">Android</p><p class="mt-1 text-[11px] text-gray-500">Celulares e TV</p></div>
-          <div class="device-card rounded-2xl border border-white/10 bg-panel p-5 text-center"><i class="fa-brands fa-apple text-3xl text-gold"></i><p class="mt-3 text-sm font-bold">iPhone / iPad</p><p class="mt-1 text-[11px] text-gray-500">iOS</p></div>
-          <div class="device-card rounded-2xl border border-white/10 bg-panel p-5 text-center"><i class="fa-solid fa-box text-3xl text-gold"></i><p class="mt-3 text-sm font-bold">TV Box</p><p class="mt-1 text-[11px] 
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filtrarListaAdm('todos')" id="flt-todos" class="rounded-lg bg-gold px-3 py-1.5 text-xs font-black text-black">Todos</button>
+          <button type="button" onclick="filtrarListaAdm('vencendo')" id="flt-vencendo" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-gray-300">Vencendo (Hoje / 3d)</button>
+          <button type="button" onclick="filtrarListaAdm('vencidos')" id="flt-vencidos" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-gray-300">Vencidos</button>
+        </div>
+        <div id="listaClientesAdm" class="space-y-3"></div>
+      </div>
+
+      <!-- ABA CHAVE PIX -->
+      <div id="aba-pix" class="hidden rounded-2xl border border-white/10 bg-[#141414] p-5 space-y-3">
+        <h4 class="text-sm font-black text-gold">Configurar Chave Pix</h4>
+        <input type="text" id="editPixKey" placeholder="Chave Pix (Celular, E-mail, CPF ou Aleatória)" class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white">
+        <input type="text" id="editPixName" placeholder="Nome do Recebedor (ex: DADO STREAMING)" class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white">
+        <input type="text" id="editPixCity" placeholder="Cidade (ex: MACEIO)" class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white">
+        <input type="password" id="editMpToken" placeholder="Token Mercado Pago (Opcional)" class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white">
+        <button type="button" onclick="salvarTudoAdm()" class="gold-button rounded-xl px-6 py-3 text-xs font-black">SALVAR PIX</button>
+      </div>
+
+      <!-- ABA PLANOS -->
+      <div id="aba-precos" class="hidden rounded-2xl border border-white/10 bg-[#141414] p-5 space-y-3">
+        <h4 class="text-sm font-black text-gold">Preços dos Planos & Revenda</h4>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div><label class="text-xs text-gray-400">Mensal Padrão (R$)</label><input type="number" id="editMensal" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
+          <div><label class="text-xs text-gray-400">Mensal VIP Antigo (R$)</label><input type="number" id="editVip" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
+          <div><label class="text-xs text-gray-400">Trimestral (R$)</label><input type="number" id="editTrimestral" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
+          <div><label class="text-xs text-gray-400">Semestral (R$)</label><input type="number" id="editSemestral" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
+          <div><label class="text-xs text-gray-400">Qtd Logins Revenda</label><input type="number" id="editRevQtd" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
+          <div><label class="text-xs text-gray-400">Preço Revenda (R$)</label><input type="number" id="editRevPreco" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
+        </div>
+        <button type="button" onclick="salvarTudoAdm()" class="gold-button rounded-xl px-6 py-3 text-xs font-black">APLICAR PREÇOS</button>
+      </div>
+
+      <!-- ABA TEXTOS -->
+      <div id="aba-textos" class="hidden rounded-2xl border border-white/10 bg-[#141414] p-5 space-y-3">
+        <h4 class="text-sm font-black text-gold">Textos e Contato do Site</h4>
+        <div><label class="text-xs text-gray-400">WhatsApp (com 55 e DDD)</label><input type="text" id="editZapSite" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
+        <div><label class="text-xs text-gray-400">Subtítulo do Topo</label><textarea id="editHeroSub" rows="2" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></textarea></div>
+        <div><label class="text-xs text-gray-400">Detalhe dos Planos</label><input type="text" id="editPlanDetail" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
+        <div><label class="text-xs text-gray-400">Título Seção Revendedor</label><input type="text" id="editRevTitle" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
+        <div><label class="text-xs text-gray-400">Senha do ADM (padrão 1234)</label><input type="text" id="editAdmPass" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
+        <button type="button" onclick="salvarTudoAdm()" class="gold-button rounded-xl px-6 py-3 text-xs font-black">SALVAR TEXTOS</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+                const SUPA_URL = 'https://' + 'iyporlvfgvhseiurusdh' + '.supabase.co';
+
+    const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5cG9ybHZmZ3Zoc2VpdXJ1c2RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODkzNjgsImV4cCI6MjExMTk2NTM2OH0.qaGJCeQD1pueE5jyI2ZYpQg9EWx5nF9vgN0lWLURXwY';
+
+    const renewalForm = document.getElementById('renewalForm');
+    const customerInput = document.getElementById('customerLogin');
+    const customerMessage = document.getElementById('customerMessage');
+    const selectedPrice = document.getElementById('selectedPrice');
+    const pixModal = document.getElementById('pixModal');
+    const modalTotal = document.getElementById('modalTotal');
+    const pixCode = document.getElementById('pixCode');
+    const qrContainer = document.getElementById('qrContainer');
+    const pixStatusBanner = document.getElementById('pixStatusBanner');
+
+    let cfgSite = {
+      mensal: 25,
+      vip: 20,
+      trimestral: 70,
+      semestral: 130,
+      revQtd: 50,
+      revPreco: 100,
+      zapSite: '5582987075016',
+      heroSub: 'Filmes, séries, canais abertos, fechados e esportes ao vivo em uma experiência prática para os seus dispositivos.',
+      planDetail: '1 Tela simultânea • Qualidade HD/4K',
+      revTitle: 'Lucre todos os dias revendendo streaming!',
+      admPass: '1234',
+      pixKey: 'dadosupport@gmail.com',
+      pixName: 'DADO STREAMING',
+      pixCity: 'MACEIO',
+      mpToken: ''
+    };
+
+    let listaClientes = [];
+    let filtroAtual = 'todos';
+    let checkInterval = null;
+
+    function formatCurrency(value) {
+      return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function getSelectedPlan() {
+      const selected = document.querySelector('input[name="plan"]:checked');
+      if (!selected) return null;
+      return {
+        months: Number(selected.value),
+        price: Number(selected.dataset.price),
+        label: selected.dataset.label
+      };
+    }
+
+    document.querySelectorAll('input[name="plan"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const plan = getSelectedPlan();
+        if (plan) selectedPrice.textContent = formatCurrency(plan.price);
+      });
+    });
+
+    async function supaFetch(path, options = {}) {
+      const res = await fetch(`${SUPA_URL}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          'apikey': SUPA_KEY,
+          'Authorization': `Bearer ${SUPA_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=representation',
+          ...(options.headers || {})
+        }
+      });
+      return res.ok ? res.json() : [];
+    }
+
+    async function carregarNuvem() {
+      try {
+        const cfgs = await supaFetch('configuracoes?id=eq.1');
+        if (cfgs && cfgs.length > 0 && cfgs[0].dados) {
+          cfgSite = { ...cfgSite, ...cfgs[0].dados };
+        }
+        const cls = await supaFetch('clientes?order=id.desc');
+        if (Array.isArray(cls)) {
+          listaClientes = cls;
+        }
+      } catch (e) {
+        console.error('Erro ao carregar dados:', e);
+      }
+      verificarClienteInput();
+    }
+
+    function encontrarClienteNaLista(identificador) {
+      const val = String(identificador || '').trim().toLowerCase();
+      const valNumeros = val.replace(/\D/g, '');
+      if (!val) return null;
+
+      return listaClientes.find(c => {
+        const loginMatch = c.login && c.login.trim().toLowerCase() === val;
+        const zapCliente = c.zap ? c.zap.replace(/\D/g, '') : '';
+        const zapMatch = valNumeros.length >= 8 && (
+          zapCliente === valNumeros ||
+          zapCliente === '55' + valNumeros ||
+          '55' + zapCliente === valNumeros
+        );
+        return loginMatch || zapMatch;
+      }) || null;
+    }
+
+    function verificarClienteInput() {
+      const val = customerInput.value.trim();
+      const urlVip = new URLSearchParams(window.location.search).get('vip') === 'true';
+      const cliente = encontrarClienteNaLista(val);
+
+      if ((cliente && cliente.tipo === 'vip') || urlVip) {
+        atualizarSiteCompleto(true);
+        customerMessage.className = 'mt-2 text-xs text-gold font-bold';
+        customerMessage.innerHTML = `<i class="fa-solid fa-crown mr-1"></i> ${cliente ? `Olá ${cliente.nome}! ` : ''}Tarifa especial VIP (R$ ${cfgSite.vip},00) aplicada!`;
+        customerMessage.classList.remove('hidden');
+      } else if (cliente) {
+        atualizarSiteCompleto(false);
+        customerMessage.className = 'mt-2 text-xs text-green-400 font-bold';
+        customerMessage.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Cliente localizado: ${cliente.nome} (Login: ${cliente.login})`;
+        customerMessage.classList.remove('hidden');
+      } else {
+        atualizarSiteCompleto(false);
+        customerMessage.classList.add('hidden');
+      }
+    }
+    customerInput.addEventListener('input', verificarClienteInput);
+
+    async function buscarCliente(identificador) {
+      const value = String(identificador || '').trim();
+      if (value.length < 3) {
+        throw new Error('Informe um usuário ou WhatsApp válido.');
+      }
+
+      if (listaClientes.length === 0) {
+        await carregarNuvem();
+      }
+
+      const clienteEncontrado = encontrarClienteNaLista(value);
+      if (!clienteEncontrado) {
+        throw new Error('Login ou WhatsApp não encontrado no cadastro. Chame no WhatsApp para verificar seu acesso.');
+      }
+
+      return clienteEncontrado;
+    }
+
+    async function gerarPixMercadoPago(cliente, plano) {
+      const res = await fetch(`${SUPA_URL}/functions/v1/pix`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${SUPA_KEY}`
+        },
+        body: JSON.stringify({
+          cliente,
+          valor: plano.price,
+          meses: plano.months
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Erro ao comunicar com o servidor de pagamento.');
+      }
+
+      return {
+        paymentId: data.paymentId,
+        qrCodeBase64: data.qrCodeBase64,
+        pixCopyPaste: data.pixCopyPaste || 'Erro ao gerar Pix. Verifique a integração no Supabase.',
+        status: data.status || 'pending',
+        amount: plano.price,
+        customer: cliente
+      };
+    }
+
+    function openPixModal(payment, plan) {
+      modalTotal.textContent = formatCurrency(plan.price);
+      pixCode.textContent = payment.pixCopyPaste;
+
+      pixStatusBanner.className = 'mt-5 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3 text-center text-xs leading-5 text-amber-200';
+      pixStatusBanner.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1 text-gold"></i> Aguardando confirmação automática do pagamento Pix...';
+
+      if (payment.qrCodeBase64) {
+        qrContainer.classList.remove('qr-placeholder');
+        qrContainer.innerHTML = `<img src="data:image/png;base64,${payment.qrCodeBase64}" alt="QR Code Pix" class="h-full w-full object-contain">`;
+      } else {
+        qrContainer.classList.add('qr-placeholder');
+        qrContainer.innerHTML = '';
+      }
+
+      pixModal.classList.remove('hidden');
+      pixModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+
+      if (checkInterval) clearInterval(checkInterval);
+      if (payment.paymentId) {
+        checkInterval = setInterval(async () => {
+          try {
+            const chk = await fetch(`${SUPA_URL}/functions/v1/pix`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${SUPA_KEY}`
+              },
+              body: JSON.stringify({ action: 'check', paymentId: payment.paymentId })
+            }).then(r => r.json());
+
+            if (chk.status === 'approved') {
+              clearInterval(checkInterval);
+              checkInterval = null;
+              pixStatusBanner.className = 'mt-5 rounded-xl border border-green-500/50 bg-green-500/20 p-3 text-center text-xs font-bold text-green-300';
+              pixStatusBanner.innerHTML = '<i class="fa-solid fa-circle-check mr-1 text-lg"></i> PAGAMENTO APROVADO! Seu acesso foi renovado automaticamente!';
+              carregarNuvem();
+            }
+          } catch (err) {
+            console.error('Erro ao checar pagamento:', err);
+          }
+        }, 4000);
+      }
+    }
+    function closePixModal() {
+      pixModal.classList.add('hidden');
+      pixModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      if (checkInterval) {
+        clearInterval(checkInterval);
+        checkInterval = null;
+      }
+    }
+
+    renewalForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      customerMessage.classList.add('hidden');
+
+      const identificador = customerInput.value.trim();
+      const plano = getSelectedPlan();
+
+      if (!plano) {
+        customerMessage.className = 'mt-2 text-xs text-red-400 font-bold';
+        customerMessage.textContent = 'Selecione um plano para continuar.';
+        customerMessage.classList.remove('hidden');
+        return;
+      }
+
+      const submitButton = renewalForm.querySelector('button[type="submit"]');
+      const originalText = submitButton.innerHTML;
+      submitButton.disabled = true;
+      submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> VERIFICANDO E GERANDO PIX...';
+
+      try {
+        const cliente = await buscarCliente(identificador);
+        const pagamento = await gerarPixMercadoPago(cliente, plano);
+        openPixModal(pagamento, plano);
+      } catch (error) {
+        customerMessage.className = 'mt-2 text-xs text-red-400 font-bold';
+        customerMessage.textContent = error.message || 'Não foi possível iniciar a renovação.';
+        customerMessage.classList.remove('hidden');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalText;
+      }
+    });
+
+    document.getElementById('closePixModal').addEventListener('click', closePixModal);
+    document.getElementById('donePixModal').addEventListener('click', closePixModal);
+
+    pixModal.addEventListener('click', (event) => {
+      if (event.target === pixModal) closePixModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !pixModal.classList.contains('hidden')) closePixModal();
+    });
+
+    document.getElementById('copyPix').addEventListener('click', async () => {
+      const button = document.getElementById('copyPix');
+      try {
+        await navigator.clipboard.writeText(pixCode.textContent);
+        button.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Copiado';
+      } catch (error) {
+        button.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1"></i> Copie manualmente';
+      }
+      setTimeout(() => {
+        button.innerHTML = '<i class="fa-regular fa-copy mr-1"></i> Copiar';
+      }, 2200);
+    });
+
+    function atualizarSiteCompleto(ehVip) {
+      const m = ehVip ? cfgSite.vip : cfgSite.mensal;
+      const hPrice = document.querySelector('#inicio .gold-text.text-4xl');
+      if (hPrice) hPrice.textContent = `R$ ${Number(cfgSite.mensal).toFixed(2).replace('.', ',')}`;
+      const bPrice = document.querySelector('#inicio .text-xl.font-black.gold-text');
+      if (bPrice) bPrice.textContent = `R$ ${cfgSite.mensal}/mês`;
+      const hSub = document.querySelector('#inicio p.max-w-xl');
+      if (hSub && cfgSite.heroSub) hSub.textContent = cfgSite.heroSub;
+
+      const r1 = document.querySelector('input[name="plan"][value="1"]');
+      const r3 = document.querySelector('input[name="plan"][value="3"]');
+      const r6 = document.querySelector('input[name="plan"][value="6"]');
+
+      if (r1) {
+        r1.dataset.price = Number(m).toFixed(2);
+        const s = r1.nextElementSibling.querySelectorAll('span');
+        s[1].innerHTML = `R$ ${m}<span class="text-sm">,00</span>`;
+        if (s[4]) s[4].textContent = cfgSite.planDetail;
+      }
+      if (r3) {
+        r3.dataset.price = Number(cfgSite.trimestral).toFixed(2);
+        const s = r3.nextElementSibling.querySelectorAll('span');
+        s[2].innerHTML = `R$ ${cfgSite.trimestral}<span class="text-sm">,00</span>`;
+        if (s[5]) s[5].textContent = cfgSite.planDetail;
+      }
+      if (r6) {
+        r6.dataset.price = Number(cfgSite.semestral).toFixed(2);
+        const s = r6.nextElementSibling.querySelectorAll('span');
+        s[1].innerHTML = `R$ ${cfgSite.semestral}<span class="text-sm">,00</span>`;
+        if (s[4]) s[4].textContent = cfgSite.planDetail;
+      }
+
+      const ativo = getSelectedPlan();
+      if (ativo) selectedPrice.textContent = formatCurrency(ativo.price);
+
+      const rev = document.getElementById('revendedor');
+      if (rev) {
+        const h3 = rev.querySelector('h3');
+        if (h3) h3.textContent = cfgSite.revTitle;
+        const pS = rev.querySelector('p strong');
+        if (pS && pS.parentElement) {
+          pS.parentElement.innerHTML = `Pacote com <strong class="text-white">${cfgSite.revQtd} Logins por apenas R$ ${Number(cfgSite.revPreco).toFixed(2).replace('.', ',')}/mês</strong> (cada login sai por R$ ${(cfgSite.revPreco / cfgSite.revQtd).toFixed(2).replace('.', ',')} e vale por 30 dias).`;
+        }
+        const fat = rev.querySelector('.text-lg.font-black');
+        if (fat) {
+          fat.innerHTML = `Vendendo cada acesso por <span class="gold-text">R$ ${Number(cfgSite.mensal).toFixed(2).replace('.', ',')}</span>, seu faturamento chega a <span class="gold-text">R$ ${(cfgSite.revQtd * cfgSite.mensal).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}!</span>`;
+        }
+      }
+
+      if (cfgSite.zapSite) {
+        const zapLimpo = cfgSite.zapSite.replace(/\D/g, '');
+        document.querySelectorAll('a[href*="wa.me/"]').forEach(l => {
+          l.href = l.href.replace(/wa\.me\/\d+/, 'wa.me/' + zapLimpo);
+        });
+      }
+    }
+
+    document.querySelectorAll('.faq-question').forEach((button) => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const isOpen = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach((otherItem) => {
+          otherItem.classList.remove('active');
+          otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('active');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+    function abrirLoginAdm() {
+      document.getElementById('admLoginModal').classList.remove('hidden');
+      document.getElementById('admLoginModal').classList.add('flex');
+    }
+    function fecharLoginAdm() {
+      document.getElementById('admLoginModal').classList.add('hidden');
+      document.getElementById('admLoginModal').classList.remove('flex');
+    }
+
+    function entrarAdm() {
+      if (document.getElementById('admUser').value === 'admin' && document.getElementById('admPass').value === (cfgSite.admPass || '1234')) {
+        fecharLoginAdm();
+        document.getElementById('admPanel').classList.remove('hidden');
+
+        document.getElementById('editMensal').value = cfgSite.mensal;
+        document.getElementById('editVip').value = cfgSite.vip;
+        document.getElementById('editTrimestral').value = cfgSite.trimestral;
+        document.getElementById('editSemestral').value = cfgSite.semestral;
+        document.getElementById('editRevQtd').value = cfgSite.revQtd;
+        document.getElementById('editRevPreco').value = cfgSite.revPreco;
+        document.getElementById('editZapSite').value = cfgSite.zapSite;
+        document.getElementById('editHeroSub').value = cfgSite.heroSub;
+        document.getElementById('editPlanDetail').value = cfgSite.planDetail;
+        document.getElementById('editRevTitle').value = cfgSite.revTitle;
+        document.getElementById('editAdmPass').value = cfgSite.admPass;
+
+        document.getElementById('editPixKey').value = cfgSite.pixKey || '';
+        document.getElementById('editPixName').value = cfgSite.pixName || '';
+        document.getElementById('editPixCity').value = cfgSite.pixCity || '';
+        document.getElementById('editMpToken').value = cfgSite.mpToken || '';
+
+        renderizarListaAdm();
+      } else {
+        alert('Usuário ou senha incorretos!');
+      }
+    }
+
+    function fecharAdm() {
+      document.getElementById('admPanel').classList.add('hidden');
+      verificarClienteInput();
+    }
+
+    function trocarAbaAdm(aba) {
+      ['clientes', 'pix', 'precos', 'textos'].forEach(id => {
+        document.getElementById('aba-' + id).classList.add('hidden');
+        document.getElementById('btnAba-' + id).className = 'rounded-lg py-2 text-[11px] font-bold text-gray-400';
+      });
+      document.getElementById('aba-' + aba).classList.remove('hidden');
+      document.getElementById('btnAba-' + aba).className = 'gold-button rounded-lg py-2 text-[11px] font-black';
+    }
+
+    async function salvarTudoAdm() {
+      cfgSite.mensal = Number(document.getElementById('editMensal').value) || 25;
+      cfgSite.vip = Number(document.getElementById('editVip').value) || 20;
+      cfgSite.trimestral = Number(document.getElementById('editTrimestral').value) || 70;
+      cfgSite.semestral = Number(document.getElementById('editSemestral').value) || 130;
+      cfgSite.revQtd = Number(document.getElementById('editRevQtd').value) || 50;
+      cfgSite.revPreco = Number(document.getElementById('editRevPreco').value) || 100;
+      cfgSite.zapSite = document.getElementById('editZapSite').value.replace(/\D/g, '') || '5582987075016';
+      cfgSite.heroSub = document.getElementById('editHeroSub').value.trim();
+      cfgSite.planDetail = document.getElementById('editPlanDetail').value.trim();
+      cfgSite.revTitle = document.getElementById('editRevTitle').value.trim();
+      cfgSite.admPass = document.getElementById('editAdmPass').value.trim() || '1234';
+
+      cfgSite.pixKey = document.getElementById('editPixKey').value.trim();
+      cfgSite.pixName = document.getElementById('editPixName').value.trim();
+      cfgSite.pixCity = document.getElementById('editPixCity').value.trim();
+      cfgSite.mpToken = document.getElementById('editMpToken').value.trim();
+
+      await supaFetch('configuracoes', {
+        method: 'POST',
+        headers: { 'Prefer': 'resolution=merge-duplicates' },
+        body: JSON.stringify({ id: 1, dados: cfgSite })
+      });
+
+      atualizarSiteCompleto(false);
+      alert('Configurações salvas na nuvem com sucesso!');
+    }
+
+    async function salvarClienteAdm() {
+      const nome = document.getElementById('cadNome').value.trim();
+      const login = document.getElementById('cadLogin').value.trim();
+      const zap = document.getElementById('cadZap').value.replace(/\D/g, '');
+      const venc = document.getElementById('cadVenc').value;
+      const tipo = document.getElementById('cadTipo').value;
+
+      if (!nome || !login || !zap || !venc) return alert('Preencha todos os campos!');
+
+      await supaFetch('clientes', {
+        method: 'POST',
+        body: JSON.stringify({ nome, login, zap, venc, tipo })
+      });
+
+      document.getElementById('cadNome').value = '';
+      document.getElementById('cadLogin').value = '';
+      document.getElementById('cadZap').value = '';
+      await carregarNuvem();
+      renderizarListaAdm();
+      alert('Cliente salvo na nuvem!');
+    }
+
+    function filtrarListaAdm(f) {
+      filtroAtual = f;
+      ['todos', 'vencendo', 'vencidos'].forEach(id => {
+        document.getElementById('flt-' + id).className = id === f
+          ? 'rounded-lg bg-gold px-3 py-1.5 text-xs font-black text-black'
+          : 'rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-gray-300';
+      });
+      renderizarListaAdm();
+    }
+
+    async function add30DiasAdm(id) {
+      const c = listaClientes.find(x => x.id === id);
+      if (c) {
+        const d = new Date(c.venc + 'T12:00:00');
+        d.setDate(d.getDate() + 30);
+        await supaFetch(`clientes?id=eq.${id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ venc: d.toISOString().split('T')[0] })
+        });
+        await carregarNuvem();
+        renderizarListaAdm();
+      }
+    }
+
+    async function delClienteAdm(id) {
+      if (confirm('Excluir cliente?')) {
+        await supaFetch(`clientes?id=eq.${id}`, { method: 'DELETE' });
+        await carregarNuvem();
+        renderizarListaAdm();
+      }
+    }
+
+    function renderizarListaAdm() {
+      const box = document.getElementById('listaClientesAdm');
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+
+      const filtrados = listaClientes.filter(c => {
+        const diff = Math.ceil((new Date(c.venc + 'T00:00:00') - hoje) / 86400000);
+        return filtroAtual === 'vencendo' ? (diff >= 0 && diff <= 3) : filtroAtual === 'vencidos' ? (diff < 0) : true;
+      });
+
+      if (!filtrados.length) {
+        box.innerHTML = '<p class="rounded-xl border border-white/10 bg-[#141414] p-4 text-center text-xs text-gray-500">Nenhum cliente encontrado.</p>';
+        return;
+      }
+
+      box.innerHTML = filtrados.map(c => {
+        const diff = Math.ceil((new Date(c.venc + 'T00:00:00') - hoje) / 86400000);
+        const dataBr = c.venc.split('-').reverse().join('/');
+        const val = c.tipo === 'vip' ? cfgSite.vip : cfgSite.mensal;
+        const status = diff < 0
+          ? `<span class="text-red-400">Vencido (${dataBr})</span>`
+          : `<span class="text-green-400">Vence ${dataBr}</span>`;
+        const link = window.location.href.split('?')[0];
+        const msg = encodeURIComponent(`Olá ${c.nome}! Seu acesso DadoStreaming (${c.login}) vence dia ${dataBr}. Renove por R$ ${val},00 aqui: ${link}`);
+        const foneLimpo = c.zap.replace(/\D/g, '');
+        const fone = foneLimpo.startsWith('55') ? foneLimpo : '55' + foneLimpo;
+
+        return `
+          <div class="flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-[#141414] p-4 sm:flex-row sm:items-center">
+            <div>
+              <p class="text-sm font-bold">${c.nome} ${c.tipo === 'vip' ? `<span class="ml-1 rounded bg-gold/20 px-1.5 py-0.5 text-[10px] text-gold">VIP R$ ${cfgSite.vip}</span>` : ''}</p>
+              <p class="text-xs text-gray-400">Login: <strong class="text-white">${c.login}</strong> • ${status}</p>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://wa.me/${fone}?text=${msg}" target="_blank" class="rounded-lg bg-green-600 px-3 py-1.5 text-xs font-bold text-white"><i class="fa-brands fa-whatsapp"></i> Cobrar</a>
+              <button type="button" onclick="add30DiasAdm(${c.id})" class="rounded-lg bg-gold/20 px-3 py-1.5 text-xs font-bold text-gold">+30d</button>
+              <button type="button" onclick="delClienteAdm(${c.id})" class="rounded-lg bg-white/10 px-2.5 py-1.5 text-xs text-gray-400"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    carregarNuvem();
+  </script>
+</body>
+</html>
