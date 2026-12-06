@@ -763,11 +763,16 @@
         return;
       }
       verificarClienteInput();
-      if (customerMessage.classList.contains('hidden')) {
-        customerMessage.className = 'mt-2 text-xs text-red-400 font-bold';
-        customerMessage.textContent = 'Acesso não encontrado no cadastro. Verifique o login ou chame no WhatsApp.';
-        customerMessage.classList.remove('hidden');
-      }
+        if (customerMessage.classList.contains('hidden')) {
+
+    customerMessage.className = 'mt-2 text-xs text-red-400 font-bold';
+    customerMessage.textContent = 'Acesso não encontrado no cadastro. Verifique o login ou chame no WhatsApp.';
+    customerMessage.classList.remove('hidden');
+  } else {
+    const btnPix = document.querySelector('button[type="submit"].gold-button');
+    if (btnPix) btnPix.click();
+  }
+
     }
 
     async function buscarCliente(identificador) {
