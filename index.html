@@ -329,7 +329,8 @@
           <input type="text" id="testeNomeCli" placeholder="Seu Nome" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
 
           <div id="camposMacKey" class="hidden space-y-3">
-            <select id="testeAppEscolhido" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
+                        <select id="testeAppEscolhido" onchange="alternarCamposMac()" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
+
               <option value="Max Player (Usuário e Senha)">Max Player (Entra com Usuário e Senha)</option>
               <option value="HD Player">HD Player (MAC + Device Key)</option>
               <option value="Brasil IPTV">Brasil IPTV (MAC + Device Key)</option>
@@ -1087,6 +1088,8 @@
 
       if (tipo === 'tv') {
         camposMac.classList.remove('hidden');
+        alternarCamposMac();
+
         box.innerHTML = `
           <div class="rounded-2xl border border-gold/25 bg-gold/[0.05] p-3.5 text-xs text-zinc-300 space-y-2">
             <p class="font-bold text-gold"><i class="fa-solid fa-tv mr-1"></i> Passo a passo na Smart TV:</p>
@@ -1104,16 +1107,24 @@
             <div class="rounded-xl border border-emerald-400/40 bg-[#0b0f13] py-2.5 text-center font-mono text-xl font-black tracking-widest text-emerald-300 select-all">3964281</div>
             <p>3. Instale o aplicativo <strong>Wplay</strong> e preencha seu nome abaixo para receber seu usuário e senha de teste (4h):</p>
           </div>`;
-      } else {
-        camposMac.classList.add('hidden');
-        box.innerHTML = `
-          <div class="rounded-2xl border border-blue-400/30 bg-blue-500/[0.06] p-3.5 text-xs text-zinc-200 space-y-2">
-            <p class="font-bold text-blue-300"><i class="fa-solid fa-mobile-screen mr-1"></i> Celular ou Computador:</p>
-            <p>1. Baixe o aplicativo <strong>Max Player</strong> na Play Store / App Store (ou peça o link para PC).</p>
-            <p>2. Ele funciona direto com <strong>Usuário e Senha</strong>. Preencha seu nome abaixo para receber seu acesso de teste de 4 horas:</p>
-          </div>`;
-      }
-    }
+        } else {
+    camposMac.classList.add('hidden');
+    box.innerHTML = `
+      <div class="rounded-2xl border border-blue-400/30 bg-blue-500/[0.06] p-3.5 text-xs text-zinc-200 space-y-2">
+        <p class="font-bold text-blue-300"><i class="fa-solid fa-mobile-screen mr-1"></i> Celular ou Computador:</p>
+        <p>1. Baixe o aplicativo <strong>Max Player</strong> na Play Store / App Store (ou peça o link para PC).</p>
+        <p>2. Ele funciona direto com <strong>Usuário e Senha</strong>. Preencha seu nome abaixo para receber seu acesso de teste de 4 horas:</p>
+      </div>`;
+  }
+}
+
+function alternarCamposMac() {
+  const app = document.getElementById('testeAppEscolhido').value;
+  const ehMax = app.includes('Max Player');
+  document.getElementById('testeMac').classList.toggle('hidden', ehMax);
+  document.getElementById('testeKey').classList.toggle('hidden', ehMax);
+}
+
     function enviarPedidoTesteZap() {
       const nome = (document.getElementById('testeNomeCli').value || '').trim();
       if (!nome) return alert('Por favor, informe seu nome.');
