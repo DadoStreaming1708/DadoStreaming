@@ -384,6 +384,40 @@
         </div>
       </div>
     </section>
+        <!-- SEÇÃO INDIQUE E GANHE -->
+    <section id="indicacao" class="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-gold/40 bg-gradient-to-br from-[#1b170e] via-[#121215] to-[#0d0d10] p-6 shadow-gold sm:p-8">
+        <div class="flex flex-col items-center text-center">
+          <span class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[.2em] text-gold">
+            <i class="fa-solid fa-gift"></i> Programa de Recompensas
+          </span>
+          <h2 class="mt-3 text-2xl font-black text-white sm:text-3xl">Indique amigos e <span class="gold-text">ganhe mensalidades!</span></h2>
+          <p class="mt-2 max-w-lg text-xs leading-relaxed text-zinc-400 sm:text-sm">Já é cliente DadoStreaming? Indique amigos e garanta descontos automáticos na sua próxima renovação:</p>
+        </div>
+
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 text-center">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 text-base font-black text-gold">1x</span>
+            <p class="mt-2.5 text-sm font-black text-white">1 Indicação Ativada</p>
+            <p class="mt-1 text-xs text-gold font-bold">50% DE DESCONTO</p>
+            <p class="mt-1 text-[11px] text-zinc-400">Sua próxima mensalidade sai pela metade do preço automaticamente.</p>
+          </div>
+          <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4 text-center">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-base font-black text-emerald-400">2x</span>
+            <p class="mt-2.5 text-sm font-black text-white">2 Indicações Ativadas</p>
+            <p class="mt-1 text-xs text-emerald-400 font-bold">1 MÊS 100% GRÁTIS</p>
+            <p class="mt-1 text-[11px] text-zinc-400">Renovamos mais 30 dias completos no seu acesso sem você pagar nada.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center">
+          <button type="button" onclick="abrirModalIndicacao()" class="gold-button inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-4 text-xs font-black uppercase tracking-wider sm:w-auto">
+            <i class="fa-solid fa-share-nodes text-base"></i> INDICAR UM AMIGO AGORA
+          </button>
+        </div>
+      </div>
+    </section>
+
         <!-- DÚVIDAS FREQUENTES (FAQ) -->
     <section class="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
       <div class="text-center">
@@ -595,6 +629,40 @@
     </div>
   </div>
 
+  <!-- MODAL INDIQUE E GANHE -->
+  <div id="indicacaoModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl border border-gold/40 bg-[#151515] p-6 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div class="flex items-center gap-3">
+          <img src="logo.png" alt="DadoStreaming" class="h-14 w-14 shrink-0 rounded-full object-cover shadow-gold border border-gold/40" />
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Indique e Ganhe</span>
+            <h3 class="mt-0.5 text-lg font-black text-white">Enviar Indicação</h3>
+          </div>
+        </div>
+        <button type="button" onclick="fecharModalIndicacao()" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/5 text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <div>
+          <label class="mb-1 block text-xs font-bold text-zinc-300">Seu Login ou WhatsApp cadastrado</label>
+          <input type="text" id="indMeuLogin" placeholder="Ex: 8y85x13" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-zinc-300">Nome do amigo indicado</label>
+          <input type="text" id="indAmigoNome" placeholder="Nome do seu amigo" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-zinc-300">WhatsApp do amigo (com DDD)</label>
+          <input type="tel" id="indAmigoZap" placeholder="Ex: 82999999999" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        </div>
+
+        <button type="button" onclick="enviarIndicacaoZap()" class="gold-button mt-2 w-full rounded-xl py-3.5 text-xs font-black uppercase tracking-wider">
+          <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> REGISTRAR INDICAÇÃO NO WHATSAPP
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- PAINEL ADM -->
   <div id="admPanel" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#0A0A0A] pb-16">
@@ -743,7 +811,8 @@
       pixKey: 'dadosupport@gmail.com',
       pixName: 'DADO STREAMING',
       pixCity: 'MACEIO',
-      mpToken: ''
+      mpToken: '',
+      indicacoes: {}
     };
 
     let listaClientes = [];
@@ -818,26 +887,42 @@
       }) || null;
     }
 
+        function getQtdIndicacoes(login) {
+      if (!login || !cfgSite.indicacoes) return 0;
+      return Number(cfgSite.indicacoes[login.trim().toLowerCase()] || 0);
+    }
+
     function verificarClienteInput() {
       const val = customerInput.value.trim();
       const urlVip = new URLSearchParams(window.location.search).get('vip') === 'true';
       const cliente = encontrarClienteNaLista(val);
+      const ehVip = (cliente && cliente.tipo === 'vip') || urlVip;
+      const qtdInd = cliente ? getQtdIndicacoes(cliente.login) : 0;
 
-      if ((cliente && cliente.tipo === 'vip') || urlVip) {
-        atualizarSiteCompleto(true);
+      atualizarSiteCompleto(ehVip, qtdInd);
+
+      if (cliente && qtdInd >= 2) {
+        customerMessage.className = 'mt-2 text-xs text-emerald-400 font-bold';
+        customerMessage.innerHTML = '<i class="fa-solid fa-gift mr-1"></i> Parabéns ' + cliente.nome + '! Você tem 2 indicações e ganhou 1 MÊS GRÁTIS!';
+        customerMessage.classList.remove('hidden');
+      } else if (cliente && qtdInd === 1) {
+        const valorComDesc = (ehVip ? cfgSite.vip : cfgSite.mensal) / 2;
         customerMessage.className = 'mt-2 text-xs text-gold font-bold';
-        customerMessage.innerHTML = `<i class="fa-solid fa-crown mr-1"></i> ${cliente ? `Olá ${cliente.nome}! ` : ''}Tarifa especial VIP (R$ ${cfgSite.vip},00) aplicada!`;
+        customerMessage.innerHTML = '<i class="fa-solid fa-gift mr-1"></i> ' + cliente.nome + ', seu desconto de 50% por 1 indicação (' + formatCurrency(valorComDesc) + ') foi aplicado!';
+        customerMessage.classList.remove('hidden');
+      } else if (ehVip) {
+        customerMessage.className = 'mt-2 text-xs text-gold font-bold';
+        customerMessage.innerHTML = '<i class="fa-solid fa-crown mr-1"></i> ' + (cliente ? 'Olá ' + cliente.nome + '! ' : '') + 'Tarifa especial VIP (R$ ' + cfgSite.vip + ',00) aplicada!';
         customerMessage.classList.remove('hidden');
       } else if (cliente) {
-        atualizarSiteCompleto(false);
         customerMessage.className = 'mt-2 text-xs text-green-400 font-bold';
-        customerMessage.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Cliente localizado: ${cliente.nome} (Login: ${cliente.login})`;
+        customerMessage.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> Cliente localizado: ' + cliente.nome + ' (Login: ' + cliente.login + ')';
         customerMessage.classList.remove('hidden');
       } else {
-        atualizarSiteCompleto(false);
         customerMessage.classList.add('hidden');
       }
     }
+
     customerInput.addEventListener('input', verificarClienteInput);
     function btnVerificarAcesso() {
       customerInput.blur();
@@ -947,6 +1032,15 @@
               pixStatusBanner.className = 'mt-5 rounded-xl border border-green-500/50 bg-green-500/20 p-3 text-center text-xs font-bold text-green-300';
               pixStatusBanner.innerHTML = '<i class="fa-solid fa-circle-check mr-1 text-lg"></i> PAGAMENTO APROVADO! Seu acesso foi renovado automaticamente!';
               carregarNuvem();
+                            if (payment.customer && getQtdIndicacoes(payment.customer.login) > 0) {
+                delete cfgSite.indicacoes[payment.customer.login.trim().toLowerCase()];
+                supaFetch('configuracoes', {
+                  method: 'POST',
+                  headers: { 'Prefer': 'resolution=merge-duplicates' },
+                  body: JSON.stringify({ id: 1, dados: cfgSite })
+                });
+              }
+
             }
           } catch (err) {
             console.error('Erro ao checar pagamento:', err);
@@ -985,6 +1079,13 @@
 
       try {
         const cliente = await buscarCliente(identificador);
+                if (getQtdIndicacoes(cliente.login) >= 2 && plano.months === 1) {
+          const zap = (cfgSite.zapSite || '5582987075016').replace(/\D/g, '');
+          const msgGratis = 'Olá! Sou o cliente *' + cliente.nome + '* (Login: *' + cliente.login + '*) e completei *2 indicações* no DadoStreaming! Quero resgatar meu *1 Mês Grátis* 🎁';
+          window.open('https://wa.me/' + zap + '?text=' + encodeURIComponent(msgGratis), '_blank');
+          return;
+        }
+
         const pagamento = await gerarPixMercadoPago(cliente, plano);
         openPixModal(pagamento, plano);
       } catch (error) {
@@ -1021,8 +1122,11 @@
       }, 2200);
     });
 
-    function atualizarSiteCompleto(ehVip) {
-      const m = ehVip ? cfgSite.vip : cfgSite.mensal;
+        function atualizarSiteCompleto(ehVip, qtdInd = 0) {
+      let m = ehVip ? cfgSite.vip : cfgSite.mensal;
+      if (qtdInd === 1) m = Number((m / 2).toFixed(2));
+      if (qtdInd >= 2) m = 0;
+
       const hPrice = document.querySelector('#inicio .gold-text.text-4xl');
       if (hPrice) hPrice.textContent = `R$ ${Number(cfgSite.mensal).toFixed(2).replace('.', ',')}`;
       const bPrice = document.querySelector('#inicio .text-xl.font-black.gold-text');
@@ -1037,7 +1141,8 @@
       if (r1) {
         r1.dataset.price = Number(m).toFixed(2);
         const s = r1.nextElementSibling.querySelectorAll('span');
-        s[1].innerHTML = `R$ ${m}<span class="text-sm">,00</span>`;
+                s[1].innerHTML = qtdInd >= 2 ? 'GRÁTIS <span class="text-sm">(2 Ind.)</span>' : formatCurrency(m);
+
         if (s[4]) s[4].textContent = cfgSite.planDetail;
       }
       if (r3) {
@@ -1325,6 +1430,7 @@ Toque no link abaixo para abrir seu *Pix QR Code ou Copia e Cola* pronto para pa
 
 
 
+              <button type="button" onclick="alternarIndicacaoAdm('${c.login}')" class="rounded-lg ${getQtdIndicacoes(c.login) > 0 ? 'bg-purple-600 text-white' : 'bg-white/10 text-zinc-300'} px-2.5 py-1.5 text-xs font-bold" title="Marcar Indicação (0, 1 ou 2)"><i class="fa-solid fa-gift mr-1"></i>${getQtdIndicacoes(c.login)}/2</button>
 
               <button type="button" onclick="add30DiasAdm(${c.id})" class="rounded-lg bg-gold/20 px-3 py-1.5 text-xs font-bold text-gold">+30d</button>
                             <button type="button" onclick="editarClienteAdm(${c.id})" class="rounded-lg bg-blue-500/20 px-2.5 py-1.5 text-xs text-blue-300" title="Editar WhatsApp / VIP"><i class="fa-solid fa-pen"></i></button>
@@ -1557,6 +1663,50 @@ function alternarCamposMac() {
     await deferredPromptPwa.userChoice;
     deferredPromptPwa = null;
     fecharModalInstalar();
+  }
+  function abrirModalIndicacao() {
+    const loginAtual = document.getElementById('customerLogin')?.value.trim();
+    if (loginAtual) document.getElementById('indMeuLogin').value = loginAtual;
+    const modal = document.getElementById('indicacaoModal');
+    if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+  }
+
+  function fecharModalIndicacao() {
+    const modal = document.getElementById('indicacaoModal');
+    if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+  }
+
+  function enviarIndicacaoZap() {
+    const meuLogin = (document.getElementById('indMeuLogin').value || '').trim();
+    const amigoNome = (document.getElementById('indAmigoNome').value || '').trim();
+    const amigoZap = (document.getElementById('indAmigoZap').value || '').trim();
+    if (!meuLogin || !amigoNome || !amigoZap) return alert('Preencha seu login, o nome e o WhatsApp do seu amigo!');
+
+    const zap = (cfgSite.zapSite || '5582987075016').replace(/\D/g, '');
+    const msg = `🎁 *NOVA INDICAÇÃO - DADOSTREAMING*\n\n👤 *Quem indicou (Login/Zap):* ${meuLogin}\n🤝 *Amigo indicado:* ${amigoNome}\n📱 *WhatsApp do amigo:* ${amigoZap}\n\nAssim que meu amigo ativar, quero garantir meu bônus (1 ind. = 50% OFF / 2 ind. = 1 Mês Grátis)!`;
+            window.open('https://wa.me/' + zap + '?text=' + encodeURIComponent(msg), '_blank');
+
+
+    fecharModalIndicacao();
+  }
+
+  async function alternarIndicacaoAdm(login) {
+    if (!login) return;
+    if (!cfgSite.indicacoes) cfgSite.indicacoes = {};
+    const chave = login.trim().toLowerCase();
+    const atual = Number(cfgSite.indicacoes[chave] || 0);
+    const proximo = atual >= 2 ? 0 : atual + 1;
+    if (proximo === 0) {
+      delete cfgSite.indicacoes[chave];
+    } else {
+      cfgSite.indicacoes[chave] = proximo;
+    }
+    await supaFetch('configuracoes', {
+      method: 'POST',
+      headers: { 'Prefer': 'resolution=merge-duplicates' },
+      body: JSON.stringify({ id: 1, dados: cfgSite })
+    });
+    renderizarListaAdm();
   }
 
   </script>
