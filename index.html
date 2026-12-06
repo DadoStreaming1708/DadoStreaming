@@ -1183,13 +1183,12 @@ Se você deseja continuar aproveitando nossos conteúdos, basta realizar o pagam
 • *Valor do Plano:* R$ ${val},00
 
 ⚡ *LIBERAÇÃO AUTOMÁTICA NA HORA:*
-Acesse nosso portal oficial abaixo, informe seu login (${c.login}) e gere seu Pix QR Code ou Copia e Cola. Assim que pagar, seu sinal é reativado na hora (não precisa enviar comprovante):
+Toque no link abaixo para abrir seu *Pix QR Code ou Copia e Cola* pronto para pagamento (não precisa digitar nada). Assim que pagar, seu sinal é reativado na hora sem precisar enviar comprovante:
 👉 ${link}
 
-Se precisar de ajuda ou tiver alguma dúvida, estamos à disposição! 🤝
-
-*DadoSupport* 🎲`
-        : `⚠️ Aviso de *Renovação* de Acesso
+Se precisar de ajuda ou tiver alguma dúvida, estamos à disposição! 🤝`
+          : `*DadoSupport* 🐼
+         ⚠️ Aviso de *Renovação* de Acesso
 
 Notamos que o seu plano expira em breve. Para evitar qualquer interrupção automática no seu sinal, realize a sua renovação antecipada.
 
@@ -1200,8 +1199,9 @@ Notamos que o seu plano expira em breve. Para evitar qualquer interrupção auto
 • *Vencimento:* ${dataBr} às 23:59:59
 
 ⚡ *LIBERAÇÃO AUTOMÁTICA NA HORA:*
-Acesse nosso portal oficial abaixo, informe seu login (${c.login}) e gere seu Pix QR Code ou Copia e Cola. Assim que pagar, seu sinal é renovado na hora (não precisa enviar comprovante):
+Toque no link abaixo para abrir seu *Pix QR Code ou Copia e Cola* pronto para pagamento (não precisa digitar nada). Assim que pagar, seu sinal é renovado na hora sem precisar enviar comprovante:
 👉 ${link}
+
 
 💎 *DICAS:*
 > Não espere seu acesso vencer. Organize-se com antecedência para garantir a continuidade do seu sinal sem bloqueios automáticos.
@@ -1415,20 +1415,21 @@ function alternarCamposMac() {
     document.getElementById('finLiquido').textContent = fmt(liquido);
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    await carregarNuvem();
     const loginUrl = new URLSearchParams(window.location.search).get('login');
     const campoLogin = document.getElementById('customerLogin');
     if (loginUrl && campoLogin) {
       campoLogin.value = loginUrl;
-      setTimeout(() => {
-        document.getElementById('renovar')?.scrollIntoView({ behavior: 'smooth' });
-        if (typeof btnVerificarAcesso === 'function') btnVerificarAcesso();
-      }, 600);
+      document.getElementById('renovar')?.scrollIntoView({ behavior: 'smooth' });
+      if (typeof btnVerificarAcesso === 'function') {
+        btnVerificarAcesso();
+      }
     }
   });
 
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
-    carregarNuvem();
   </script>
 </body>
 </html>
