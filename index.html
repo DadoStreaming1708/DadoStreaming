@@ -1150,7 +1150,10 @@ Acesse nosso portal oficial abaixo, informe seu login (${c.login}) e gere seu Pi
               <p class="text-xs text-gray-400">Login: <strong class="text-white">${c.login}</strong> • ${status}</p>
             </div>
             <div class="flex gap-2">
-              <a href="https://wa.me/${fone}?text=${msg}" target="_blank" class="rounded-lg bg-green-600 px-3 py-1.5 text-xs font-bold text-white"><i class="fa-brands fa-whatsapp"></i> Cobrar</a>
+                                  <a href="${'https://api.whatsapp.' + 'com/send?phone=' + fone + '&text=' + msg}" target="_blank" class="rounded-lg bg-green-600 px-3 py-1.5 text-xs font-bold text-white"><i class="fa-brands fa-whatsapp"></i> Cobrar</a>
+
+
+
               <button type="button" onclick="add30DiasAdm(${c.id})" class="rounded-lg bg-gold/20 px-3 py-1.5 text-xs font-bold text-gold">+30d</button>
                             <button type="button" onclick="editarClienteAdm(${c.id})" class="rounded-lg bg-blue-500/20 px-2.5 py-1.5 text-xs text-blue-300" title="Editar WhatsApp / VIP"><i class="fa-solid fa-pen"></i></button>
 
