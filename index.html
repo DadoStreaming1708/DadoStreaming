@@ -1117,9 +1117,27 @@
         const status = diff < 0
           ? `<span class="text-red-400">Vencido (${dataBr})</span>`
           : `<span class="text-green-400">Vence ${dataBr}</span>`;
-              const link = window.location.href.split('?')[0];
-      const msg = encodeURIComponent(
-`⚠️ Aviso de *Renovação* de Acesso
+                    const link = window.location.href.split('?')[0];
+      const textoZap = diff < 0
+        ? `⚠️ *Seu acesso expirou*
+
+Olá! Notamos que o seu plano venceu e o sinal foi interrompido automaticamente.
+
+Se você deseja continuar aproveitando nossos conteúdos, basta realizar o pagamento abaixo para reativarmos o seu acesso imediatamente:
+
+💰 *INFORMAÇÕES PARA RENOVAÇÃO*
+
+• *Login:* ${c.login}
+• *Valor do Plano:* R$ ${val},00
+
+⚡ *LIBERAÇÃO AUTOMÁTICA NA HORA:*
+Acesse nosso portal oficial abaixo, informe seu login (${c.login}) e gere seu Pix QR Code ou Copia e Cola. Assim que pagar, seu sinal é reativado na hora (não precisa enviar comprovante):
+👉 ${link}
+
+Se precisar de ajuda ou tiver alguma dúvida, estamos à disposição! 🤝
+
+*DadoSupport* 🎲`
+        : `⚠️ Aviso de *Renovação* de Acesso
 
 Notamos que o seu plano expira em breve. Para evitar qualquer interrupção automática no seu sinal, realize a sua renovação antecipada.
 
@@ -1137,8 +1155,9 @@ Acesse nosso portal oficial abaixo, informe seu login (${c.login}) e gere seu Pi
 > Não espere seu acesso vencer. Organize-se com antecedência para garantir a continuidade do seu sinal sem bloqueios automáticos.
 
 *Obrigado e Excelentes Conteúdos!* 🙏
-*DadoSupport* 🎲`
-      );
+*DadoSupport* 🎲`;
+      const msg = encodeURIComponent(textoZap);
+
  
               const foneLimpo = c.zap.replace(/\D/g, '');
       const fone = foneLimpo.startsWith('55') ? foneLimpo : '55' + foneLimpo;
