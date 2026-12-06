@@ -139,7 +139,11 @@
                class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-6 py-4 text-sm font-bold text-zinc-200 transition hover:border-gold/40 hover:text-white">
 
               <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i> SOLICITAR TESTE GRÁTIS
-            </a>
+                    </a>
+        <button type="button" onclick="abrirModalInstalar()" class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-gold/30 bg-gold/10 px-6 py-4 text-sm font-bold text-gold transition hover:bg-gold/20">
+          <i class="fa-solid fa-download text-base"></i> INSTALAR APLICATIVO
+        </button>
+
           </div>
         </div>
 
@@ -395,10 +399,14 @@
 
   <div id="pixModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4" role="dialog" aria-modal="true">
     <div class="my-auto w-full max-w-md rounded-3xl border border-gold/50 bg-[#151515] p-5 shadow-2xl sm:p-7">
-      <div class="flex items-start justify-between gap-4">
-        <div><span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Renovação DadoStreaming</span><h2 class="mt-1 text-2xl font-black">Pagamento via Pix</h2></div>
-        <button id="closePixModal" type="button" class="grid h-9 w-9 place-items-center rounded-full bg-white/5 text-gray-300 hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
-      </div>
+              <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <img src="logo.png" alt="DadoStreaming" class="h-14 w-14 shrink-0 rounded-full object-cover shadow-gold border border-gold/40" />
+            <div><span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Renovação DadoStreaming</span><h2 class="mt-0.5 text-xl font-black text-white">Pagamento via Pix</h2></div>
+          </div>
+          <button id="closePixModal" type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/5 text-gray-300 hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
       <div id="pixStatusBanner" class="mt-5 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3 text-center text-xs leading-5 text-amber-200"><i class="fa-solid fa-spinner fa-spin mr-1 text-gold"></i> Aguardando confirmação automática do pagamento Pix...</div>
       <div class="mt-5 flex flex-col items-center">
         <div id="qrContainer" class="qr-placeholder h-44 w-44 rounded-lg border-8 border-white bg-white p-2 overflow-hidden flex items-center justify-center"></div>
@@ -500,9 +508,15 @@
   <!-- MODAL LOGIN ADM -->
   <div id="admLoginModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-3xl border border-gold/50 bg-[#151515] p-6 shadow-2xl">
-      <div class="mb-4 flex items-center justify-between">
-        <h3 class="text-lg font-black text-gold"><i class="fa-solid fa-lock mr-2"></i>Acesso ADM</h3>
-        <button type="button" onclick="fecharLoginAdm()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div class="mb-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="logo.png" alt="DadoStreaming" class="h-12 w-12 shrink-0 rounded-full object-cover shadow-gold border border-gold/40" />
+          <div>
+            <span class="block text-[10px] font-bold uppercase tracking-[.2em] text-zinc-400">Painel Restrito</span>
+            <h3 class="text-lg font-black text-gold"><i class="fa-solid fa-lock mr-1.5 text-sm"></i>Acesso ADM</h3>
+          </div>
+        </div>
+        <button type="button" onclick="fecharLoginAdm()" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/5 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <div class="space-y-3">
         <input type="text" id="admUser" placeholder="Usuário (admin)" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
@@ -511,6 +525,45 @@
       </div>
     </div>
   </div>
+
+  <!-- MODAL INSTALAR APLICATIVO (ANDROID / IPHONE / PC) -->
+  <div id="installAppModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl border border-gold/40 bg-[#151515] p-6 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div class="flex items-center gap-3">
+          <img src="logo.png" alt="DadoStreaming" class="h-14 w-14 shrink-0 rounded-full object-cover shadow-gold border border-gold/40" />
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Acesso Rápido na Tela</span>
+            <h3 class="mt-0.5 text-lg font-black text-white">Instalar Aplicativo</h3>
+          </div>
+        </div>
+        <button type="button" onclick="fecharModalInstalar()" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/5 text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div id="installDirectBox" class="mt-4 hidden">
+        <p class="text-xs text-zinc-300 leading-relaxed">Seu dispositivo suporta instalação direta! Toque no botão abaixo para adicionar o ícone do <strong>DadoStreaming</strong> na sua tela inicial:</p>
+        <button type="button" onclick="executarInstalacaoPwa()" class="gold-button mt-3 w-full rounded-xl py-3.5 text-sm font-black uppercase tracking-wider">
+          <i class="fa-solid fa-download mr-1.5"></i> INSTALAR AGORA
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-2.5 text-xs text-zinc-300">
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <p class="font-bold text-white"><i class="fa-brands fa-android text-emerald-400 mr-1.5"></i> Android (Chrome)</p>
+          <p class="mt-1 text-zinc-400">Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito do navegador e selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <p class="font-bold text-white"><i class="fa-brands fa-apple text-zinc-200 mr-1.5"></i> iPhone / iPad (Safari)</p>
+          <p class="mt-1 text-zinc-400">Toque no ícone de <strong>Compartilhar (<i class="fa-solid fa-arrow-up-from-bracket"></i>)</strong> na barra inferior e escolha <strong>"Adicionar à Tela de Início"</strong>.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <p class="font-bold text-white"><i class="fa-solid fa-desktop text-gold mr-1.5"></i> Computador (Windows / Mac)</p>
+          <p class="mt-1 text-zinc-400">Clique no ícone de <strong>Instalar (<i class="fa-solid fa-laptop-arrow-down"></i>)</strong> dentro da barra de endereço do Chrome ou Edge.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <!-- PAINEL ADM -->
   <div id="admPanel" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#0A0A0A] pb-16">
@@ -1430,6 +1483,37 @@ function alternarCamposMac() {
       }
     }
   });
+  let deferredPromptPwa = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPromptPwa = e;
+    const directBox = document.getElementById('installDirectBox');
+    if (directBox) directBox.classList.remove('hidden');
+  });
+
+  function abrirModalInstalar() {
+    const modal = document.getElementById('installAppModal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function fecharModalInstalar() {
+    const modal = document.getElementById('installAppModal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  async function executarInstalacaoPwa() {
+    if (!deferredPromptPwa) return;
+    deferredPromptPwa.prompt();
+    await deferredPromptPwa.userChoice;
+    deferredPromptPwa = null;
+    fecharModalInstalar();
+  }
 
   </script>
 </body>
