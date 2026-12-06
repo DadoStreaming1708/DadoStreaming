@@ -769,12 +769,12 @@
     customerMessage.textContent = 'Acesso não encontrado no cadastro. Verifique o login ou chame no WhatsApp.';
     customerMessage.classList.remove('hidden');
   } else {
-    const btnPix = document.querySelector('button[type="submit"].gold-button');
-    if (btnPix) btnPix.click();
-  }
-
+    const formPix = document.getElementById('selectedPrice')?.closest('form');
+    if (formPix) {
+      formPix.requestSubmit();
     }
-
+  }
+    }
     async function buscarCliente(identificador) {
       const value = String(identificador || '').trim();
       if (value.length < 3) {
