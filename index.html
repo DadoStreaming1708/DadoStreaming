@@ -1404,11 +1404,15 @@ function alternarCamposMac() {
     const salvo = localStorage.getItem('dado_custo_credito');
     if (salvo && document.activeElement !== inp) inp.value = salvo;
     const custoUnit = parseFloat(inp.value) || 0;
-    const totalClientes = listaClientes.length;
+    const hojeFin = new Date();
+    hojeFin.setHours(0, 0, 0, 0);
+    const ativos = listaClientes.filter(c => new Date(c.venc + 'T00:00:00') >= hojeFin);
+    const totalClientes = ativos.length;
     let bruto = 0;
-    listaClientes.forEach(c => {
+    ativos.forEach(c => {
       bruto += Number(c.tipo === 'vip' ? cfgSite.vip : cfgSite.mensal) || 0;
     });
+
     const custoTotal = totalClientes * custoUnit;
     const liquido = bruto - custoTotal;
     const fmt = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
