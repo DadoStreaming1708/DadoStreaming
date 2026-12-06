@@ -1140,17 +1140,20 @@ Acesse nosso portal oficial abaixo, informe seu login (${c.login}) e gere seu Pi
 *DadoSupport* 🎲`
       );
  
-        const foneLimpo = c.zap.replace(/\D/g, '');
-        const fone = foneLimpo.startsWith('55') ? foneLimpo : '55' + foneLimpo;
+              const foneLimpo = c.zap.replace(/\D/g, '');
+      const fone = foneLimpo.startsWith('55') ? foneLimpo : '55' + foneLimpo;
+      const cobradosHoje = JSON.parse(localStorage.getItem('cobrados_' + new Date().toISOString().slice(0, 10)) || '[]');
+      const jaCobrou = cobradosHoje.includes(c.id);
 
-        return `
-          <div class="flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-[#141414] p-4 sm:flex-row sm:items-center">
-            <div>
-              <p class="text-sm font-bold">${c.nome} ${c.tipo === 'vip' ? `<span class="ml-1 rounded bg-gold/20 px-1.5 py-0.5 text-[10px] text-gold">VIP R$ ${cfgSite.vip}</span>` : ''}</p>
-              <p class="text-xs text-gray-400">Login: <strong class="text-white">${c.login}</strong> • ${status}</p>
-            </div>
-            <div class="flex gap-2">
-                                  <a href="${'https://api.whatsapp.' + 'com/send?phone=' + fone + '&text=' + msg}" target="_blank" class="rounded-lg bg-green-600 px-3 py-1.5 text-xs font-bold text-white"><i class="fa-brands fa-whatsapp"></i> Cobrar</a>
+      return `
+        <div class="flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-[#141414] p-4 sm:flex-row sm:items-center">
+          <div>
+            <p class="text-sm font-bold">${c.nome} ${c.tipo === 'vip' ? `<span class="ml-1 rounded bg-gold/20 px-1.5 py-0.5 text-[10px] text-gold">VIP R$ ${cfgSite.vip}</span>` : ''}</p>
+            <p class="text-xs text-gray-400">Login: <strong class="text-white">${c.login}</strong> • ${status}</p>
+          </div>
+          <div class="flex gap-2">
+            <a href="${'https://api.whatsapp.' + 'com/send?phone=' + fone + '&text=' + msg}" target="_blank" onclick="marcarCobrado(${c.id})" class="rounded-lg ${jaCobrou ? 'bg-zinc-700 text-emerald-400 border border-emerald-500/40' : 'bg-green-600 text-white'} px-3 py-1.5 text-xs font-bold">${jaCobrou ? 'Cobrado ✅' : '<i class="fa-brands fa-whatsapp"></i> Cobrar'}</a>
+
 
 
 
@@ -1209,6 +1212,15 @@ Acesse nosso portal oficial abaixo, informe seu login (${c.login}) e gere seu Pi
       body: JSON.stringify({ nome: novoNome.trim() || c.nome, zap: zapLimpo, tipo, venc: vencimentoFinal })
     });
     await carregarNuvem();
+  }
+  function marcarCobrado(id) {
+    const chave = 'cobrados_' + new Date().toISOString().slice(0, 10);
+    const lista = JSON.parse(localStorage.getItem(chave) || '[]');
+    if (!lista.includes(id)) {
+      lista.push(id);
+      localStorage.setItem(chave, JSON.stringify(lista));
+    }
+    setTimeout(renderizarListaAdm, 300);
   }
 
     let logoToques = 0, logoTimer = null;
