@@ -1167,7 +1167,7 @@
         const status = diff < 0
           ? `<span class="text-red-400">Vencido (${dataBr})</span>`
           : `<span class="text-green-400">Vence ${dataBr}</span>`;
-                          const link = window.location.href.split('?')[0] + '?login=' + encodeURIComponent(c.login);
+                          const link = window.location.origin + window.location.pathname + '?login=' + encodeURIComponent(c.login);
 
 
       const textoZap = diff < 0
@@ -1419,7 +1419,8 @@ function alternarCamposMac() {
 
   window.addEventListener('DOMContentLoaded', async () => {
     await carregarNuvem();
-    const loginUrl = new URLSearchParams(window.location.search).get('login');
+        const loginUrl = new URLSearchParams(window.location.search).get('login') || (window.location.hash.includes('login=') ? new URLSearchParams(window.location.hash.split('?')[1]).get('login') : null);
+
     const campoLogin = document.getElementById('customerLogin');
     if (loginUrl && campoLogin) {
       campoLogin.value = loginUrl;
