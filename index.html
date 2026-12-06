@@ -1210,7 +1210,8 @@ Acesse nosso portal oficial abaixo, informe seu login (${c.login}) e gere seu Pi
       return `
         <div class="flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-[#141414] p-4 sm:flex-row sm:items-center">
           <div>
-            <p class="text-sm font-bold">${c.nome} ${c.tipo === 'vip' ? `<span class="ml-1 rounded bg-gold/20 px-1.5 py-0.5 text-[10px] text-gold">VIP R$ ${cfgSite.vip}</span>` : ''}</p>
+                        <p class="text-sm font-bold">${c.nome} ${c.tipo === 'vip' ? `<span class="ml-1 rounded bg-gold/20 px-1.5 py-0.5 text-[10px] text-gold">VIP R$ ${cfgSite.vip}</span>` : `<span class="ml-1 rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-zinc-300">R$ ${cfgSite.mensal}</span>`} ${!c.zap || c.zap === '00000000000' ? `<span class="ml-1 rounded bg-red-500/20 px-1.5 py-0.5 text-[10px] text-red-400">Sem Zap</span>` : ''}</p>
+
             <p class="text-xs text-gray-400">Login: <strong class="text-white">${c.login}</strong> • ${status}</p>
           </div>
           <div class="flex gap-2">
