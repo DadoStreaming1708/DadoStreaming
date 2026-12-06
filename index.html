@@ -227,7 +227,65 @@
       </div>
     </div>
   </section>
-          
+            <!-- APLICATIVOS COMPATÍVEIS -->
+  <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Compatibilidade Total</span>
+      <h2 class="mt-2 text-2xl font-black sm:text-3xl">Aplicativos <span class="gold-text">Compatíveis</span></h2>
+      <p class="mt-2 text-xs text-zinc-400">Disponíveis na loja da sua Smart TV, TV Box, Celular ou Computador.</p>
+    </div>
+
+    <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+        <div class="grid h-12 w-12 place-items-center rounded-xl bg-blue-600/20 text-lg font-black text-blue-400 border border-blue-500/30">
+          <i class="fa-solid fa-earth-americas"></i>
+        </div>
+        <p class="mt-2.5 text-xs font-bold text-white">Brasil IPTV</p>
+        <span class="text-[10px] text-zinc-400">Smart TV</span>
+      </div>
+
+      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+        <div class="grid h-12 w-12 place-items-center rounded-xl bg-emerald-600/20 text-sm font-black text-emerald-400 border border-emerald-500/30">
+          HD
+        </div>
+        <p class="mt-2.5 text-xs font-bold text-white">HD Player</p>
+        <span class="text-[10px] text-zinc-400">Smart TV</span>
+      </div>
+
+      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+        <div class="grid h-12 w-12 place-items-center rounded-xl bg-sky-600/20 text-lg font-black text-sky-400 border border-sky-500/30">
+          <i class="fa-solid fa-play"></i>
+        </div>
+        <p class="mt-2.5 text-xs font-bold text-white">Flex Player</p>
+        <span class="text-[10px] text-zinc-400">Smart TV</span>
+      </div>
+
+      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+        <div class="grid h-12 w-12 place-items-center rounded-xl bg-orange-600/20 text-base font-black text-orange-400 border border-orange-500/30">
+          F
+        </div>
+        <p class="mt-2.5 text-xs font-bold text-white">Fast Player</p>
+        <span class="text-[10px] text-zinc-400">Smart TV</span>
+      </div>
+
+      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+        <div class="grid h-12 w-12 place-items-center rounded-xl bg-yellow-500/20 text-lg font-black text-yellow-400 border border-yellow-500/30">
+          <i class="fa-regular fa-face-smile"></i>
+        </div>
+        <p class="mt-2.5 text-xs font-bold text-white">See Player</p>
+        <span class="text-[10px] text-zinc-400">Smart TV</span>
+      </div>
+
+      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+        <div class="grid h-12 w-12 place-items-center rounded-xl bg-amber-500/20 text-base font-black text-amber-400 border border-amber-500/30">
+          M
+        </div>
+        <p class="mt-2.5 text-xs font-bold text-white">Max Player</p>
+        <span class="text-[10px] text-zinc-400">TV • Celular • PC</span>
+      </div>
+    </div>
+  </section>
+
 
     <!-- RENOVAÇÃO -->
     <section id="renovacao" class="scroll-mt-24 bg-[#0d0d0d] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
@@ -1059,8 +1117,29 @@
         const status = diff < 0
           ? `<span class="text-red-400">Vencido (${dataBr})</span>`
           : `<span class="text-green-400">Vence ${dataBr}</span>`;
-        const link = window.location.href.split('?')[0];
-        const msg = encodeURIComponent(`Olá ${c.nome}! Seu acesso DadoStreaming (${c.login}) vence dia ${dataBr}. Renove por R$ ${val},00 aqui: ${link}`);
+              const link = window.location.href.split('?')[0];
+      const msg = encodeURIComponent(
+`⚠️ Aviso de *Renovação* de Acesso
+
+Notamos que o seu plano expira em breve. Para evitar qualquer interrupção automática no seu sinal, realize a sua renovação antecipada.
+
+💰 *INFORMAÇÕES PARA PAGAMENTO*
+
+• *Login:* ${c.login}
+• *Valor do Plano:* R$ ${val},00
+• *Vencimento:* ${dataBr} às 23:59:59
+
+⚡ *LIBERAÇÃO AUTOMÁTICA NA HORA:*
+Acesse nosso portal oficial abaixo, informe seu login (${c.login}) e gere seu Pix QR Code ou Copia e Cola. Assim que pagar, seu sinal é renovado na hora (não precisa enviar comprovante):
+👉 ${link}
+
+💎 *DICAS:*
+> Não espere seu acesso vencer. Organize-se com antecedência para garantir a continuidade do seu sinal sem bloqueios automáticos.
+
+*Obrigado e Excelentes Conteúdos!* 🙏
+*DadoSupport* 🎲`
+      );
+ 
         const foneLimpo = c.zap.replace(/\D/g, '');
         const fone = foneLimpo.startsWith('55') ? foneLimpo : '55' + foneLimpo;
 
