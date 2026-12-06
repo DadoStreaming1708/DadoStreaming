@@ -102,7 +102,9 @@
       </nav>
       <div class="flex items-center gap-2.5">
         <a href="#renovacao" class="hidden rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-bold text-zinc-200 transition hover:border-gold/50 hover:text-gold sm:inline-flex">Renovar Acesso</a>
-        <a href="https://wa.me/5582987075016" target="_blank" rel="noopener noreferrer" class="gold-button inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold sm:px-5">
+                        <a href="#teste" onclick="abrirModalTeste(event)"
+           class="gold-button inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold sm:px-5">
+
           <i class="fa-brands fa-whatsapp text-sm"></i> Teste Grátis
         </a>
       </div>
@@ -130,8 +132,9 @@
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="#renovacao" class="gold-button inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-4 text-sm font-extrabold">
               <i class="fa-solid fa-bolt"></i> RENOVAR MEU ACESSO AGORA
-            </a>
-            <a href="https://wa.me/5582987075016" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-6 py-4 text-sm font-bold text-zinc-200 transition hover:border-gold/40 hover:text-white">
+                                    <a href="#teste" onclick="abrirModalTeste(event)"
+               class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-6 py-4 text-sm font-bold text-zinc-200 transition hover:border-gold/40 hover:text-white">
+
               <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i> SOLICITAR TESTE GRÁTIS
             </a>
           </div>
@@ -274,7 +277,84 @@
     </div>
   </div>
 
-  
+    <div id="testeModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4">
+    <div class="my-auto w-full max-w-lg rounded-3xl border border-gold/30 bg-[#11171d] p-5 shadow-2xl sm:p-7">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">4 Horas Grátis • Sem Compromisso</span>
+          <h3 class="mt-1 text-xl font-black text-white">Onde você vai assistir?</h3>
+        </div>
+        <button type="button" onclick="fecharModalTeste()" class="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/5 text-zinc-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="testeStep1" class="mt-5 space-y-3">
+        <button type="button" onclick="selecionarAparelhoTeste('tv')" class="flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-gold/50 hover:bg-gold/[0.06]">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gold/15 text-xl text-gold"><i class="fa-solid fa-tv"></i></span>
+          <div class="flex-1">
+            <p class="font-bold text-white">Smart TV</p>
+            <p class="text-xs text-zinc-400">Samsung, LG, Roku, TCL, Philips, Android TV</p>
+          </div>
+          <i class="fa-solid fa-chevron-right text-zinc-500"></i>
+        </button>
+
+        <button type="button" onclick="selecionarAparelhoTeste('box')" class="flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-gold/50 hover:bg-gold/[0.06]">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-xl text-emerald-400"><i class="fa-solid fa-box"></i></span>
+          <div class="flex-1">
+            <p class="font-bold text-white">TV Box / Fire Stick / Chromecast <span class="ml-1 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-300">P2P Jogos</span></p>
+            <p class="text-xs text-zinc-400">Instalação rápida via Downloader (Wplay P2P)</p>
+          </div>
+          <i class="fa-solid fa-chevron-right text-zinc-500"></i>
+        </button>
+
+        <button type="button" onclick="selecionarAparelhoTeste('mobile')" class="flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-gold/50 hover:bg-gold/[0.06]">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-500/15 text-xl text-blue-400"><i class="fa-solid fa-mobile-screen"></i></span>
+          <div class="flex-1">
+            <p class="font-bold text-white">Celular ou Computador</p>
+            <p class="text-xs text-zinc-400">Android, iPhone (iOS), Windows ou Mac</p>
+          </div>
+          <i class="fa-solid fa-chevron-right text-zinc-500"></i>
+        </button>
+      </div>
+
+      <div id="testeStep2" class="mt-5 hidden space-y-4">
+        <button type="button" onclick="voltarPassoTeste()" class="text-xs font-bold text-gold hover:underline">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Trocar aparelho
+        </button>
+
+        <div id="testeConteudoApp" class="space-y-4"></div>
+
+        <div class="space-y-3 border-t border-white/10 pt-4">
+          <input type="text" id="testeNomeCli" placeholder="Seu Nome" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
+
+          <div id="camposMacKey" class="hidden space-y-3">
+            <select id="testeAppEscolhido" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
+              <option value="Max Player (Usuário e Senha)">Max Player (Entra com Usuário e Senha)</option>
+              <option value="HD Player">HD Player (MAC + Device Key)</option>
+              <option value="Brasil IPTV">Brasil IPTV (MAC + Device Key)</option>
+              <option value="Flex Player">Flex Player (MAC + Device Key)</option>
+              <option value="Fast Player">Fast Player (MAC + Device Key)</option>
+              <option value="See Player">See Player (MAC + Device Key)</option>
+            </select>
+            <input type="text" id="testeMac" placeholder="Código MAC (ex: 00:1a:79:xx:xx:xx)" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
+            <input type="text" id="testeKey" placeholder="Device Key (se aparecer na tela)" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
+          </div>
+
+          <button type="button" onclick="enviarPedidoTesteZap()" class="gold-button w-full rounded-xl py-3.5 text-xs font-extrabold uppercase tracking-wider">
+            <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> RECEBER MEU TESTE DE 4 HORAS
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4 border-t border-white/10 pt-3 text-center">
+        <a href="https://wa.me/5582987075016" target="_blank" class="text-xs font-semibold text-zinc-400 hover:text-gold">
+          <i class="fa-solid fa-headset mr-1 text-emerald-400"></i> Não achou o app? Clique aqui que eu te ajudo no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
 
   <!-- MODAL LOGIN ADM -->
   <div id="admLoginModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
@@ -982,6 +1062,78 @@
       if (logoToques >= 5) { e.preventDefault(); logoToques = 0; abrirLoginAdm(); }
     });
     if (new URLSearchParams(window.location.search).get('adm') === '1') setTimeout(abrirLoginAdm, 300);
+    let aparelhoTesteAtual = '';
+    function abrirModalTeste(e) {
+      if (e) e.preventDefault();
+      document.getElementById('testeStep1').classList.remove('hidden');
+      document.getElementById('testeStep2').classList.add('hidden');
+      document.getElementById('testeModal').classList.remove('hidden');
+      document.getElementById('testeModal').classList.add('flex');
+    }
+    function fecharModalTeste() {
+      document.getElementById('testeModal').classList.add('hidden');
+      document.getElementById('testeModal').classList.remove('flex');
+    }
+    function voltarPassoTeste() {
+      document.getElementById('testeStep2').classList.add('hidden');
+      document.getElementById('testeStep1').classList.remove('hidden');
+    }
+    function selecionarAparelhoTeste(tipo) {
+      aparelhoTesteAtual = tipo;
+      document.getElementById('testeStep1').classList.add('hidden');
+      document.getElementById('testeStep2').classList.remove('hidden');
+      const box = document.getElementById('testeConteudoApp');
+      const camposMac = document.getElementById('camposMacKey');
+
+      if (tipo === 'tv') {
+        camposMac.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="rounded-2xl border border-gold/25 bg-gold/[0.05] p-3.5 text-xs text-zinc-300 space-y-2">
+            <p class="font-bold text-gold"><i class="fa-solid fa-tv mr-1"></i> Passo a passo na Smart TV:</p>
+            <p>1. Abra a loja de aplicativos da sua TV e procure por <strong>Max Player</strong> (recomendado — entra direto com usuário e senha).</p>
+            <p>2. Se não tiver o Max Player, baixe um destes: <strong>HD Player, Brasil IPTV, Flex Player, Fast Player ou See Player</strong>.</p>
+            <p>3. Abra o aplicativo na TV, escolha ele abaixo e preencha o <strong>MAC</strong> e <strong>Device Key</strong> que aparecem na tela:</p>
+          </div>`;
+      } else if (tipo === 'box') {
+        camposMac.classList.add('hidden');
+        box.innerHTML = `
+          <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4 text-xs text-zinc-200 space-y-2.5">
+            <p class="font-bold text-emerald-400"><i class="fa-solid fa-box mr-1"></i> Instalação Wplay P2P (Ideal para Jogos):</p>
+            <p>1. Na loja do seu aparelho, baixe o aplicativo <strong>Downloader</strong> (ícone laranja).</p>
+            <p>2. Abra o <strong>Downloader</strong>, digite o código abaixo na barra de pesquisa e aperte <strong>Go</strong>:</p>
+            <div class="rounded-xl border border-emerald-400/40 bg-[#0b0f13] py-2.5 text-center font-mono text-xl font-black tracking-widest text-emerald-300 select-all">3964281</div>
+            <p>3. Instale o aplicativo <strong>Wplay</strong> e preencha seu nome abaixo para receber seu usuário e senha de teste (4h):</p>
+          </div>`;
+      } else {
+        camposMac.classList.add('hidden');
+        box.innerHTML = `
+          <div class="rounded-2xl border border-blue-400/30 bg-blue-500/[0.06] p-3.5 text-xs text-zinc-200 space-y-2">
+            <p class="font-bold text-blue-300"><i class="fa-solid fa-mobile-screen mr-1"></i> Celular ou Computador:</p>
+            <p>1. Baixe o aplicativo <strong>Max Player</strong> na Play Store / App Store (ou peça o link para PC).</p>
+            <p>2. Ele funciona direto com <strong>Usuário e Senha</strong>. Preencha seu nome abaixo para receber seu acesso de teste de 4 horas:</p>
+          </div>`;
+      }
+    }
+    function enviarPedidoTesteZap() {
+      const nome = (document.getElementById('testeNomeCli').value || '').trim();
+      if (!nome) return alert('Por favor, informe seu nome.');
+      let msg = `Olá! Vim pelo site *DadoStreaming* e quero meu *Teste Grátis de 4 horas*.\n\n👤 *Nome:* ${nome}\n`;
+      if (aparelhoTesteAtual === 'tv') {
+        const app = document.getElementById('testeAppEscolhido').value;
+        const mac = (document.getElementById('testeMac').value || '').trim();
+        const key = (document.getElementById('testeKey').value || '').trim();
+        msg += `📺 *Aparelho:* Smart TV\n📲 *Aplicativo:* ${app}\n`;
+        if (mac) msg += `🔑 *MAC:* ${mac}\n`;
+        if (key) msg += `🔐 *Device Key:* ${key}\n`;
+      } else if (aparelhoTesteAtual === 'box') {
+        msg += `📦 *Aparelho:* TV Box / Fire Stick / Chromecast\n⚽ *Aplicativo:* Wplay P2P (Código Downloader 3964281)\n`;
+      } else {
+        msg += `📱 *Aparelho:* Celular / Computador\n📲 *Aplicativo:* Max Player\n`;
+      }
+      const zap = (cfgSite.zapSite || '5582987075016').replace(/\D/g, '');
+            window.open(`https://wa.me/${zap}?text=${encodeURIComponent(msg)}`, '_blank');
+
+    }
 
     document.getElementById('currentYear').textContent = new Date().getFullYear();
     carregarNuvem();
