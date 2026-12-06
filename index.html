@@ -666,11 +666,13 @@
 
           </div>
 
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="filtrarListaAdm('todos')" id="flt-todos" class="rounded-lg bg-gold px-3 py-1.5 text-xs font-black text-black">Todos</button>
-          <button type="button" onclick="filtrarListaAdm('vencendo')" id="flt-vencendo" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-gray-300">Vencendo (Hoje / 3d)</button>
-          <button type="button" onclick="filtrarListaAdm('vencidos')" id="flt-vencidos" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-gray-300">Vencidos</button>
-        </div>
+              <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="filtrarListaAdm('todos')" id="flt-todos" class="rounded-lg bg-gold px-3 py-1.5 text-xs font-black text-black">Todos</button>
+        <button type="button" onclick="filtrarListaAdm('vencendo')" id="flt-vencendo" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-gray-300">Vencendo (Hoje / 3d)</button>
+        <button type="button" onclick="filtrarListaAdm('vencidos')" id="flt-vencidos" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-gray-300">Vencidos</button>
+        <button type="button" onclick="filtrarListaAdm('semzap')" id="flt-semzap" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-red-400">Sem WhatsApp</button>
+      </div>
+
         <div id="listaClientesAdm" class="space-y-3"></div>
       </div>
 
@@ -1191,15 +1193,21 @@
       alert('Cliente salvo na nuvem!');
     }
 
-    function filtrarListaAdm(f) {
-      filtroAtual = f;
-      ['todos', 'vencendo', 'vencidos'].forEach(id => {
-        document.getElementById('flt-' + id).className = id === f
+      function filtrarListaAdm(f) {
+    filtroAtual = f;
+    ['todos', 'vencendo', 'vencidos', 'semzap'].forEach(id => {
+      const btn = document.getElementById('flt-' + id);
+      if (btn) {
+        btn.className = id === f
           ? 'rounded-lg bg-gold px-3 py-1.5 text-xs font-black text-black'
-          : 'rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-gray-300';
-      });
-      renderizarListaAdm();
-    }
+          : (id === 'semzap'
+              ? 'rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-red-400'
+              : 'rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-gray-300');
+      }
+    });
+    renderizarListaAdm();
+  }
+
 
     async function add30DiasAdm(id) {
       const c = listaClientes.find(x => x.id === id);
@@ -1236,7 +1244,12 @@
         const bateBusca = !termoBusca || c.nome.toLowerCase().includes(termoBusca) || c.login.toLowerCase().includes(termoBusca) || (c.zap || '').includes(termoBusca);
         if (!bateBusca) return false;
 
-        return filtroAtual === 'vencendo' ? (diff >= 0 && diff <= 3) : filtroAtual === 'vencidos' ? (diff < 0) : true;
+              if (filtroAtual === 'semzap') {
+        const zapLimpo = String(c.zap || '').replace(/\D/g, '');
+        return zapLimpo.length < 10;
+      }
+      return filtroAtual === 'vencendo' ? (diff >= 0 && diff <= 3) : filtroAtual === 'vencidos' ? (diff < 0) : true;
+
       });
 
       if (!filtrados.length) {
