@@ -1184,23 +1184,33 @@ Acesse nosso portal oficial abaixo, informe seu login (${c.login}) e gere seu Pi
         btn.innerHTML = txtOrig;
       }
     }
-    async function editarClienteAdm(id) {
-      const c = listaClientes.find(x => x.id === id);
-      if (!c) return;
-      const novoNome = prompt('Nome do cliente:', c.nome);
-      if (novoNome === null) return;
-      const novoZap = prompt('WhatsApp com DDD (apenas números, ex: 82999999999):', c.zap === '00000000000' ? '' : c.zap);
-      if (novoZap === null) return;
-      const ehVip = confirm(`Cliente "${novoNome}" é VIP Antigo (R$ ${cfgSite.vip},00)?\n\nOK = Sim (VIP R$ ${cfgSite.vip})\nCancelar = Não (Padrão R$ ${cfgSite.mensal})`);
-      const tipo = ehVip ? 'vip' : 'padrao';
-      const zapLimpo = novoZap.replace(/\D/g, '') || '00000000000';
-      await fetch(`${SUPA_URL}/rest/v1/clientes?id=eq.${id}`, {
-        method: 'PATCH',
-        headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nome: novoNome.trim() || c.nome, zap: zapLimpo, tipo })
-      });
-      await carregarNuvem();
+      async function editarClienteAdm(id) {
+    const c = listaClientes.find(x => x.id === id);
+    if (!c) return;
+    const novoNome = prompt('Nome do cliente:', c.nome);
+    if (novoNome === null) return;
+    const novoZap = prompt('WhatsApp com DDD (apenas números, ex: 82999999999):', c.zap === '00000000000' ? '' : c.zap);
+    if (novoZap === null) return;
+    const partes = (c.vencimento || '').split('-');
+    const dataAtualBr = partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : '';
+    const novaDataBr = prompt('Data de vencimento (DD/MM/AAAA):', dataAtualBr);
+    if (novaDataBr === null) return;
+    let vencimentoFinal = c.vencimento;
+    const pNova = novaDataBr.trim().split('/');
+    if (pNova.length === 3 && pNova[2].length === 4) {
+      vencimentoFinal = `${pNova[2]}-${pNova[1].padStart(2, '0')}-${pNova[0].padStart(2, '0')}`;
     }
+    const ehVip = confirm(`Cliente "${novoNome}" é VIP Antigo (R$ ${cfgSite.vip},00)?\n\nOK = Sim (VIP R$ ${cfgSite.vip})\nCancelar = Não (Padrão R$ ${cfgSite.mensal})`);
+    const tipo = ehVip ? 'vip' : 'padrao';
+    const zapLimpo = novoZap.replace(/\D/g, '') || '00000000000';
+    await fetch(`${SUPA_URL}/rest/v1/clientes?id=eq.${id}`, {
+      method: 'PATCH',
+      headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nome: novoNome.trim() || c.nome, zap: zapLimpo, tipo, vencimento: vencimentoFinal })
+    });
+    await carregarNuvem();
+  }
+
     let logoToques = 0, logoTimer = null;
     document.querySelector('header a[href="#inicio"]')?.addEventListener('click', (e) => {
       logoToques++;
