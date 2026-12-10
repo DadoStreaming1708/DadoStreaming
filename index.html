@@ -787,6 +787,12 @@
         <button type="button" onclick="filtrarListaAdm('vencidos')" id="flt-vencidos" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-gray-300">Vencidos</button>
         <button type="button" onclick="filtrarListaAdm('semzap')" id="flt-semzap" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-red-400">Sem WhatsApp</button>
       </div>
+                  <div id="barraFilaCobranca" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 flex items-center justify-between gap-3">
+                    <span id="txtFilaCobranca" class="text-xs font-bold text-emerald-300">0 clientes pendentes hoje</span>
+                    <button type="button" onclick="cobrarProximoDaFila()" class="rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-black text-black transition hover:bg-emerald-400">
+                      ⚡ COBRAR PRÓXIMO
+                    </button>
+                  </div>
 
         <div id="listaClientesAdm" class="space-y-3"></div>
       </div>
@@ -1492,9 +1498,55 @@
         renderizarListaAdm();
       }
     }
+    function atualizarBarraFilaCobranca() {
+      const barra = document.getElementById('barraFilaCobranca');
+      const txt = document.getElementById('txtFilaCobranca');
+      if (!barra || !txt) return;
+      if (filtroAtual !== 'vencendo') { barra.classList.add('hidden'); return; }
+      const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+      const chaveHoje = 'cobrados_' + new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+      const cobradosHoje = JSON.parse(localStorage.getItem(chaveHoje) || '[]');
+      const pendentes = listaClientes.filter(c => {
+        const diff = Math.ceil((new Date(c.venc + 'T00:00:00') - hoje) / 86400000);
+        const zapOk = String(c.zap || '').replace(/\D/g, '').length >= 10;
+        return diff >= 0 && diff <= 3 && zapOk && !cobradosHoje.includes(c.id);
+      });
+      barra.classList.remove('hidden');
+      txt.textContent = pendentes.length > 0
+        ? `⚡ ${pendentes.length} cliente(s) na fila para cobrar`
+        : '✅ Todos de hoje/3d já foram cobrados!';
+    }
+
+    function cobrarProximoDaFila() {
+      const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+      const chaveHoje = 'cobrados_' + new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+      const cobradosHoje = JSON.parse(localStorage.getItem(chaveHoje) || '[]');
+      const proximo = listaClientes.find(c => {
+        const diff = Math.ceil((new Date(c.venc + 'T00:00:00') - hoje) / 86400000);
+        const zapOk = String(c.zap || '').replace(/\D/g, '').length >= 10;
+        return diff >= 0 && diff <= 3 && zapOk && !cobradosHoje.includes(c.id);
+      });
+      if (!proximo) { alert('✅ Todos os clientes vencendo em até 3 dias já foram cobrados hoje!'); return; }
+      const btnCard = document.querySelector(`[data-cobrar-id="${proximo.id}"]`);
+      if (btnCard) { btnCard.click(); }
+      else {
+        cobradosHoje.push(proximo.id);
+        localStorage.setItem(chaveHoje, JSON.stringify(cobradosHoje));
+        const foneLimpo = String(proximo.zap).replace(/\D/g, '');
+        const fone = foneLimpo.startsWith('55') ? foneLimpo : '55' + foneLimpo;
+        const val = proximo.tipo === 'vip' ? cfgSite.vip : cfgSite.mensal;
+        const dataBr = proximo.venc.split('-').reverse().join('/');
+        const link = window.location.origin + window.location.pathname + '?login=' + encodeURIComponent(proximo.login);
+        const msg = encodeURIComponent(`⚠️ Aviso de *Renovação* de Acesso\n\nOlá! Seu plano expira em *${dataBr}*.\n• *Login:* ${proximo.login}\n• *Valor:* R$ ${val},00\n\n👉 Renove rápido aqui:\n${link}`);
+        window.open(`https://wa.me/{fone}?text=${msg}`, '_blank');
+      }
+      renderizarListaAdm();
+    }
 
       function renderizarListaAdm() {
     atualizarResumoFinanceiro();
+        atualizarBarraFilaCobranca();
+
     const box = document.getElementById('listaClientesAdm');
 
       const hoje = new Date();
