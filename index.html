@@ -11,6 +11,8 @@
     document.write('<link rel="stylesheet" href="https://fonts.googleapis.' + 'com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />');
     document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.' + 'net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />');
     document.write('<scr' + 'ipt src="https://cdn.' + 'tailwindcss.com"></scr' + 'ipt>');
+        document.write('<scr' + 'ipt src="https://sdk.mercadopago.' + 'com/js/v2"></scr' + 'ipt>');
+
   </script>
 
 
@@ -368,18 +370,63 @@
                 </label>
               </div>
             </div>
+                        <!-- SELETOR DE FORMA DE PAGAMENTO (APARECE EM 3 E 6 MESES) -->
+            <div id="paymentMethodBox" class="hidden border-t border-white/10 pt-5">
+              <div class="mb-2.5 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Forma de pagamento</span>
+                <span class="text-[11px] text-gold font-semibold">Cartão disponível para 3 e 6 meses</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="btnPayPix" onclick="selecionarMetodoPagamento('pix')"
+                  class="flex items-center justify-center gap-2 rounded-xl border border-gold bg-gold/15 py-3 text-xs font-black text-gold transition">
+                  <i class="fa-brands fa-pix text-base"></i> PIX (À VISTA)
+                </button>
+                <button type="button" id="btnPayCard" onclick="selecionarMetodoPagamento('card')"
+                  class="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-black/30 py-3 text-xs font-bold text-gray-300 transition hover:border-gold/50">
+                  <i class="fa-regular fa-credit-card text-base"></i> CARTÃO DE CRÉDITO
+                </button>
+              </div>
+
+              <!-- FORMULÁRIO DE CARTÃO DE CRÉDITO -->
+              <div id="cardFormFields" class="mt-4 hidden space-y-3 rounded-2xl border border-white/10 bg-black/40 p-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-white"><i class="fa-solid fa-lock text-emerald-400 mr-1"></i> Dados do Cartão</span>
+                  <span class="text-[10px] text-zinc-400">Compra única • Sem cobrança automática</span>
+                </div>
+                <input type="text" id="cardNumber" inputmode="numeric" maxlength="19" placeholder="Número do Cartão (0000 0000 0000 0000)"
+                  class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3.5 py-3 text-sm text-white outline-none focus:border-gold" />
+                <input type="text" id="cardHolderName" placeholder="Nome impresso no cartão"
+                  class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3.5 py-3 text-sm text-white uppercase outline-none focus:border-gold" />
+                <div class="grid grid-cols-3 gap-2.5">
+                  <input type="text" id="cardExpMonth" inputmode="numeric" maxlength="2" placeholder="Mês (MM)"
+                    class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3 py-3 text-center text-sm text-white outline-none focus:border-gold" />
+                  <input type="text" id="cardExpYear" inputmode="numeric" maxlength="4" placeholder="Ano (AAAA)"
+                    class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3 py-3 text-center text-sm text-white outline-none focus:border-gold" />
+                  <input type="text" id="cardCvv" inputmode="numeric" maxlength="4" placeholder="CVV"
+                    class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3 py-3 text-center text-sm text-white outline-none focus:border-gold" />
+                </div>
+                <div class="grid gap-2.5 sm:grid-cols-2">
+                  <input type="text" id="cardHolderCpf" inputmode="numeric" maxlength="14" placeholder="CPF do Titular (somente números)"
+                    class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3.5 py-3 text-sm text-white outline-none focus:border-gold" />
+                  <input type="email" id="cardHolderEmail" placeholder="Seu e-mail para recibo"
+                    class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3.5 py-3 text-sm text-white outline-none focus:border-gold" />
+                </div>
+              </div>
+            </div>
+
             <div class="flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p class="text-xs text-gray-500">Total selecionado</p>
                 <p id="selectedPrice" class="text-3xl font-black gold-text">R$ 25,00</p>
               </div>
-              <button type="submit" class="gold-button inline-flex w-full items-center justify-center gap-3 rounded-xl px-7 py-4 text-sm font-black sm:w-auto">
+              <button type="submit" id="btnSubmitRenovacao" class="gold-button inline-flex w-full items-center justify-center gap-3 rounded-xl px-7 py-4 text-sm font-black sm:w-auto">
                 <i class="fa-brands fa-pix text-lg"></i> GERAR PIX DE RENOVAÇÃO
               </button>
             </div>
-            <p class="text-center text-[11px] leading-5 text-gray-500">
+            <p id="securityFooterText" class="text-center text-[11px] leading-5 text-gray-500">
               <i class="fa-solid fa-shield-halved text-gold mr-1"></i> Pagamento 100% seguro via Pix • Liberação automática
             </p>
+
           </form>
         </div>
       </div>
@@ -833,12 +880,7 @@
       };
     }
 
-    document.querySelectorAll('input[name="plan"]').forEach((radio) => {
-      radio.addEventListener('change', () => {
-        const plan = getSelectedPlan();
-        if (plan) selectedPrice.textContent = formatCurrency(plan.price);
-      });
-    });
+    
 
     async function supaFetch(path, options = {}) {
       const res = await fetch(`${SUPA_URL}/rest/v1/${path}`, {
@@ -1058,6 +1100,110 @@
       }
     }
 
+        let metodoPagamentoAtual = 'pix';
+    const MP_PUBLIC_KEY = 'APP_USR-6f69ad78-6dfb-4a12-a908-2613d37e6ed8';
+
+    function selecionarMetodoPagamento(metodo) {
+      metodoPagamentoAtual = metodo;
+      const btnPix = document.getElementById('btnPayPix');
+      const btnCard = document.getElementById('btnPayCard');
+      const cardFields = document.getElementById('cardFormFields');
+      const btnSubmit = document.getElementById('btnSubmitRenovacao');
+      const secText = document.getElementById('securityFooterText');
+
+      if (metodo === 'card') {
+        btnCard.className = 'flex items-center justify-center gap-2 rounded-xl border border-gold bg-gold/15 py-3 text-xs font-black text-gold transition';
+        btnPix.className = 'flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-black/30 py-3 text-xs font-bold text-gray-300 transition hover:border-gold/50';
+        cardFields.classList.remove('hidden');
+        btnSubmit.innerHTML = '<i class="fa-regular fa-credit-card text-lg"></i> PAGAR COM CARTÃO DE CRÉDITO';
+        secText.innerHTML = '<i class="fa-solid fa-shield-halved text-gold mr-1"></i> Pagamento criptografado Mercado Pago • Liberação imediata';
+      } else {
+        btnPix.className = 'flex items-center justify-center gap-2 rounded-xl border border-gold bg-gold/15 py-3 text-xs font-black text-gold transition';
+        btnCard.className = 'flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-black/30 py-3 text-xs font-bold text-gray-300 transition hover:border-gold/50';
+        cardFields.classList.add('hidden');
+        btnSubmit.innerHTML = '<i class="fa-brands fa-pix text-lg"></i> GERAR PIX DE RENOVAÇÃO';
+        secText.innerHTML = '<i class="fa-solid fa-shield-halved text-gold mr-1"></i> Pagamento 100% seguro via Pix • Liberação automática';
+      }
+    }
+
+    function atualizarVisibilidadeCartao() {
+      const plan = getSelectedPlan();
+      const box = document.getElementById('paymentMethodBox');
+      if (!plan || !box) return;
+      if (plan.months === 3 || plan.months === 6) {
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+        selecionarMetodoPagamento('pix');
+      }
+    }
+
+    document.querySelectorAll('input[name="plan"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const plan = getSelectedPlan();
+        if (plan) selectedPrice.textContent = formatCurrency(plan.price);
+        atualizarVisibilidadeCartao();
+      });
+    });
+
+    async function pagarComCartaoMercadoPago(cliente, plano) {
+      const cardNumber = document.getElementById('cardNumber').value.replace(/\D/g, '');
+      const cardholderName = document.getElementById('cardHolderName').value.trim();
+      const expMonth = document.getElementById('cardExpMonth').value.replace(/\D/g, '').padStart(2, '0');
+      let expYear = document.getElementById('cardExpYear').value.replace(/\D/g, '');
+      if (expYear.length === 2) expYear = '20' + expYear;
+      const securityCode = document.getElementById('cardCvv').value.replace(/\D/g, '');
+      const cpf = document.getElementById('cardHolderCpf').value.replace(/\D/g, '');
+      const email = document.getElementById('cardHolderEmail').value.trim();
+
+      if (cardNumber.length < 13 || !cardholderName || expMonth.length !== 2 || expYear.length !== 4 || securityCode.length < 3 || cpf.length !== 11 || !email.includes('@')) {
+        throw new Error('Preencha todos os dados do cartão, CPF (11 dígitos) e e-mail corretamente.');
+      }
+
+      if (typeof MercadoPago === 'undefined') {
+        throw new Error('Módulo de pagamento ainda carregando. Aguarde 2 segundos e tente novamente.');
+      }
+
+      const mp = new MercadoPago(MP_PUBLIC_KEY);
+      const tokenResp = await mp.createCardToken({
+        cardNumber,
+        cardholderName,
+        cardExpirationMonth: expMonth,
+        cardExpirationYear: expYear,
+        securityCode,
+        identificationType: 'CPF',
+        identificationNumber: cpf
+      });
+
+      if (!tokenResp || !tokenResp.id) {
+        throw new Error('Não foi possível validar o cartão. Confira os números e a validade.');
+      }
+
+      const res = await fetch(`${SUPA_URL}/functions/v1/pix`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${SUPA_KEY}`
+        },
+                body: JSON.stringify({
+          action: 'pay_card',
+          cliente: cliente.login,
+          valor: plano.price,
+          meses: plano.months,
+          card_token_id: tokenResp.id,
+          payer_email: email,
+          cpf: cpf
+        })
+      });
+
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Pagamento recusado pela operadora do cartão.');
+      }
+      return data;
+    }
+
     renewalForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       customerMessage.classList.add('hidden');
@@ -1075,19 +1221,29 @@
       const submitButton = renewalForm.querySelector('button[type="submit"]');
       const originalText = submitButton.innerHTML;
       submitButton.disabled = true;
-      submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> VERIFICANDO E GERANDO PIX...';
+      submitButton.innerHTML = metodoPagamentoAtual === 'card'
+        ? '<i class="fa-solid fa-spinner fa-spin"></i> PROCESSANDO CARTÃO...'
+        : '<i class="fa-solid fa-spinner fa-spin"></i> VERIFICANDO E GERANDO PIX...';
 
       try {
         const cliente = await buscarCliente(identificador);
-                if (getQtdIndicacoes(cliente.login) >= 2 && plano.months === 1) {
+        if (getQtdIndicacoes(cliente.login) >= 2 && plano.months === 1) {
           const zap = (cfgSite.zapSite || '5582987075016').replace(/\D/g, '');
           const msgGratis = 'Olá! Sou o cliente *' + cliente.nome + '* (Login: *' + cliente.login + '*) e completei *2 indicações* no DadoStreaming! Quero resgatar meu *1 Mês Grátis* 🎁';
           window.open('https://wa.me/' + zap + '?text=' + encodeURIComponent(msgGratis), '_blank');
           return;
         }
 
-        const pagamento = await gerarPixMercadoPago(cliente, plano);
-        openPixModal(pagamento, plano);
+        if (metodoPagamentoAtual === 'card' && (plano.months === 3 || plano.months === 6)) {
+          await pagarComCartaoMercadoPago(cliente, plano);
+          customerMessage.className = 'mt-3 rounded-xl border border-emerald-500/40 bg-emerald-500/15 p-3 text-xs font-bold text-emerald-300';
+          customerMessage.innerHTML = '<i class="fa-solid fa-circle-check mr-1 text-base"></i> PAGAMENTO APROVADO NO CARTÃO! Seu acesso de ' + plano.label + ' foi renovado automaticamente!';
+          customerMessage.classList.remove('hidden');
+          carregarNuvem();
+        } else {
+          const pagamento = await gerarPixMercadoPago(cliente, plano);
+          openPixModal(pagamento, plano);
+        }
       } catch (error) {
         customerMessage.className = 'mt-2 text-xs text-red-400 font-bold';
         customerMessage.textContent = error.message || 'Não foi possível iniciar a renovação.';
@@ -1097,6 +1253,7 @@
         submitButton.innerHTML = originalText;
       }
     });
+
 
     document.getElementById('closePixModal').addEventListener('click', closePixModal);
     document.getElementById('donePixModal').addEventListener('click', closePixModal);
