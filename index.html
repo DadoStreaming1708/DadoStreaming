@@ -1541,7 +1541,7 @@
       const msg = encodeURIComponent(`⚠️ Aviso de *Renovação* de Acesso\n\nOlá! Seu plano expira em *${dataBr}*.\n• *Login:* ${proximo.login}\n• *Valor:* R$ ${val},00\n\n👉 Renove rápido aqui:\n${link}`);
 
       renderizarListaAdm();
-      window.location.href = `https://wa.me{fone}?text=${msg}`;
+      window.location.href = `https://wa.me/${fone}?text=${msg}`;
     }
 
 
@@ -1924,7 +1924,7 @@ function alternarCamposMac() {
   </script>
 </body>
 </html>
-ody: JSON.stringify({ id: 1, dados: cfgSite })
+y: JSON.stringify({ id: 1, dados: cfgSite })
     });
     renderizarListaAdm();
   }
