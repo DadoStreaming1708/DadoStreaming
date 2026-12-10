@@ -1610,7 +1610,8 @@ Toque no link abaixo para abrir seu *Pix QR Code ou Copia e Cola* pronto para pa
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Falha ao importar');
-        alert(`Concluído! ${data.importados} novos clientes importados (de ${data.totalWarez} encontrados no Warez).`);
+                alert(`Sincronização concluída!\n\n✅ ${data.atualizados || 0} vencimentos atualizados (+30d)\n🆕 ${data.importados || 0} novos clientes importados\n📋 Total no Warez: ${data.totalWarez}`);
+
         await carregarNuvem();
       } catch (e) {
         alert('Erro: ' + e.message);
