@@ -314,6 +314,18 @@
           <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Área do assinante</span>
           <h2 class="mt-3 text-3xl font-black sm:text-4xl">Renove seu <span class="gold-text">acesso</span></h2>
                     <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-gray-400">Informe seu login ou WhatsApp cadastrado, escolha o período e gere seu Pix para renovação.</p>
+                    <div class="mt-4 flex justify-center">
+            <button type="button" onclick="document.getElementById('modalTutorial').classList.remove('hidden'); document.getElementById('vidTutorial').play();" class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-xs font-bold text-gold transition hover:bg-gold/20">
+              <span>🎬</span> Veja como renovar em 25s
+            </button>
+          </div>
+          <div id="modalTutorial" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 p-4" onclick="if(event.target===this){this.classList.add('hidden'); document.getElementById('vidTutorial').pause();}">
+            <div class="relative w-full max-w-xs rounded-2xl border border-gold/40 bg-[#141414] p-3 shadow-2xl">
+              <button type="button" onclick="document.getElementById('modalTutorial').classList.add('hidden'); document.getElementById('vidTutorial').pause();" class="mb-2 w-full rounded-lg bg-white/10 py-1.5 text-xs font-bold text-white hover:bg-white/20">✕ Fechar vídeo</button>
+              <video id="vidTutorial" src="tutorial.mp4" controls playsinline class="w-full rounded-xl"></video>
+            </div>
+          </div>
+
         </div>
         <div class="rounded-3xl border border-gold/50 bg-gradient-to-b from-[#1b1913] to-[#111] p-5 shadow-gold sm:p-9">
           <form id="renewalForm" class="space-y-7">
@@ -1917,14 +1929,6 @@ function alternarCamposMac() {
       method: 'POST',
       headers: { 'Prefer': 'resolution=merge-duplicates' },
       body: JSON.stringify({ id: 1, dados: cfgSite })
-    });
-    renderizarListaAdm();
-  }
-
-  </script>
-</body>
-</html>
-y: JSON.stringify({ id: 1, dados: cfgSite })
     });
     renderizarListaAdm();
   }
