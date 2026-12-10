@@ -314,15 +314,45 @@
           <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Área do assinante</span>
           <h2 class="mt-3 text-3xl font-black sm:text-4xl">Renove seu <span class="gold-text">acesso</span></h2>
                     <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-gray-400">Informe seu login ou WhatsApp cadastrado, escolha o período e gere seu Pix para renovação.</p>
-                    <div class="mt-4 flex justify-center">
+                              <div class="mt-4 flex flex-wrap justify-center gap-2">
+
             <button type="button" onclick="document.getElementById('modalTutorial').classList.remove('hidden'); document.getElementById('vidTutorial').play();" class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-xs font-bold text-gold transition hover:bg-gold/20">
               <span>🎬</span> Veja como renovar em 25s
             </button>
-          </div>
+                                  <button type="button" onclick="document.getElementById('modalApps').classList.remove('hidden')" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/15">
+              <span>📲</span> Baixar Aplicativos / Códigos
+            </button>
+
+          </>
           <div id="modalTutorial" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 p-4" onclick="if(event.target===this){this.classList.add('hidden'); document.getElementById('vidTutorial').pause();}">
             <div class="relative w-full max-w-xs rounded-2xl border border-gold/40 bg-[#141414] p-3 shadow-2xl">
               <button type="button" onclick="document.getElementById('modalTutorial').classList.add('hidden'); document.getElementById('vidTutorial').pause();" class="mb-2 w-full rounded-lg bg-white/10 py-1.5 text-xs font-bold text-white hover:bg-white/20">✕ Fechar vídeo</button>
               <video id="vidTutorial" src="tutorial.mp4" controls playsinline class="w-full rounded-xl"></video>
+            </div>
+          </div>
+          <div id="modalApps" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 p-4" onclick="if(event.target===this)this.classList.add('hidden')">
+            <div class="w-full max-w-sm rounded-2xl border border-gold/40 bg-[#141414] p-4 text-left shadow-2xl">
+              <div class="mb-3 flex items-center justify-between">
+                <span class="text-xs font-black uppercase text-gold">📲 Aplicativos e Códigos</span>
+                <button type="button" onclick="document.getElementById('modalApps').classList.add('hidden')" class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-white">✕</button>
+              </div>
+              <div class="space-y-2.5 text-xs text-zinc-300">
+                <div class="rounded-xl border border-white/10 bg-black/50 p-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <strong class="text-white">TV Box / Fire Stick (Downloader)</strong>
+                    <button type="button" onclick="navigator.clipboard?.writeText('3964281'); this.textContent='Copiado!'; setTimeout(()=>this.textContent='Copiar 3964281',1500)" class="rounded-lg bg-gold px-2.5 py-1 text-[11px] font-black text-black">Copiar 3964281</button>
+                  </div>
+                  <p class="mt-1 text-[11px] text-zinc-400">Abra o app Downloader, digite o código e instale o Wplay P2P.</p>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-black/50 p-3">
+                  <strong class="block text-white">Smart TV (Samsung / LG / Roku)</strong>
+                  <p class="mt-1 text-[11px] text-zinc-400">Procure na loja da TV pelo app indicado no seu cadastro e entre com seu login.</p>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-black/50 p-3">
+                  <strong class="block text-white">Celular Android</strong>
+                  <p class="mt-1 text-[11px] text-zinc-400">Use o Max Player com o mesmo usuário e senha da renovação.</p>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -764,6 +794,27 @@
               class="mt-2 w-full rounded-xl border border-gold/50 bg-gold/10 py-3 text-xs font-black text-gold transition hover:bg-gold hover:text-black sm:w-auto sm:px-6 sm:ml-2">
               <i class="fa-solid fa-cloud-arrow-down mr-1"></i> IMPORTAR TODOS DO WAREZ
             </button>
+                  <button type="button" onclick="document.getElementById('modalBannerStatus').classList.remove('hidden'); gerarPreviewBanner();" class="mt-2 w-full rounded-xl border border-emerald-500/50 bg-emerald-500/15 py-3 text-xs font-black text-emerald-300 transition hover:bg-emerald-500 hover:text-black sm:w-auto sm:px-6 sm:ml-2">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> CRIAR BANNER STATUS
+                  </button>
+                  <div id="modalBannerStatus" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/90 p-4 overflow-y-auto" onclick="if(event.target===this)this.classList.add('hidden')">
+                    <div class="w-full max-w-sm rounded-3xl border border-gold/40 bg-[#141414] p-4 shadow-2xl">
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-black uppercase text-gold">🎨 Gerador de Banner Status</span>
+                        <button type="button" onclick="document.getElementById('modalBannerStatus').classList.add('hidden')" class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-white">✕</button>
+                      </div>
+                      <div class="space-y-2 mb-3">
+                        <input type="text" id="bnTag" value="HOJE TEM JOGÃO AO VIVO! ⚽" oninput="gerarPreviewBanner()" placeholder="Selo superior (ex: ESTREIA NO CINEMA)" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs text-white" />
+                        <input type="text" id="bnTitulo" value="FLAMENGO X PALMEIRAS" oninput="gerarPreviewBanner()" placeholder="Título (ex: FLAMENGO X PALMEIRAS)" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs font-bold text-white" />
+                        <input type="text" id="bnSub" value="21h30 • Transmissão em 4K Full HD sem travar" oninput="gerarPreviewBanner()" placeholder="Horário / Detalhes" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs text-white" />
+                        <input type="text" id="bnRodape" value="Teste grátis ou renove agora: dadostreaming.vercel.app" oninput="gerarPreviewBanner()" placeholder="Chamada final" class="w-full rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs text-white" />
+                      </div>
+                      <canvas id="canvasBannerStatus" width="1080" height="1920" class="mx-auto w-44 rounded-2xl border border-gold/30 shadow-lg"></canvas>
+                      <button type="button" onclick="baixarBannerStatus()" class="gold-button mt-3 w-full rounded-xl py-3 text-xs font-black text-black">
+                        <i class="fa-solid fa-download mr-1"></i> BAIXAR IMAGEM PARA STATUS
+                      </button>
+                    </div>
+                  </div>
 
         </div>
                 <!-- PAINEL DE FATURAMENTO E LUCRO LÍQUIDO -->
@@ -789,6 +840,17 @@
               <p id="finLiquido" class="mt-1 text-sm font-black text-emerald-400">R$ 0,00</p>
             </div>
           </div>
+                              <div class="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-3 text-xs">
+                      <div class="rounded-xl bg-amber-500/10 border border-amber-500/20 p-2.5">
+                        <span class="block text-[10px] font-bold uppercase text-amber-300">⏳ Previsto (Próx. 7d)</span>
+                        <strong id="finPrev7d" class="text-sm font-black text-white">R$ 0,00 (0)</strong>
+                      </div>
+                      <div class="rounded-xl bg-red-500/10 border border-red-500/20 p-2.5">
+                        <span class="block text-[10px] font-bold uppercase text-red-400">🚨 Em Atraso</span>
+                        <strong id="finAtraso" class="text-sm font-black text-white">R$ 0,00 (0)</strong>
+                      </div>
+                    </div>
+
         </div>
 
           <div class="relative mb-2">
@@ -1122,7 +1184,12 @@
               clearInterval(checkInterval);
               checkInterval = null;
               pixStatusBanner.className = 'mt-5 rounded-xl border border-green-500/50 bg-green-500/20 p-3 text-center text-xs font-bold text-green-300';
-              pixStatusBanner.innerHTML = '<i class="fa-solid fa-circle-check mr-1 text-lg"></i> PAGAMENTO APROVADO! Seu acesso foi renovado automaticamente!';
+                             const agoraRec = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+                const loginRec = (payment.customer?.login || document.getElementById('customerLogin')?.value || '').trim();
+                const diasRec = (Number(payment.months || 1) * 30);
+                const textoRecibo = `COMPROVANTE DADOSTREAMING\nStatus: PAGO E LIBERADO\nLogin: ${loginRec}\nPlano: +${diasRec} dias\nData: ${agoraRec}`;
+                pixStatusBanner.innerHTML = `<div class="text-left space-y-2"><div class="flex items-center justify-between border-b border-green-500/30 pb-2"><span class="font-black text-green-300">✅ COMPROVANTE DIGITAL</span><span class="rounded bg-green-500/20 px-2 py-0.5 text-[10px] font-black text-green-300">LIBERADO</span></div><div class="grid grid-cols-2 gap-1 text-[11px] text-zinc-200"><div><span class="text-zinc-400">Login:</span> <strong>${loginRec}</strong></div><div><span class="text-zinc-400">Crédito:</span> <strong>+${diasRec} dias</strong></div><div class="col-span-2"><span class="text-zinc-400">Confirmado em:</span> <strong>${agoraRec}</strong></div></div><button type="button" onclick="navigator.clipboard?.writeText(\`${textoRecibo}\`); this.textContent='✅ Comprovante Copiado!';" class="mt-1 w-full rounded-lg bg-green-500 py-2 text-center text-[11px] font-black text-black">📋 COPIAR COMPROVANTE</button></div>`;
+
               carregarNuvem();
                             if (payment.customer && getQtdIndicacoes(payment.customer.login) > 0) {
                 delete cfgSite.indicacoes[payment.customer.login.trim().toLowerCase()];
@@ -1872,7 +1939,58 @@ function alternarCamposMac() {
     document.getElementById('finBruto').textContent = fmt(bruto);
     document.getElementById('finCusto').textContent = '- ' + fmt(custoTotal);
     document.getElementById('finLiquido').textContent = fmt(liquido);
+  
+          let prevVal = 0, prevQtd = 0, atrVal = 0, atrQtd = 0;
+      listaClientes.forEach(c => {
+        if (!c.venc) return;
+        const diff = Math.ceil((new Date(c.venc + 'T00:00:00') - hojeFin) / 86400000);
+        const val = Number(c.tipo === 'vip' ? cfgSite.vip : cfgSite.mensal) || 0;
+        if (diff >= 0 && diff <= 7) { prevVal += val; prevQtd++; }
+        else if (diff < 0) { atrVal += val; atrQtd++; }
+      });
+      const elPrev = document.getElementById('finPrev7d');
+      const elAtr = document.getElementById('finAtraso');
+      if (elPrev) elPrev.textContent = `${fmt(prevVal)} (${prevQtd})`;
+      if (elAtr) elAtr.textContent = `${fmt(atrVal)} (${atrQtd})`;
   }
+    function gerarPreviewBanner() {
+      const cv = document.getElementById('canvasBannerStatus');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 1080, 1920);
+      g.addColorStop(0, '#09090b'); g.addColorStop(0.5, '#18181b'); g.addColorStop(1, '#09090b');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 10; ctx.strokeRect(50, 50, 980, 1820);
+      ctx.fillStyle = '#d4af37'; ctx.font = '900 54px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('👑 DADOSTREAMING', 540, 210);
+      const tag = (document.getElementById('bnTag')?.value || '').toUpperCase();
+      ctx.fillStyle = 'rgba(212,175,55,0.18)'; ctx.fillRect(140, 390, 800, 90);
+      ctx.fillStyle = '#fde047'; ctx.font = '800 36px sans-serif'; ctx.fillText(tag, 540, 448);
+      const titulo = (document.getElementById('bnTitulo')?.value || '').toUpperCase();
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 84px sans-serif';
+      const palavras = titulo.split(' ');
+      let linha = '', y = 760;
+      for (const p of palavras) {
+        if ((linha + p).length > 16) { ctx.fillText(linha.trim(), 540, y); linha = p + ' '; y += 105; }
+        else { linha += p + ' '; }
+      }
+      ctx.fillText(linha.trim(), 540, y);
+      const sub = document.getElementById('bnSub')?.value || '';
+      ctx.fillStyle = '#a1a1aa'; ctx.font = '600 42px sans-serif'; ctx.fillText(sub, 540, y + 150);
+      ctx.fillStyle = '#10b981'; ctx.fillRect(140, 1430, 800, 120);
+      ctx.fillStyle = '#000000'; ctx.font = '900 40px sans-serif'; ctx.fillText('ASSISTA AGORA EM 4K / FULL HD', 540, 1503);
+      const rodape = document.getElementById('bnRodape')?.value || '';
+      ctx.fillStyle = '#d4af37'; ctx.font = '700 34px sans-serif'; ctx.fillText(rodape, 540, 1690);
+    }
+
+    function baixarBannerStatus() {
+      gerarPreviewBanner();
+      const cv = document.getElementById('canvasBannerStatus');
+      const a = document.createElement('a');
+      a.download = 'banner-dadostreaming.png';
+      a.href = cv.toDataURL('image/png');
+      a.click();
+    }
 
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 
