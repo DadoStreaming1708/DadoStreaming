@@ -1517,31 +1517,33 @@
         : '✅ Todos de hoje/3d já foram cobrados!';
     }
 
-    function cobrarProximoDaFila() {
+        function cobrarProximoDaFila() {
       const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
       const chaveHoje = 'cobrados_' + new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
       const cobradosHoje = JSON.parse(localStorage.getItem(chaveHoje) || '[]');
       const proximo = listaClientes.find(c => {
         const diff = Math.ceil((new Date(c.venc + 'T00:00:00') - hoje) / 86400000);
-        const zapOk = String(c.zap || '').replace(/\D/g, '').length >= 10;
+        const zapOk = String(c.zap || '').replace(/\D/g, '').length >= 8;
         return diff >= 0 && diff <= 3 && zapOk && !cobradosHoje.includes(c.id);
       });
-      if (!proximo) { alert('✅ Todos os clientes vencendo em até 3 dias já foram cobrados hoje!'); return; }
-      const btnCard = document.querySelector(`[data-cobrar-id="${proximo.id}"]`);
-      if (btnCard) { btnCard.click(); }
-      else {
-        cobradosHoje.push(proximo.id);
-        localStorage.setItem(chaveHoje, JSON.stringify(cobradosHoje));
-        const foneLimpo = String(proximo.zap).replace(/\D/g, '');
-        const fone = foneLimpo.startsWith('55') ? foneLimpo : '55' + foneLimpo;
-        const val = proximo.tipo === 'vip' ? cfgSite.vip : cfgSite.mensal;
-        const dataBr = proximo.venc.split('-').reverse().join('/');
-        const link = window.location.origin + window.location.pathname + '?login=' + encodeURIComponent(proximo.login);
-        const msg = encodeURIComponent(`⚠️ Aviso de *Renovação* de Acesso\n\nOlá! Seu plano expira em *${dataBr}*.\n• *Login:* ${proximo.login}\n• *Valor:* R$ ${val},00\n\n👉 Renove rápido aqui:\n${link}`);
-        window.open(`https://wa.me/{fone}?text=${msg}`, '_blank');
-      }
+      if (!proximo) { alert('✅ Todos os clientes com WhatsApp de hoje/3d já foram cobrados!'); return; }
+
+      cobradosHoje.push(proximo.id);
+      localStorage.setItem(chaveHoje, JSON.stringify(cobradosHoje));
+
+      let fone = String(proximo.zap || '').replace(/\D/g, '');
+      if (fone.length === 8 || fone.length === 9) fone = '82' + fone;
+      if (!fone.startsWith('55')) fone = '55' + fone;
+
+      const val = proximo.tipo === 'vip' ? cfgSite.vip : cfgSite.mensal;
+      const dataBr = proximo.venc.split('-').reverse().join('/');
+      const link = window.location.origin + window.location.pathname + '?login=' + encodeURIComponent(proximo.login);
+      const msg = encodeURIComponent(`⚠️ Aviso de *Renovação* de Acesso\n\nOlá! Seu plano expira em *${dataBr}*.\n• *Login:* ${proximo.login}\n• *Valor:* R$ ${val},00\n\n👉 Renove rápido aqui:\n${link}`);
+
       renderizarListaAdm();
+      window.location.href = `https://wa.me{fone}?text=${msg}`;
     }
+
 
       function renderizarListaAdm() {
     atualizarResumoFinanceiro();
@@ -1915,6 +1917,14 @@ function alternarCamposMac() {
       method: 'POST',
       headers: { 'Prefer': 'resolution=merge-duplicates' },
       body: JSON.stringify({ id: 1, dados: cfgSite })
+    });
+    renderizarListaAdm();
+  }
+
+  </script>
+</body>
+</html>
+ody: JSON.stringify({ id: 1, dados: cfgSite })
     });
     renderizarListaAdm();
   }
