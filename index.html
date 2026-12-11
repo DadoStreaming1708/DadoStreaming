@@ -399,7 +399,7 @@
                     <span class="block text-xs text-gray-400">PLANO MENSAL</span>
                     <span class="mt-2 block text-2xl font-black">R$ 25<span class="text-sm">,00</span></span>
                     <span class="mt-1 block text-xs text-gray-500">1 mês de acesso</span>
-                    <span class="mt-3 block text-[11px] font-semibold text-gold">1 Tela simultânea • Qualidade HD/4K</span>
+                    <span class="mt-3 block text-[11px] font-semibold text-gold">2 TVs + 1 celular • Qualidade HD/4K</span>
                   </span>
                 </label>
                 <label class="plan-option relative cursor-pointer">
@@ -409,9 +409,10 @@
                     <span class="block text-xs text-gray-400">PLANO TRIMESTRAL</span>
                     <span class="mt-2 block text-2xl font-black">R$ 70<span class="text-sm">,00</span></span>
                     <span class="mt-1 block text-xs text-gray-500">3 meses de acesso</span>
-                    <span class="mt-1 inline-block rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">Economize R$ 5,00</span>
+                                      <span class="eco-badge mt-1 inline-block rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">Economize R$ 5,00</span>
 
-                    <span class="mt-3 block text-[11px] font-semibold text-gold">1 Tela simultânea • Qualidade HD/4K</span>
+
+                    <span class="mt-3 block text-[11px] font-semibold text-gold">2 TVs + 1 celular • Qualidade HD/4K</span>
                   </span>
                 </label>
                 <label class="plan-option relative cursor-pointer">
@@ -419,10 +420,13 @@
                   <span class="plan-box block h-full rounded-2xl border border-white/15 bg-black/25 p-4">
                     <span class="block text-xs text-gray-400">PLANO SEMESTRAL</span>
                     <span class="mt-2 block text-2xl font-black">R$ 130<span class="text-sm">,00</span></span>
-                    <span class="mt-1 block text-xs text-gray-500">6 meses de acesso</span>
-                    <span class="mt-1 inline-block rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">Economize R$ 20,00</span>
+                                      <span class="mt-1 block text-xs text-gray-500">6 meses de acesso</span>
 
-                    <span class="mt-3 block text-[11px] font-semibold text-gold">1 Tela simultânea • Qualidade HD/4K</span>
+                                      <span class="eco-badge mt-1 inline-block rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">Economize R$ 20,00</span>
+
+                    
+
+                    <span class="mt-3 block text-[11px] font-semibold text-gold">2 TVs + 1 celular • Qualidade HD/4K</span>
                   </span>
                 </label>
               </div>
@@ -945,9 +949,10 @@
       semestral: 130,
       revQtd: 50,
       revPreco: 100,
-      zapSite: '5582987075016',
+        planDetail: '2 TVs + 1 celular • Qualidade HD/4K',
+
       heroSub: 'Filmes, séries, canais abertos, fechados e esportes ao vivo em uma experiência prática para os seus dispositivos.',
-      planDetail: '1 Tela simultânea • Qualidade HD/4K',
+      
       revTitle: 'Lucre todos os dias revendendo streaming!',
       admPass: '1234',
       pixKey: 'dadosupport@gmail.com',
@@ -1058,7 +1063,29 @@
       } else {
         customerMessage.classList.add('hidden');
       }
-            const cardStatus = document.getElementById('statusAssinanteCard');
+             const isVip = Boolean(ehVip);
+      const p1 = isVip ? Number(cfgSite.vip || 20) : Number(cfgSite.mensal || 25);
+      const p3 = isVip ? (p1 * 3 - 5) : Number(cfgSite.trimestral || 70);
+      const p6 = isVip ? (p1 * 6 - 20) : Number(cfgSite.semestral || 130);
+      const setCard = (months, val, eco) => {
+        const inp = document.querySelector(`input[name="plan"][value="${months}"]`);
+        if (!inp) return;
+        inp.dataset.price = val.toFixed(2);
+        const box = inp.closest('label')?.querySelector('.plan-box');
+        if (!box) return;
+        const priceEl = box.querySelector('.text-2xl');
+        if (priceEl) priceEl.innerHTML = `R$ ${val}<span class="text-sm">,00</span>`;
+        const ecoEl = box.querySelector('.eco-badge');
+        if (ecoEl && eco) ecoEl.textContent = eco;
+        const detEl = box.querySelector('.text-gold');
+        if (detEl) detEl.textContent = cfgSite.planDetail;
+      };
+      setCard(1, p1);
+      setCard(3, p3, `Economize R$ ${p1 * 3 - p3},00`);
+      setCard(6, p6, `Economize R$ ${p1 * 6 - p6},00`);
+      if (typeof updateSelectedTotal === 'function') updateSelectedTotal();
+     
+      const cardStatus = document.getElementById('statusAssinanteCard');
       if (cardStatus) {
         if (!cliente || !cliente.venc) {
           cardStatus.classList.add('hidden');
