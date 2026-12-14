@@ -1456,25 +1456,37 @@
       const r3 = document.querySelector('input[name="plan"][value="3"]');
       const r6 = document.querySelector('input[name="plan"][value="6"]');
 
-      if (r1) {
+            if (r1) {
         r1.dataset.price = Number(m).toFixed(2);
-        const s = r1.nextElementSibling.querySelectorAll('span');
-                s[1].innerHTML = qtdInd >= 2 ? 'GRÁTIS <span class="text-sm">(2 Ind.)</span>' : formatCurrency(m);
-
-        if (s[4]) s[4].textContent = cfgSite.planDetail;
+        const box1 = r1.closest('label')?.querySelector('.plan-box');
+        if (box1) {
+          const preco1 = box1.querySelector('.text-2xl');
+          if (preco1) preco1.innerHTML = qtdInd >= 2 ? 'GRÁTIS <span class="text-sm">(2 Ind.)</span>' : formatCurrency(m);
+          const det1 = box1.querySelector('.text-gold');
+          if (det1) det1.textContent = cfgSite.planDetail;
+        }
       }
       if (r3) {
         r3.dataset.price = Number(cfgSite.trimestral).toFixed(2);
-        const s = r3.nextElementSibling.querySelectorAll('span');
-        s[2].innerHTML = `R$ ${cfgSite.trimestral}<span class="text-sm">,00</span>`;
-        if (s[5]) s[5].textContent = cfgSite.planDetail;
+        const box3 = r3.closest('label')?.querySelector('.plan-box');
+        if (box3) {
+          const preco3 = box3.querySelector('.text-2xl');
+          if (preco3) preco3.innerHTML = `R$ ${cfgSite.trimestral}<span class="text-sm">,00</span>`;
+          const det3 = box3.querySelectorAll('.text-gold')[1];
+          if (det3) det3.textContent = cfgSite.planDetail;
+        }
       }
       if (r6) {
         r6.dataset.price = Number(cfgSite.semestral).toFixed(2);
-        const s = r6.nextElementSibling.querySelectorAll('span');
-        s[1].innerHTML = `R$ ${cfgSite.semestral}<span class="text-sm">,00</span>`;
-        if (s[4]) s[4].textContent = cfgSite.planDetail;
+        const box6 = r6.closest('label')?.querySelector('.plan-box');
+        if (box6) {
+          const preco6 = box6.querySelector('.text-2xl');
+          if (preco6) preco6.innerHTML = `R$ ${cfgSite.semestral}<span class="text-sm">,00</span>`;
+          const det6 = box6.querySelector('.text-gold');
+          if (det6) det6.textContent = cfgSite.planDetail;
+        }
       }
+
 
       const ativo = getSelectedPlan();
       if (ativo) selectedPrice.textContent = formatCurrency(ativo.price);
