@@ -217,6 +217,67 @@
         </div>
       </div>
     </section>
+      <!-- 3. GRADE VISUAL DE CANAIS E STREAMINGS INCLUSOS -->
+  <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Tudo em um só lugar</span>
+      <h2 class="mt-2 text-2xl font-black text-white sm:text-3xl">Canais, Esportes e <span class="gold-text">Streamings Inclusos</span></h2>
+      <p class="mt-2 text-xs text-zinc-400">Chega de pagar várias assinaturas separadas. Tenha acesso completo no mesmo aplicativo:</p>
+    </div>
+
+    <div class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+      <div class="glass flex items-center gap-3 rounded-2xl border border-white/[0.08] p-3.5">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-sm font-black text-emerald-400"><i class="fa-solid fa-futbol"></i></span>
+        <div>
+          <p class="text-xs font-black text-white">Premiere & SporTV</p>
+          <p class="text-[10px] text-zinc-400">Brasileirão • Libertadores</p>
+        </div>
+      </div>
+
+      <div class="glass flex items-center gap-3 rounded-2xl border border-white/[0.08] p-3.5">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-red-500/15 text-sm font-black text-red-400"><i class="fa-solid fa-clapperboard"></i></span>
+        <div>
+          <p class="text-xs font-black text-white">Netflix & Prime</p>
+          <p class="text-[10px] text-zinc-400">Catálogo atualizado</p>
+        </div>
+      </div>
+
+      <div class="glass flex items-center gap-3 rounded-2xl border border-white/[0.08] p-3.5">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-500/15 text-sm font-black text-blue-400"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <div>
+          <p class="text-xs font-black text-white">Disney+ & Max</p>
+          <p class="text-[10px] text-zinc-400">Filmes, Séries e Infantil</p>
+        </div>
+      </div>
+
+      <div class="glass flex items-center gap-3 rounded-2xl border border-white/[0.08] p-3.5">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-500/15 text-sm font-black text-gold"><i class="fa-solid fa-trophy"></i></span>
+        <div>
+          <p class="text-xs font-black text-white">ESPN, Combate & UFC</p>
+          <p class="text-[10px] text-zinc-400">Champions e Lutas ao vivo</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TESTE DE VELOCIDADE DA INTERNET INTEGRADO -->
+    <div class="mt-6 rounded-2xl border border-gold/30 bg-gradient-to-r from-[#171510] via-[#11151c] to-[#171510] p-4 sm:p-5">
+      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <div class="flex items-center gap-3.5 text-left">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold/15 text-lg text-gold">
+            <i class="fa-solid fa-gauge-high"></i>
+          </span>
+          <div>
+            <p class="text-sm font-black text-white">Sua internet roda em Full HD / 4K?</p>
+            <p id="speedResultText" class="text-xs text-zinc-400">Faça um teste rápido de velocidade antes de assistir (mínimo 15 Mbps).</p>
+          </div>
+        </div>
+        <button type="button" id="btnTestarVelocidade" onclick="rodarTesteVelocidade()" class="gold-button w-full shrink-0 rounded-xl px-5 py-3 text-xs font-black uppercase tracking-wider sm:w-auto">
+          <i class="fa-solid fa-bolt mr-1"></i> Testar Minha Internet
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- SEÇÃO VÍDEO DEMONSTRATIVO -->
   <section class="mx-auto max-w-5xl px-4 pt-12 text-center sm:px-6 lg:px-8">
     <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Veja na Prática</span>
@@ -2229,6 +2290,49 @@ function alternarCamposMac() {
       body: JSON.stringify({ id: 1, dados: cfgSite })
     });
     renderizarListaAdm();
+  }
+  async function rodarTesteVelocidade() {
+    const btn = document.getElementById('btnTestarVelocidade');
+    const txt = document.getElementById('speedResultText');
+    if (!btn || !txt) return;
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Medindo...';
+    txt.className = 'text-xs font-semibold text-amber-300';
+    txt.textContent = 'Testando velocidade real da sua conexão...';
+
+    try {
+      const inicio = performance.now();
+                        const dominio = ['speed', 'cloudflare', 'com'].join('.');
+      const urlTeste = 'https://' + dominio + '/__down?bytes=3000000&r=' + Date.now();
+      const res = await fetch(urlTeste, { cache: 'no-store' });
+
+
+
+      const blob = await res.blob();
+      const fim = performance.now();
+
+      const segundos = (fim - inicio) / 1000;
+      const megabits = (blob.size * 8) / (1024 * 1024);
+      const mbps = Math.round(megabits / segundos);
+
+      if (mbps >= 30) {
+        txt.className = 'text-xs font-bold text-emerald-400';
+        txt.innerHTML = `✅ Sua internet deu <strong>${mbps} Mbps</strong> — Excelente! Roda canais em <strong>4K e Full HD</strong> sem travar.`;
+      } else if (mbps >= 15) {
+        txt.className = 'text-xs font-bold text-gold';
+        txt.innerHTML = `👍 Sua internet deu <strong>${mbps} Mbps</strong> — Boa! Roda canais em <strong>HD / Full HD</strong> normalmente.`;
+      } else {
+        txt.className = 'text-xs font-bold text-red-400';
+        txt.innerHTML = `⚠️ Sua internet deu <strong>${mbps} Mbps</strong> — Conexão fraca (recomendado acima de 15 Mbps ou cabo de rede).`;
+      }
+    } catch (e) {
+      window.open('https://fast.com', '_blank');
+      txt.textContent = 'Teste aberto em nova aba.';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-rotate-right mr-1"></i> Testar Novamente';
+    }
   }
 
   </script>
