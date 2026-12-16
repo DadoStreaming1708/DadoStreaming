@@ -2302,24 +2302,21 @@ function alternarCamposMac() {
     });
     renderizarListaAdm();
   }
-  async function rodarTesteVelocidade() {
+    async function rodarTesteVelocidade() {
     const btn = document.getElementById('btnTestarVelocidade');
     const txt = document.getElementById('speedResultText');
     if (!btn || !txt) return;
 
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Medindo...';
+    btn.textContent = 'Medindo...';
     txt.className = 'text-xs font-semibold text-amber-300';
-    txt.textContent = 'Testando velocidade real da sua conexão...';
+    txt.textContent = 'Testando velocidade da sua conexao...';
 
     try {
       const inicio = performance.now();
-                        const dominio = ['speed', 'cloudflare', 'com'].join('.');
+      const dominio = ['speed', 'cloudflare', 'com'].join('.');
       const urlTeste = 'https://' + dominio + '/__down?bytes=3000000&r=' + Date.now();
       const res = await fetch(urlTeste, { cache: 'no-store' });
-
-
-
       const blob = await res.blob();
       const fim = performance.now();
 
@@ -2327,19 +2324,29 @@ function alternarCamposMac() {
       const megabits = (blob.size * 8) / (1024 * 1024);
       const mbps = Math.round(megabits / segundos);
 
-            if (mbps >= 25) {
+      if (mbps >= 25) {
         txt.className = 'text-xs font-bold text-emerald-400';
-        txt.innerHTML = `✅ Sua internet deu <strong>${mbps} Mbps</strong> — Excelente! Roda canais em <strong>4K e Full HD</strong> sem travar.`;
+        txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Excelente! Roda canais em 4K e Full HD sem travar.';
       } else if (mbps >= 8) {
         txt.className = 'text-xs font-bold text-gold';
-        txt.innerHTML = `👍 Sua internet deu <strong>${mbps} Mbps</strong> — Boa! Roda canais em <strong>HD / Full HD</strong> normalmente.`;
+        txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Boa! Roda canais em HD e Full HD normalmente.';
       } else {
         txt.className = 'text-xs font-bold text-amber-300';
-        txt.innerHTML = `ℹ️ Sua internet deu <strong>${mbps} Mbps</strong> — Roda canais em <strong>SD/HD</strong> (para 4K, prefira Wi-Fi próximo ao roteador).`;
+        txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Roda canais em SD e HD (para 4K, prefira Wi-Fi perto do roteador).';
       }
-
     } catch (e) {
-      window.open('https://fast.com', '_blank');
+      txt.textContent = 'Nao foi possivel medir agora. Tente novamente no Wi-Fi.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Testar Novamente';
+    }
+  }
+
+
+  </script>
+</body>
+</html>
+ast.com', '_blank');
       txt.textContent = 'Teste aberto em nova aba.';
     } finally {
       btn.disabled = false;
