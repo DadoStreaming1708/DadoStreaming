@@ -2316,16 +2316,17 @@ function alternarCamposMac() {
       const megabits = (blob.size * 8) / (1024 * 1024);
       const mbps = Math.round(megabits / segundos);
 
-      if (mbps >= 30) {
+            if (mbps >= 25) {
         txt.className = 'text-xs font-bold text-emerald-400';
         txt.innerHTML = `✅ Sua internet deu <strong>${mbps} Mbps</strong> — Excelente! Roda canais em <strong>4K e Full HD</strong> sem travar.`;
-      } else if (mbps >= 15) {
+      } else if (mbps >= 8) {
         txt.className = 'text-xs font-bold text-gold';
         txt.innerHTML = `👍 Sua internet deu <strong>${mbps} Mbps</strong> — Boa! Roda canais em <strong>HD / Full HD</strong> normalmente.`;
       } else {
-        txt.className = 'text-xs font-bold text-red-400';
-        txt.innerHTML = `⚠️ Sua internet deu <strong>${mbps} Mbps</strong> — Conexão fraca (recomendado acima de 15 Mbps ou cabo de rede).`;
+        txt.className = 'text-xs font-bold text-amber-300';
+        txt.innerHTML = `ℹ️ Sua internet deu <strong>${mbps} Mbps</strong> — Roda canais em <strong>SD/HD</strong> (para 4K, prefira Wi-Fi próximo ao roteador).`;
       }
+
     } catch (e) {
       window.open('https://fast.com', '_blank');
       txt.textContent = 'Teste aberto em nova aba.';
