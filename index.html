@@ -94,7 +94,7 @@
   <header class="sticky top-0 z-40 border-b border-white/[0.07] glass">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
       <a href="#inicio" class="group flex items-center gap-2.5 select-none">
-                <img src="logo.png" alt="DadoStreaming" class="h-11 w-11 rounded-full object-cover shadow-gold transition group-hover:scale-105" />
+                <img src="logo.png" alt="DadoStreaming" class="h-11 w-11 rounded-full object-cover shadow-2xl transition group-hover:scale-105" />
 
         <div class="flex flex-col">
           <span class="text-lg font-black tracking-tight leading-none sm:text-xl">Dado<span class="gold-text">Streaming</span></span>
@@ -271,7 +271,7 @@
     <h2 class="mt-2 text-2xl font-black text-white sm:text-3xl">Conheça nossa <span class="gold-text">plataforma por dentro</span></h2>
     <p class="mx-auto mt-2 max-w-md text-xs text-zinc-400 sm:text-sm">Assista ao vídeo rápido de 28 segundos e veja como funciona no seu aparelho.</p>
 
-    <div class="mx-auto mt-6 w-full max-w-[300px] overflow-hidden rounded-3xl border-2 border-gold/50 bg-black shadow-gold">
+    <div class="mx-auto mt-6 w-full max-w-[300px] overflow-hidden rounded-3xl border-2 border-gold/50 bg-black shadow-2xl">
       <video src="video.mp4" controls playsinline preload="metadata" class="aspect-[9/16] w-full object-cover"></video>
     </div>
   </section>
@@ -366,10 +366,11 @@
                               <div class="mt-4 flex flex-wrap justify-center gap-2">
 
             <button type="button" onclick="document.getElementById('modalTutorial').classList.remove('hidden'); document.getElementById('vidTutorial').play();" class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-xs font-bold text-gold transition hover:bg-gold/20">
-              <span>🎬</span> Veja como renovar em 25s
+              <i class="fa-solid fa-play text-gold"></i> Veja como renovar em 25s
+
             </button>
                                   <button type="button" onclick="document.getElementById('modalApps').classList.remove('hidden')" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/15">
-              <span>📲</span> Baixar Aplicativos / Códigos
+              <i class="fa-solid fa-download text-gold"></i> Baixar Aplicativos / Códigos
             </button>
 
           </div>
@@ -383,7 +384,7 @@
           <div id="modalApps" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 p-4" onclick="if(event.target===this)this.classList.add('hidden')">
             <div class="w-full max-w-sm rounded-2xl border border-gold/40 bg-[#141414] p-4 text-left shadow-2xl">
               <div class="mb-3 flex items-center justify-between">
-                <span class="text-xs font-black uppercase text-gold">📲 Aplicativos e Códigos</span>
+                <span class="text-xs font-black uppercase text-gold"> Aplicativos e Códigos</span>
                 <button type="button" onclick="document.getElementById('modalApps').classList.add('hidden')" class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-white">✕</button>
               </div>
               <div class="space-y-2.5 text-xs text-zinc-300">
@@ -416,7 +417,7 @@
           </div>
 
         </div>
-        <div class="rounded-3xl border border-gold/50 bg-gradient-to-b from-[#1b1913] to-[#111] p-5 shadow-gold sm:p-9">
+        <div class="rounded-3xl border border-gold/50 bg-gradient-to-b from-[#1b1913] to-[#111] p-5 shadow-2xl sm:p-9">
           <form id="renewalForm" class="space-y-7">
             <div>
               <label for="customerLogin" class="mb-2 block text-sm font-bold text-gray-200">Usuário / Login ou WhatsApp cadastrado</label>
@@ -456,10 +457,11 @@
                 <label class="plan-option relative cursor-pointer">
                   <input type="radio" name="plan" value="3" data-price="70.00" data-label="3 Meses" />
                   <span class="plan-box relative block h-full rounded-2xl p-5">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Trimestral</span>
-                      <span class="rounded-md bg-gold/15 px-2 py-0.5 text-[10px] font-bold text-gold">Popular</span>
-                    </div>
+                                      <p class="flex items-center justify-between gap-2">
+                    <strong class="text-[11px] font-bold uppercase tracking-wider text-gold">Trimestral</strong>
+                    <em class="not-italic rounded-md bg-gold/15 px-2 py-0.5 text-[10px] font-bold text-gold">Popular</em>
+                  </p>
+
                     <span class="mt-2 block text-2xl font-extrabold text-white">R$ 70<span class="text-sm font-semibold text-zinc-400">,00</span></span>
                     <span class="mt-1 block text-xs text-zinc-400">90 dias de acesso</span>
                     <span class="eco-badge mt-2 inline-block rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">Economize R$ 5,00</span>
@@ -543,7 +545,7 @@
     </section>
         <!-- SEÇÃO INDIQUE E GANHE -->
     <section id="indicacao" class="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
-      <div class="rounded-3xl border border-gold/40 bg-gradient-to-br from-[#1b170e] via-[#121215] to-[#0d0d10] p-6 shadow-gold sm:p-8">
+      <div class="rounded-3xl border border-gold/40 bg-gradient-to-br from-[#1b170e] via-[#121215] to-[#0d0d10] p-6 shadow-2xl sm:p-8">
         <div class="flex flex-col items-center text-center">
           <span class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[.2em] text-gold">
             <i class="fa-solid fa-gift"></i> Programa de Recompensas
@@ -610,7 +612,7 @@
     <footer class="border-t border-white/10 bg-black px-4 pt-8 pb-24 sm:px-6 sm:pb-10 lg:px-8">
 
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
-            <a href="#inicio" id="logoRodapeAdm" class="flex items-center gap-3"><img src="logo.png" alt="DadoStreaming" class="h-10 w-10 rounded-full object-cover shadow-gold" /><span class="text-base font-black tracking-tight text-white">Dado<span class="gold-text">Streaming</span></span></a>
+            <a href="#inicio" id="logoRodapeAdm" class="flex items-center gap-3"><img src="logo.png" alt="DadoStreaming" class="h-10 w-10 rounded-full object-cover shadow-2xl" /><span class="text-base font-black tracking-tight text-white">Dado<span class="gold-text">Streaming</span></span></a>
 
       <p class="text-xs text-gray-500">© <span id="currentYear"></span> DadoStreaming. Todos os direitos reservados.</p>
       <a href="https://wa.me/5582987075016" target="_blank" rel="noopener noreferrer" class="text-xs text-gray-400 transition hover:text-gold"><i class="fa-brands fa-whatsapp mr-1 text-green-400"></i> WhatsApp: (82) 98707-5016</a>
@@ -624,7 +626,7 @@
     <div class="my-auto w-full max-w-md rounded-3xl border border-gold/50 bg-[#151515] p-5 shadow-2xl sm:p-7">
               <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3.5">
-            <img src="logo.png" alt="DadoStreaming" class="h-14 w-14 shrink-0 rounded-full object-cover shadow-gold border border-gold/40" />
+            <img src="logo.png" alt="DadoStreaming" class="h-14 w-14 shrink-0 rounded-full object-cover shadow-2xl border border-gold/40" />
             <div><span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Renovação DadoStreaming</span><h2 class="mt-0.5 text-xl font-black text-white">Pagamento via Pix</h2></div>
           </div>
           <button id="closePixModal" type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/5 text-gray-300 hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
@@ -733,7 +735,7 @@
     <div class="w-full max-w-sm rounded-3xl border border-gold/50 bg-[#151515] p-6 shadow-2xl">
             <div class="mb-4 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <img src="logo.png" alt="DadoStreaming" class="h-12 w-12 shrink-0 rounded-full object-cover shadow-gold border border-gold/40" />
+          <img src="logo.png" alt="DadoStreaming" class="h-12 w-12 shrink-0 rounded-full object-cover shadow-2xl border border-gold/40" />
           <div>
             <span class="block text-[10px] font-bold uppercase tracking-[.2em] text-zinc-400">Painel Restrito</span>
             <h3 class="text-lg font-black text-gold"><i class="fa-solid fa-lock mr-1.5 text-sm"></i>Acesso ADM</h3>
@@ -754,7 +756,7 @@
     <div class="w-full max-w-md rounded-3xl border border-gold/40 bg-[#151515] p-6 shadow-2xl">
       <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div class="flex items-center gap-3">
-          <img src="logo.png" alt="DadoStreaming" class="h-14 w-14 shrink-0 rounded-full object-cover shadow-gold border border-gold/40" />
+          <img src="logo.png" alt="DadoStreaming" class="h-14 w-14 shrink-0 rounded-full object-cover shadow-2xl border border-gold/40" />
           <div>
             <span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Acesso Rápido na Tela</span>
             <h3 class="mt-0.5 text-lg font-black text-white">Instalar Aplicativo</h3>
@@ -792,7 +794,7 @@
     <div class="w-full max-w-md rounded-3xl border border-gold/40 bg-[#151515] p-6 shadow-2xl">
       <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div class="flex items-center gap-3">
-          <img src="logo.png" alt="DadoStreaming" class="h-14 w-14 shrink-0 rounded-full object-cover shadow-gold border border-gold/40" />
+          <img src="logo.png" alt="DadoStreaming" class="h-14 w-14 shrink-0 rounded-full object-cover shadow-2xl border border-gold/40" />
           <div>
             <span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Indique e Ganhe</span>
             <h3 class="mt-0.5 text-lg font-black text-white">Enviar Indicação</h3>
