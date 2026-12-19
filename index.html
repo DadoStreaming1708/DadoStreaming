@@ -117,106 +117,82 @@
   </header>
 
   <main>
-        <!-- BANNER / CAPA DO TOPO -->
-    <div class="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8">
-      <div class="relative overflow-hidden rounded-2xl border border-gold/35 bg-[#121215] shadow-gold">
-        <img src="capa.png" alt="DadoStreaming - Filmes, Séries, Esportes e Canais" class="w-full max-h-[340px] object-cover" />
-      </div>
-    </div>
-
-    <section id="inicio" class="hero-bg relative overflow-hidden">
-      <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8 lg:py-24">
-        <div>
-          <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-gold/25 bg-gold/[0.07] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-gold">
-            <span class="h-2 w-2 animate-pulse rounded-full bg-gold"></span> Plataforma Oficial • Ativação Imediata
+            <section id="inicio" class="hero-bg relative overflow-hidden border-b border-white/[0.06]">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+        <div class="lg:col-span-7">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-[11px] font-semibold tracking-wider text-zinc-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Transmissão em 4K & Full HD • Ativação Imediata
           </div>
-          <h1 class="max-w-2xl text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            A SUA TV COMPLETA NO <span class="gold-text">CELULAR, TV E PC!</span>
+          <h1 class="max-w-2xl text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl">
+            Filmes, séries e esportes ao vivo <span class="gold-text">onde você estiver.</span>
           </h1>
-          <p class="mt-5 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
+          <p class="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
             Filmes, séries, canais abertos, fechados e esportes ao vivo em uma experiência prática para os seus dispositivos.
           </p>
-          <div class="mt-8 inline-flex items-baseline gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-5 py-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">A partir de</span>
-            <span class="text-3xl font-black gold-text sm:text-4xl">R$ 25,00</span>
-            <span class="text-xs text-zinc-500">/ mês no plano mensal</span>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#renovacao" class="gold-button inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider sm:text-sm">
+              Renovar Acesso
+            </a>
+            <a href="#teste" onclick="abrirModalTeste(event)"
+               class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-6 py-3.5 text-xs font-bold text-white transition hover:border-gold/50 hover:bg-white/10 sm:text-sm">
+              <i class="fa-solid fa-play text-xs text-gold"></i> Testar 4h Grátis
+            </a>
+            <button type="button" onclick="abrirModalInstalar()" class="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-xs font-semibold text-zinc-400 transition hover:text-white">
+              <i class="fa-solid fa-download text-gold"></i> Baixar App
+            </button>
           </div>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#renovacao" class="gold-button inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-4 text-sm font-extrabold">
-              <i class="fa-solid fa-bolt"></i> RENOVAR MEU ACESSO AGORA
-                          </a>
 
-                                    <a href="#teste" onclick="abrirModalTeste(event)"
-               class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-6 py-4 text-sm font-bold text-zinc-200 transition hover:border-gold/40 hover:text-white">
-
-              <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i> SOLICITAR TESTE GRÁTIS
-                    </a>
-        <button type="button" onclick="abrirModalInstalar()" class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-gold/30 bg-gold/10 px-6 py-4 text-sm font-bold text-gold transition hover:bg-gold/20">
-          <i class="fa-solid fa-download text-base"></i> INSTALAR APLICATIVO
-        </button>
-
+          <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.07] pt-5 text-xs text-zinc-400">
+            <span>Planos a partir de <strong class="text-white">R$ 25,00/mês</strong></span>
+            <span class="hidden sm:inline text-zinc-700">•</span>
+            <span><i class="fa-solid fa-tv mr-1 text-gold"></i> Smart TV, TV Box, Celular e PC</span>
           </div>
         </div>
 
-        <div class="relative mx-auto w-full max-w-lg">
-          <div class="relative overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#121215]/90 p-3 shadow-2xl">
-            <div class="rounded-[1.5rem] border border-white/[0.06] bg-gradient-to-br from-[#191815] via-[#101012] to-[#09090b] p-6 sm:p-8">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black uppercase tracking-[.2em] text-zinc-300">DadoStreaming</span>
-                <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[10px] font-bold text-emerald-300">ONLINE 24H</span>
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#0F131C] shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/[0.07] bg-black/40 px-4 py-3">
+              <div class="flex items-center gap-2">
+                <img src="logo.png" alt="DadoStreaming" class="h-7 w-7 rounded-full object-cover" />
+                <span class="text-xs font-bold tracking-wide text-zinc-200">DadoStreaming Player</span>
               </div>
-                        <div class="my-6">
-            <div class="flex items-center gap-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3.5">
-              <img src="logo.png" alt="DadoStreaming" class="h-14 w-14 shrink-0 rounded-full object-cover shadow-gold" />
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span> Ao Vivo
+              </span>
+            </div>
+
+            <div class="relative aspect-video w-full overflow-hidden bg-zinc-950">
+              <img src="capa.png" alt="Catálogo DadoStreaming" class="h-full w-full object-cover opacity-85" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0F131C] via-[#0F131C]/30 to-transparent"></div>
+              <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+                <div>
+                  <span class="rounded bg-gold px-2 py-0.5 text-[9px] font-black uppercase text-black">Catálogo Completo</span>
+                  <p class="mt-1 text-sm font-bold text-white">2 Telas Simultâneas • Sem Antena</p>
+                </div>
+                <span class="rounded-lg border border-white/15 bg-black/60 px-2.5 py-1 text-[10px] font-bold text-zinc-200">4K / FHD</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 divide-x divide-white/[0.07] border-t border-white/[0.07] bg-black/30 py-3 text-center">
               <div>
-                <p class="text-base font-black tracking-tight text-white">Sua diversão, <span class="gold-text">do seu jeito.</span></p>
-                <p class="mt-0.5 text-xs text-zinc-400">Grade completa em HD e 4K com alta estabilidade.</p>
+                <p class="text-xs font-bold text-white">Filmes & Séries</p>
+                <p class="text-[10px] text-zinc-500">Atualizado</p>
               </div>
-            </div>
-
-            <div class="mt-3 grid grid-cols-2 gap-2.5">
-              <div class="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
-                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gold/15 text-xs text-gold"><i class="fa-solid fa-film"></i></span>
-                <div>
-                  <p class="text-xs font-bold text-white">Filmes & Séries</p>
-                  <p class="text-[10px] text-zinc-400">Lançamentos 4K</p>
-                </div>
+              <div>
+                <p class="text-xs font-bold text-white">Esportes</p>
+                <p class="text-[10px] text-zinc-500">Todos os jogos</p>
               </div>
-              <div class="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
-                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-500/15 text-xs text-emerald-400"><i class="fa-solid fa-futbol"></i></span>
-                <div>
-                  <p class="text-xs font-bold text-white">Esportes ao Vivo</p>
-                  <p class="text-[10px] text-zinc-400">Jogos e Premiere</p>
-                </div>
-              </div>
-              <div class="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
-                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-500/15 text-xs text-blue-400"><i class="fa-solid fa-satellite-dish"></i></span>
-                <div>
-                  <p class="text-xs font-bold text-white">Canais Completos</p>
-                  <p class="text-[10px] text-zinc-400">Abertos e Fechados</p>
-                </div>
-              </div>
-              <div class="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
-                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-purple-500/15 text-xs text-purple-400"><i class="fa-solid fa-bolt"></i></span>
-                <div>
-                  <p class="text-xs font-bold text-white">Anti-Travamento</p>
-                  <p class="text-[10px] text-zinc-400">Servidor P2P/IPTV</p>
-                </div>
+              <div>
+                <p class="text-xs font-bold text-white">Canais 24h</p>
+                <p class="text-[10px] text-zinc-500">Abertos e fechados</p>
               </div>
             </div>
           </div>
-
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center"><i class="fa-solid fa-tv text-base text-gold"></i><p class="mt-1.5 text-[11px] font-semibold text-zinc-300">Smart TV</p></div>
-            <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center"><i class="fa-solid fa-mobile-screen text-base text-gold"></i><p class="mt-1.5 text-[11px] font-semibold text-zinc-300">Celular</p></div>
-            <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center"><i class="fa-solid fa-laptop text-base text-gold"></i><p class="mt-1.5 text-[11px] font-semibold text-zinc-300">Computador</p></div>
-          </div>
-
-          </div>
-          <div class="hidden"><p class="text-lg font-black gold-text">R$ 25/mês</p></div>
         </div>
       </div>
     </section>
+
         <!-- 3. FAIXA DESLIZANTE DE CANAIS E STREAMINGS -->
   <section class="mx-auto max-w-5xl px-4 pt-8 sm:px-6 lg:px-8">
     <style>
@@ -325,7 +301,7 @@
       </div>
     </div>
   </section>
-              <!-- APLICATIVOS COMPATÍVEIS -->
+                <!-- APLICATIVOS COMPATÍVEIS -->
   <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6 lg:px-8">
     <div class="text-center">
       <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Compatibilidade Total</span>
@@ -333,56 +309,48 @@
       <p class="mt-2 text-xs text-zinc-400">Disponíveis na loja da sua Smart TV, TV Box, Celular ou Computador.</p>
     </div>
 
-            <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-        <img src="brasil.jpg" alt="Brasil IPTV" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-        <p class="mt-2.5 text-xs font-bold text-white">Brasil IPTV</p>
-        <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-      </div>
-
-      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-        <img src="hdplayer.jpg" alt="HD Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-        <p class="mt-2.5 text-xs font-bold text-white">HD Player</p>
-        <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-      </div>
-
-      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-        <img src="flexplayer.png" alt="Flex Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-        <p class="mt-2.5 text-xs font-bold text-white">Flex Player</p>
-        <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-      </div>
-
-      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-        <img src="fastplayer.png" alt="Fast Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-        <p class="mt-2.5 text-xs font-bold text-white">Fast Player</p>
-        <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-      </div>
-
-      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-        <img src="seeplay.png" alt="See Play" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-        <p class="mt-2.5 text-xs font-bold text-white">See Play</p>
-        <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-      </div>
-
-      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-        <img src="purple.jpg" alt="Purple Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-        <p class="mt-2.5 text-xs font-bold text-white">Purple Player</p>
-        <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-      </div>
-
-      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-        <img src="iptvio.jpg" alt="IPTV Player io" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-        <p class="mt-2.5 text-xs font-bold text-white">IPTV Player io</p>
-        <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-      </div>
-
-      <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-        <img src="max.jpg" alt="Max Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-        <p class="mt-2.5 text-xs font-bold text-white">Max Player</p>
-        <span class="text-[10px] text-zinc-400">TV • Android • Celular • PC</span>
+    <div class="mt-6 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1017] py-3.5">
+      <div class="faixa-marcas items-center gap-6 px-4 text-xs font-extrabold tracking-widest text-zinc-300 uppercase">
+        <span>BRASIL IPTV</span>
+        <span class="text-gold">•</span>
+        <span>HD PLAYER</span>
+        <span class="text-gold">•</span>
+        <span>FLEX PLAYER</span>
+        <span class="text-gold">•</span>
+        <span>FAST PLAYER</span>
+        <span class="text-gold">•</span>
+        <span>SEE PLAY</span>
+        <span class="text-gold">•</span>
+        <span>PURPLE PLAYER</span>
+        <span class="text-gold">•</span>
+        <span>IPTV PLAYER IO</span>
+        <span class="text-gold">•</span>
+        <span class="text-white">MAX PLAYER</span>
+        <span class="text-gold">•</span>
+        <span class="text-emerald-400">WPLAY P2P</span>
+        <span class="text-gold">•</span>
+        <span>BRASIL IPTV</span>
+        <span class="text-gold">•</span>
+        <span>HD PLAYER</span>
+        <span class="text-gold">•</span>
+        <span>FLEX PLAYER</span>
+        <span class="text-gold">•</span>
+        <span>FAST PLAYER</span>
+        <span class="text-gold">•</span>
+        <span>SEE PLAY</span>
+        <span class="text-gold">•</span>
+        <span>PURPLE PLAYER</span>
+        <span class="text-gold">•</span>
+        <span>IPTV PLAYER IO</span>
+        <span class="text-gold">•</span>
+        <span class="text-white">MAX PLAYER</span>
+        <span class="text-gold">•</span>
+        <span class="text-emerald-400">WPLAY P2P</span>
+        <span class="text-gold">•</span>
       </div>
     </div>
   </section>
+
 
 
 
@@ -474,45 +442,43 @@
                 <h3 class="text-sm font-bold text-gray-200">Escolha seu plano</h3>
                 <span class="text-xs text-gray-500">Selecione uma opção</span>
               </div>
-              <div class="grid gap-3 sm:grid-cols-3">
+                            <div class="grid gap-3.5 sm:grid-cols-3">
                 <label class="plan-option relative cursor-pointer">
                   <input type="radio" name="plan" value="1" data-price="25.00" data-label="1 Mês" checked />
-                  <span class="plan-box block h-full rounded-2xl border border-white/15 bg-black/25 p-4">
-                    <span class="block text-xs text-gray-400">PLANO MENSAL</span>
-                    <span class="mt-2 block text-2xl font-black">R$ 25<span class="text-sm">,00</span></span>
-                    <span class="mt-1 block text-xs text-gray-500">1 mês de acesso</span>
-                    <span class="mt-3 block text-[11px] font-semibold text-gold">2 telas simultâneas • Qualidade HD/4K</span>
+                  <span class="plan-box block h-full rounded-2xl p-5">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">Mensal</span>
+                    <span class="mt-2 block text-2xl font-extrabold text-white">R$ 25<span class="text-sm font-semibold text-zinc-400">,00</span></span>
+                    <span class="mt-1 block text-xs text-zinc-500">30 dias de acesso</span>
+                    <span class="mt-4 block border-t border-white/[0.06] pt-3 text-[11px] font-semibold text-gold">2 telas simultâneas • HD/4K</span>
                   </span>
                 </label>
+
                 <label class="plan-option relative cursor-pointer">
                   <input type="radio" name="plan" value="3" data-price="70.00" data-label="3 Meses" />
-                  <span class="absolute -top-2.5 right-3 z-10 rounded-full bg-gold px-2.5 py-1 text-[9px] font-black uppercase text-black shadow-md">🔥 Mais vendido</span>
-<span class="plan-box relative block h-full rounded-2xl border-2 border-gold bg-gradient-to-b from-amber-500/15 to-black/40 p-4 shadow-[0_0_20px_rgba(245,158,11,0.3)]">
-
-  <span class="block text-xs font-bold text-gold">PLANO TRIMESTRAL</span>
-  <span class="mt-2 block text-2xl font-black text-gold">R$ 70<span class="text-sm">,00</span></span>
-  <span class="mt-1 block text-xs text-gray-300">3 meses de acesso</span>
-  <span class="eco-badge mt-1.5 inline-block rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">Economize R$ 5,00</span>
-  <span class="mt-3 block text-[11px] font-semibold text-gold">2 telas simultâneas • Qualidade HD/4K</span>
-</span>
-
-
+                  <span class="plan-box relative block h-full rounded-2xl p-5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-gold">Trimestral</span>
+                      <span class="rounded-md bg-gold/15 px-2 py-0.5 text-[10px] font-bold text-gold">Popular</span>
+                    </div>
+                    <span class="mt-2 block text-2xl font-extrabold text-white">R$ 70<span class="text-sm font-semibold text-zinc-400">,00</span></span>
+                    <span class="mt-1 block text-xs text-zinc-400">90 dias de acesso</span>
+                    <span class="eco-badge mt-2 inline-block rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">Economize R$ 5,00</span>
+                    <span class="mt-3 block border-t border-white/[0.06] pt-3 text-[11px] font-semibold text-gold">2 telas simultâneas • HD/4K</span>
+                  </span>
                 </label>
+
                 <label class="plan-option relative cursor-pointer">
                   <input type="radio" name="plan" value="6" data-price="130.00" data-label="6 Meses" />
-                  <span class="plan-box block h-full rounded-2xl border border-white/15 bg-black/25 p-4">
-                    <span class="block text-xs text-gray-400">PLANO SEMESTRAL</span>
-                    <span class="mt-2 block text-2xl font-black">R$ 130<span class="text-sm">,00</span></span>
-                                      <span class="mt-1 block text-xs text-gray-500">6 meses de acesso</span>
-
-                                      <span class="eco-badge mt-1 inline-block rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">Economize R$ 20,00</span>
-
-                    
-
-                    <span class="mt-3 block text-[11px] font-semibold text-gold">2 telas simultâneas • Qualidade HD/4K</span>
+                  <span class="plan-box block h-full rounded-2xl p-5">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">Semestral</span>
+                    <span class="mt-2 block text-2xl font-extrabold text-white">R$ 130<span class="text-sm font-semibold text-zinc-400">,00</span></span>
+                    <span class="mt-1 block text-xs text-zinc-500">180 dias de acesso</span>
+                    <span class="eco-badge mt-2 inline-block rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">Economize R$ 20,00</span>
+                    <span class="mt-3 block border-t border-white/[0.06] pt-3 text-[11px] font-semibold text-gold">2 telas simultâneas • HD/4K</span>
                   </span>
                 </label>
               </div>
+
             </div>
                         <!-- SELETOR DE FORMA DE PAGAMENTO (APARECE EM 3 E 6 MESES) -->
             <div id="paymentMethodBox" class="hidden border-t border-white/10 pt-5">
