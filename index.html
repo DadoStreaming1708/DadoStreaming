@@ -265,7 +265,8 @@
 
           <h2 class="mt-0.5 text-xl font-black text-white sm:text-2xl">Em Alta na <span class="gold-text">DadoStreaming</span></h2>
         </div>
-        <button type="button" onclick="abrirModalTeste(event)" class="text-xs font-bold text-zinc-400 transition hover:text-gold">
+        <button type="button" onclick="abrirModalCatalogoCompleto()" class="text-xs font-bold text-zinc-400 transition hover:text-gold">
+
           Ver tudo <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
         </button>
       </div>
@@ -2574,5 +2575,58 @@ function alternarCamposMac() {
 
 
   </script>
+    <!-- MODAL CATÁLOGO COMPLETO (VER TUDO) -->
+  <div id="modalCatalogoCompleto" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div class="relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0F131C] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Top 10 • DadoStreaming</span>
+          <h3 class="text-base font-black text-white">Catálogo em Destaque</h3>
+        </div>
+        <button type="button" onclick="fecharModalCatalogoCompleto()" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-sm text-zinc-300 hover:bg-white/20 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="gradeCatalogoCompleto" class="grid grid-cols-2 gap-3 overflow-y-auto p-4 sm:grid-cols-3"></div>
+      <div class="border-t border-white/10 bg-black/40 p-4 text-center">
+        <button type="button" onclick="fecharModalCatalogoCompleto(); abrirModalTeste(event);" class="gold-button w-full rounded-xl py-3.5 text-xs font-black uppercase tracking-wider">
+          <i class="fa-solid fa-play mr-1.5"></i> Liberar Teste Grátis de 4 Horas
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function abrirModalCatalogoCompleto() {
+      const modal = document.getElementById('modalCatalogoCompleto');
+      const grade = document.getElementById('gradeCatalogoCompleto');
+      if (!modal || !grade) return;
+      const lista = (typeof cfgSite !== 'undefined' && Array.isArray(cfgSite.catalogo) && cfgSite.catalogo.length) ? cfgSite.catalogo : CATALOGO_PADRAO;
+      grade.innerHTML = lista.map((item, idx) => `
+        <div onclick="fecharModalCatalogoCompleto(); abrirModalTeste(event);" class="group relative cursor-pointer overflow-hidden rounded-xl border border-white/15 bg-[#141820]">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-zinc-900">
+            ${item.img ? `<img src="${item.img}" alt="${item.titulo}" class="h-full w-full object-cover" />` : ''}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent"></div>
+            <span class="absolute top-2 left-2 rounded bg-black/80 px-2 py-0.5 text-[10px] font-black text-gold border border-gold/40">#${idx + 1}</span>
+            ${item.selo ? `<span class="absolute top-2 right-2 rounded bg-gold px-1.5 py-0.5 text-[9px] font-black uppercase text-black">${item.selo}</span>` : ''}
+            <div class="absolute bottom-2.5 left-2.5 right-2.5">
+              <p class="truncate text-xs font-extrabold text-white">${item.titulo}</p>
+              <p class="truncate text-[10px] text-zinc-400">${item.sub || ''}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function fecharModalCatalogoCompleto() {
+      const modal = document.getElementById('modalCatalogoCompleto');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+
 </body>
 </html>
