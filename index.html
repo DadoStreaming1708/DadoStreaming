@@ -1802,24 +1802,30 @@
       { titulo: 'Saga Vingadores', sub: 'Ficção • Dublado', selo: '4K', img: 'https://tmdb.org' }
     ];
 
-    function renderizarCatalogoSite() {
+        function renderizarCatalogoSite() {
       const box = document.getElementById('listaCatalogoSite');
       if (!box) return;
       const lista = (Array.isArray(cfgSite.catalogo) && cfgSite.catalogo.length) ? cfgSite.catalogo : CATALOGO_PADRAO;
-      box.innerHTML = lista.map(item => `
-        <div onclick="abrirModalTeste(event)" class="group relative w-36 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#141820] transition hover:border-gold/60 sm:w-44">
-          <div class="relative aspect-[2/3] w-full overflow-hidden bg-gradient-to-b from-amber-500/20 via-zinc-900 to-[#0d1017]">
-            ${item.img ? `<img src="${item.img}" alt="${item.titulo}" onerror="this.style.display='none'" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />` : ''}
-            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent"></div>
-            ${item.selo ? `<span class="absolute top-2 left-2 rounded bg-gold px-1.5 py-0.5 text-[9px] font-black uppercase text-black">${item.selo}</span>` : ''}
-            <div class="absolute bottom-2.5 left-2.5 right-2.5">
-              <p class="truncate text-xs font-extrabold text-white">${item.titulo}</p>
-              <p class="text-[10px] text-zinc-400">${item.sub || ''}</p>
+      box.innerHTML = lista.map((item, idx) => `
+        <div onclick="abrirModalTeste(event)" class="group relative shrink-0 cursor-pointer pl-5 sm:pl-7">
+          <span class="pointer-events-none absolute -bottom-2 left-0 z-20 select-none text-[82px] font-black leading-none text-[#08090C] sm:text-[105px]" style="-webkit-text-stroke: 2.5px rgba(255,255,255,0.85); text-shadow: 0 8px 20px rgba(0,0,0,0.9);">
+            ${idx + 1}
+          </span>
+          <div class="relative w-32 overflow-hidden rounded-xl border border-white/15 bg-[#141820] transition group-hover:border-gold/70 sm:w-40">
+            <div class="relative aspect-[2/3] w-full overflow-hidden bg-gradient-to-b from-amber-500/20 via-zinc-900 to-[#0d1017]">
+              ${item.img ? `<img src="${item.img}" alt="${item.titulo}" onerror="this.style.display='none'" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />` : ''}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent"></div>
+              ${item.selo ? `<span class="absolute top-2 right-2 rounded bg-gold px-1.5 py-0.5 text-[9px] font-black uppercase text-black">${item.selo}</span>` : ''}
+              <div class="absolute bottom-2.5 left-4 right-2">
+                <p class="truncate text-xs font-extrabold text-white">${item.titulo}</p>
+                <p class="truncate text-[10px] text-zinc-400">${item.sub || ''}</p>
+              </div>
             </div>
           </div>
         </div>
       `).join('');
     }
+
 
     function renderizarCatalogoAdm() {
       const box = document.getElementById('admListaCatalogo');
