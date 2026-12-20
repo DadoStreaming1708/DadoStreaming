@@ -128,7 +128,8 @@
 
   <main>
             <section id="inicio" class="hero-bg relative overflow-hidden border-b border-white/[0.06]">
-      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+      <div class="mx-auto grid max-w-6xl items-center gap-7 px-4 py-7 sm:px-6 sm:py-14 lg:grid-cols-12 lg:px-8 lg:py-16">
+
         <div class="lg:col-span-7">
           <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-[11px] font-semibold tracking-wider text-zinc-300">
             <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Transmissão em 4K & Full HD • Ativação Imediata
@@ -141,17 +142,19 @@
           </p>
 
           <div class="mt-7 flex flex-wrap items-center gap-3">
-            <a href="#renovacao" class="gold-button inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider sm:text-sm">
+                        <a href="#teste" onclick="abrirModalTeste(event)"
+               class="gold-button inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-xs font-black uppercase tracking-wider sm:text-sm">
+              <i class="fa-solid fa-play text-xs"></i> Teste Grátis de 4 Horas
+            </a>
+            <a href="#renovacao" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-6 py-3.5 text-xs font-bold text-white transition hover:border-gold/50 hover:bg-white/10 sm:text-sm">
               Renovar Acesso
             </a>
-            <a href="#teste" onclick="abrirModalTeste(event)"
-               class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-6 py-3.5 text-xs font-bold text-white transition hover:border-gold/50 hover:bg-white/10 sm:text-sm">
-              <i class="fa-solid fa-play text-xs text-gold"></i> Testar 4h Grátis
-            </a>
-            <button type="button" onclick="abrirModalInstalar()" class="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-xs font-semibold text-zinc-400 transition hover:text-white">
+            <button type="button" onclick="abrirModalInstalar()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3.5 text-xs font-semibold text-zinc-400 transition hover:text-white">
               <i class="fa-solid fa-download text-gold"></i> Baixar App
             </button>
           </div>
+          <p class="mt-2.5 text-[11px] font-medium text-zinc-400">Conheça a plataforma antes de escolher seu plano • Liberação imediata</p>
+
 
           <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.07] pt-5 text-xs text-zinc-400">
             <span>Planos a partir de <strong class="text-white">R$ 25,00/mês</strong></span>
@@ -346,7 +349,7 @@
               <div>
                 <div class="flex flex-wrap items-center gap-1.5">
                   <p class="text-base font-black text-white">Sua internet roda em Full HD / 4K?</p>
-                  <span class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-400">Anti-travamento</span>
+                  <span class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-400">Qualidade 4K</span>
                 </div>
                 <p id="speedResultText" class="mt-1 text-xs leading-relaxed text-zinc-300">Faça um teste rápido de velocidade antes de assistir (a partir de 8 Mbps já roda liso).</p>
               </div>
@@ -724,6 +727,21 @@
           </summary>
           <p class="mt-3 text-xs leading-relaxed text-zinc-400">Não precisa de antena nem técnico. Basta ter internet e instalar um dos aplicativos compatíveis na sua Smart TV, TV Box, Celular ou Computador.</p>
         </details>
+                  <details class="glass group rounded-2xl border border-white/[0.08] p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-white">
+              <span>Como funciona o teste grátis de 4 horas?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-gold transition group-open:rotate-180"></i>
+            </summary>
+            <p class="mt-3 text-xs leading-relaxed text-zinc-400">Toque em <strong class="text-white">Teste Grátis de 4 Horas</strong>, informe seu WhatsApp e aparelho, e receba seu acesso liberado na hora sem compromisso e sem precisar cadastrar cartão.</p>
+          </details>
+          <details class="glass group rounded-2xl border border-white/[0.08] p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-white">
+              <span>Como recebo meu usuário e senha após ativar?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-gold transition group-open:rotate-180"></i>
+            </summary>
+            <p class="mt-3 text-xs leading-relaxed text-zinc-400">Assim que o teste ou o pagamento via Pix é confirmado, você recebe seu <strong class="text-white">usuário, senha e tutorial rápido</strong> direto na tela e no seu WhatsApp.</p>
+          </details>
+
       </div>
     </section>
 
