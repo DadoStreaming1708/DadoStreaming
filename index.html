@@ -127,7 +127,11 @@
 
   <main>
             <section id="inicio" class="hero-bg relative overflow-hidden border-b border-white/[0.06]">
-      <div class="mx-auto grid max-w-6xl items-center gap-7 px-4 py-7 sm:px-6 sm:py-14 lg:grid-cols-12 lg:px-8 lg:py-16">
+              <img src="capa.png" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 blur-[1px]" />
+<div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07090E]/70 via-[#07090E]/85 to-[#07090E]"></div>
+
+                <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-7 px-4 py-7 sm:px-6 sm:py-14 lg:grid-cols-12 lg:px-8 lg:py-16">
+
 
         <div class="lg:col-span-7">
           <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-[11px] font-semibold tracking-wider text-zinc-300">
@@ -140,18 +144,19 @@
             Filmes, séries, canais abertos, fechados e esportes ao vivo em uma experiência prática para os seus dispositivos.
           </p>
 
-          <div class="mt-7 flex flex-wrap items-center gap-3">
-                        <a href="#teste" onclick="abrirModalTeste(event)"
-               class="gold-button inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-xs font-black uppercase tracking-wider sm:text-sm">
+                   <div class="mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+            <a href="#teste" onclick="abrirModalTeste(event)"
+               class="gold-button col-span-2 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-4 text-xs font-black uppercase tracking-wider sm:py-3.5 sm:text-sm">
               <i class="fa-solid fa-play text-xs"></i> Teste Grátis de 4 Horas
             </a>
-            <a href="#renovacao" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-6 py-3.5 text-xs font-bold text-white transition hover:border-gold/50 hover:bg-white/10 sm:text-sm">
+            <a href="#renovacao" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3.5 text-xs font-bold text-white transition hover:border-gold/50 hover:bg-white/10 sm:px-6 sm:text-sm">
               Renovar Acesso
             </a>
-            <button type="button" onclick="abrirModalInstalar()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3.5 text-xs font-semibold text-zinc-400 transition hover:text-white">
+            <button type="button" onclick="abrirModalInstalar()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3.5 text-xs font-semibold text-zinc-300 transition hover:text-white">
               <i class="fa-solid fa-download text-gold"></i> Baixar App
             </button>
           </div>
+
           <p class="mt-2.5 text-[11px] font-medium text-zinc-400">Conheça a plataforma antes de escolher seu plano • Liberação imediata</p>
 
 
