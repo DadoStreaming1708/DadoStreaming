@@ -334,23 +334,29 @@
 
 
     <!-- 4. TESTE DE VELOCIDADE DA INTERNET INTEGRADO -->
-    <div class="mt-6 rounded-2xl border border-gold/30 bg-gradient-to-r from-[#171510] via-[#11151c] to-[#171510] p-4 sm:p-5">
-      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
-        <div class="flex items-center gap-3.5 text-left">
-          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold/15 text-lg text-gold">
-            <i class="fa-solid fa-gauge-high"></i>
-          </span>
-          <div>
-            <p class="text-sm font-black text-white">Sua internet roda em Full HD / 4K?</p>
-            <p id="speedResultText" class="text-xs text-zinc-400">Faça um teste rápido de velocidade antes de assistir (a partir de 8 Mbps já roda!).</p>
-
+            <div class="mt-6 rounded-2xl border border-white/10 bg-gradient-to-br from-[#141822] via-[#0F131C] to-[#0B0E14] p-5 sm:p-6">
+          <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <div class="flex items-center gap-4 text-left">
+              <div class="shrink-0 text-center">
+                <span class="pointer-events-none block select-none text-3xl font-black leading-none text-[#0F131C] sm:text-4xl" style="-webkit-text-stroke: 1.6px rgba(245,197,24,0.9);">
+                  8+
+                </span>
+                <span class="mt-1 block text-[9px] font-extrabold uppercase tracking-wider text-gold">Mbps</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <p class="text-base font-black text-white">Sua internet roda em Full HD / 4K?</p>
+                  <span class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-emerald-400">Anti-travamento</span>
+                </div>
+                <p id="speedResultText" class="mt-1 text-xs leading-relaxed text-zinc-300">Faça um teste rápido de velocidade antes de assistir (a partir de 8 Mbps já roda liso).</p>
+              </div>
+            </div>
+            <button type="button" id="btnTestarVelocidade" onclick="rodarTesteVelocidade()" class="gold-button w-full shrink-0 rounded-xl px-5 py-3.5 text-xs font-black uppercase tracking-wider sm:w-auto">
+              <i class="fa-solid fa-gauge-high mr-1.5"></i> Testar Minha Internet
+            </button>
           </div>
         </div>
-        <button type="button" id="btnTestarVelocidade" onclick="rodarTesteVelocidade()" class="gold-button w-full shrink-0 rounded-xl px-5 py-3 text-xs font-black uppercase tracking-wider sm:w-auto">
-          <i class="fa-solid fa-bolt mr-1"></i> Testar Minha Internet
-        </button>
-      </div>
-    </div>
+
   </section>
 
   <!-- SEÇÃO VÍDEO DEMONSTRATIVO -->
@@ -2552,19 +2558,7 @@ function alternarCamposMac() {
   </script>
 </body>
 </html>
-s://' + dominio + '/__down?bytes=3000000&r=' + Date.now();
-      const res = await fetch(urlTeste, { cache: 'no-store' });
-      const blob = await res.blob();
-      const fim = performance.now();
-
-      const segundos = (fim - inicio) / 1000;
-      const megabits = (blob.size * 8) / (1024 * 1024);
-      const mbps = Math.round(megabits / segundos);
-
-      if (mbps >= 25) {
-        txt.className = 'text-xs font-bold text-emerald-400';
-        txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Excelente! Roda canais em 4K e Full HD sem travar.';
-      } else if (mbps >= 8) {
+f (mbps >= 8) {
         txt.className = 'text-xs font-bold text-gold';
         txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Boa! Roda canais em HD e Full HD normalmente.';
       } else {
