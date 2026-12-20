@@ -266,7 +266,8 @@
         </button>
       </div>
       <!-- Fileira Horizontal de Capas Estilo Netflix -->
-      <div class="mb-5 flex gap-3.5 overflow-x-auto pb-2" style="scrollbar-width: none;">
+      <div id="listaCatalogoSite" class="mb-5 flex gap-3.5 overflow-x-auto pb-2" style="scrollbar-width: none;">
+
         <div onclick="abrirModalTeste(event)" class="group relative w-36 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#141820] transition hover:border-gold/60 sm:w-44">
           <div class="relative aspect-[2/3] w-full overflow-hidden bg-gradient-to-b from-amber-500/20 via-zinc-900 to-[#0d1017]">
             <img src="https://tmdb.org" alt="Lançamentos" onerror="this.style.display='none'" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
@@ -1085,6 +1086,33 @@
         <div><label class="text-xs text-gray-400">Detalhe dos Planos</label><input type="text" id="editPlanDetail" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
         <div><label class="text-xs text-gray-400">Título Seção Revendedor</label><input type="text" id="editRevTitle" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
         <div><label class="text-xs text-gray-400">Senha do ADM (padrão 1234)</label><input type="text" id="editAdmPass" class="mt-1 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white"></div>
+                  <!-- GERENCIADOR DO CATÁLOGO EM ALTA -->
+          <div class="border-t border-white/10 pt-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h5 class="text-xs font-black uppercase tracking-wider text-gold">Catálogo Em Alta (Capas do Site)</h5>
+              <span class="text-[10px] text-zinc-400">Salva na nuvem</span>
+            </div>
+
+            <div class="grid gap-2 sm:grid-cols-2">
+              <input type="text" id="catTitulo" placeholder="Nome (ex: Deadpool & Wolverine)" class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-xs text-white" />
+              <input type="text" id="catSub" placeholder="Categoria (ex: Ação • Dublado)" class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-xs text-white" />
+              <input type="text" id="catSelo" placeholder="Selo (ex: 4K HDR, Top 10, Ao Vivo)" class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-xs text-white" />
+              <input type="text" id="catImg" placeholder="Link da Imagem (URL https://...)" class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-xs text-white" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-bold text-zinc-200 hover:border-gold/50">
+                <i class="fa-solid fa-image text-gold mr-1"></i> Escolher Foto do Celular
+                <input type="file" accept="image/*" onchange="carregarFotoCatalogoAdm(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="adicionarItemCatalogoAdm()" class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-black text-black">
+                + Adicionar Capa
+              </button>
+            </div>
+
+            <div id="admListaCatalogo" class="space-y-2 pt-1"></div>
+          </div>
+
         <button type="button" onclick="salvarTudoAdm()" class="gold-button rounded-xl px-6 py-3 text-xs font-black">SALVAR TEXTOS</button>
       </div>
     </div>
@@ -1669,6 +1697,9 @@
           l.href = l.href.replace(/wa\.me\/\d+/, 'wa.me/' + zapLimpo);
         });
       }
+                renderizarCatalogoSite();
+      renderizarCatalogoAdm();
+
     }
 
     document.querySelectorAll('.faq-question').forEach((button) => {
@@ -1762,6 +1793,94 @@
 
       atualizarSiteCompleto(false);
       alert('Configurações salvas na nuvem com sucesso!');
+    }
+    const CATALOGO_PADRAO = [
+      { titulo: 'Deadpool & Wolverine', sub: 'Ação • Dublado', selo: '4K HDR', img: 'https://tmdb.org' },
+      { titulo: 'Divertida Mente 2', sub: 'Animação • Família', selo: 'Top 10', img: 'https://tmdb.org' },
+      { titulo: 'The Boys • T4', sub: 'Série • Completa', selo: 'Série', img: 'https://tmdb.org' },
+      { titulo: 'Meu Malvado Favorito 4', sub: 'Comédia • Dublado', selo: 'Full HD', img: 'https://tmdb.org' },
+      { titulo: 'Saga Vingadores', sub: 'Ficção • Dublado', selo: '4K', img: 'https://tmdb.org' }
+    ];
+
+    function renderizarCatalogoSite() {
+      const box = document.getElementById('listaCatalogoSite');
+      if (!box) return;
+      const lista = (Array.isArray(cfgSite.catalogo) && cfgSite.catalogo.length) ? cfgSite.catalogo : CATALOGO_PADRAO;
+      box.innerHTML = lista.map(item => `
+        <div onclick="abrirModalTeste(event)" class="group relative w-36 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#141820] transition hover:border-gold/60 sm:w-44">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-gradient-to-b from-amber-500/20 via-zinc-900 to-[#0d1017]">
+            ${item.img ? `<img src="${item.img}" alt="${item.titulo}" onerror="this.style.display='none'" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />` : ''}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent"></div>
+            ${item.selo ? `<span class="absolute top-2 left-2 rounded bg-gold px-1.5 py-0.5 text-[9px] font-black uppercase text-black">${item.selo}</span>` : ''}
+            <div class="absolute bottom-2.5 left-2.5 right-2.5">
+              <p class="truncate text-xs font-extrabold text-white">${item.titulo}</p>
+              <p class="text-[10px] text-zinc-400">${item.sub || ''}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderizarCatalogoAdm() {
+      const box = document.getElementById('admListaCatalogo');
+      if (!box) return;
+      if (!Array.isArray(cfgSite.catalogo)) cfgSite.catalogo = [...CATALOGO_PADRAO];
+      box.innerHTML = cfgSite.catalogo.map((item, idx) => `
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-xs">
+          <div class="flex items-center gap-2.5 overflow-hidden">
+            ${item.img ? `<img src="${item.img}" class="h-10 w-7 shrink-0 rounded object-cover" />` : ''}
+            <div class="truncate">
+              <p class="truncate font-bold text-white">${item.titulo}</p>
+              <p class="truncate text-[10px] text-zinc-400">${item.selo || ''} • ${item.sub || ''}</p>
+            </div>
+          </div>
+          <button type="button" onclick="removerItemCatalogoAdm(${idx})" class="shrink-0 rounded-lg bg-red-500/20 px-2.5 py-1.5 text-[11px] font-bold text-red-400">Excluir</button>
+        </div>
+      `).join('');
+    }
+
+    function carregarFotoCatalogoAdm(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 320;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          document.getElementById('catImg').value = canvas.toDataURL('image/jpeg', 0.78);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function adicionarItemCatalogoAdm() {
+      const titulo = document.getElementById('catTitulo').value.trim();
+      const sub = document.getElementById('catSub').value.trim();
+      const selo = document.getElementById('catSelo').value.trim() || '4K';
+      const img = document.getElementById('catImg').value.trim();
+      if (!titulo) return alert('Digite o nome do filme, série ou jogo!');
+      if (!Array.isArray(cfgSite.catalogo)) cfgSite.catalogo = [...CATALOGO_PADRAO];
+      cfgSite.catalogo.unshift({ titulo, sub, selo, img });
+      document.getElementById('catTitulo').value = '';
+      document.getElementById('catSub').value = '';
+      document.getElementById('catSelo').value = '';
+      document.getElementById('catImg').value = '';
+      renderizarCatalogoAdm();
+      renderizarCatalogoSite();
+      alert('Capa adicionada! Clique em SALVAR TEXTOS abaixo para gravar na nuvem.');
+    }
+
+    function removerItemCatalogoAdm(idx) {
+      if (!Array.isArray(cfgSite.catalogo)) return;
+      cfgSite.catalogo.splice(idx, 1);
+      renderizarCatalogoAdm();
+      renderizarCatalogoSite();
     }
 
     async function salvarClienteAdm() {
