@@ -2558,22 +2558,3 @@ function alternarCamposMac() {
   </script>
 </body>
 </html>
-f (mbps >= 8) {
-        txt.className = 'text-xs font-bold text-gold';
-        txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Boa! Roda canais em HD e Full HD normalmente.';
-      } else {
-        txt.className = 'text-xs font-bold text-amber-300';
-        txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Roda canais em SD e HD (para 4K, prefira Wi-Fi perto do roteador).';
-      }
-    } catch (e) {
-      txt.textContent = 'Nao foi possivel medir agora. Tente novamente no Wi-Fi.';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Testar Novamente';
-    }
-  }
-
-
-  </script>
-</body>
-</html>
