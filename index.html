@@ -2543,34 +2543,38 @@ function alternarCamposMac() {
     txt.className = 'text-xs font-semibold text-amber-300';
     txt.textContent = 'Testando velocidade da sua conexao...';
 
-    try {
-      const inicio = performance.now();
-      const dominio = ['speed', 'cloudflare', 'com'].join('.');
-      const urlTeste = 'https://' + dominio + '/__down?bytes=3000000&r=' + Date.now();
-      const res = await fetch(urlTeste, { cache: 'no-store' });
-      const blob = await res.blob();
-      const fim = performance.now();
+          try {
+        const dominio = ['speed', 'cloudflare', 'com'].join('.');
+        const inicio = performance.now();
+        const requisicoes = [0, 1].map(() =>
+          fetch('https://' + dominio + '/__down?bytes=6000000&r=' + Math.random(), { cache: 'no-store' })
+            .then(res => res.blob())
+        );
+        const blobs = await Promise.all(requisicoes);
+        const fim = performance.now();
 
-      const segundos = (fim - inicio) / 1000;
-      const megabits = (blob.size * 8) / (1024 * 1024);
-      const mbps = Math.round(megabits / segundos);
+        const totalBytes = blobs.reduce((soma, b) => soma + b.size, 0);
+        const segundos = (fim - inicio) / 1000;
+        const megabits = (totalBytes * 8) / (1024 * 1024);
+        const mbps = (megabits / segundos).toFixed(1);
 
-      if (mbps >= 25) {
-        txt.className = 'text-xs font-bold text-emerald-400';
-        txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Excelente! Roda canais em 4K e Full HD sem travar.';
-      } else if (mbps >= 8) {
-        txt.className = 'text-xs font-bold text-gold';
-        txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Boa! Roda canais em HD e Full HD normalmente.';
-      } else {
-        txt.className = 'text-xs font-bold text-amber-300';
-        txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Roda canais em SD e HD (para 4K, prefira Wi-Fi perto do roteador).';
+        if (parseFloat(mbps) >= 25) {
+          txt.className = 'mt-1 text-xs font-bold leading-relaxed text-emerald-400';
+          txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Excelente! Roda canais em 4K e Full HD sem travar.';
+        } else if (parseFloat(mbps) >= 8) {
+          txt.className = 'mt-1 text-xs font-bold leading-relaxed text-gold';
+          txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Boa! Roda canais em HD e Full HD normalmente.';
+        } else {
+          txt.className = 'mt-1 text-xs font-bold leading-relaxed text-amber-300';
+          txt.textContent = 'Sua internet deu ' + mbps + ' Mbps - Roda canais em SD e HD (para 4K, prefira Wi-Fi perto do roteador).';
+        }
+      } catch (e) {
+        txt.textContent = 'Não foi possível medir agora. Tente novamente no Wi-Fi.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Testar Novamente';
       }
-    } catch (e) {
-      txt.textContent = 'Nao foi possivel medir agora. Tente novamente no Wi-Fi.';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Testar Novamente';
-    }
+
   }
 
 
