@@ -270,6 +270,11 @@
           Ver tudo <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
         </button>
       </div>
+      <div class="relative mt-5">
+  <button type="button" onclick="rolarCatalogo(-1)" aria-label="Anterior" class="absolute left-0 top-1/2 z-30 flex h-24 w-7 -translate-y-1/2 items-center justify-center rounded-r-xl border border-white/10 bg-[#141822]/90 text-white shadow-lg transition hover:border-gold hover:text-gold">
+    <i class="fa-solid fa-chevron-left text-xs"></i>
+  </button>
+
       <!-- Fileira Horizontal de Capas Estilo Netflix -->
       <div id="listaCatalogoSite" class="mb-5 flex gap-3.5 overflow-x-auto pb-2" style="scrollbar-width: none;">
 
@@ -333,6 +338,11 @@
           </div>
         </div>
       </div>
+                  <button type="button" onclick="rolarCatalogo(1)" aria-label="Próximo" class="absolute right-0 top-1/2 z-30 flex h-24 w-7 -translate-y-1/2 items-center justify-center rounded-l-xl border border-white/10 bg-[#141822]/90 text-white shadow-lg transition hover:border-gold hover:text-gold">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+
 
     </section>
 
@@ -393,7 +403,8 @@
           </div>
 
           <div class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0F131C] p-6">
-            <span class="pointer-events-none select-none text-5xl font-black leading-none text-[#0F131C]" style="-webkit-text-stroke: 1.8px rgba(245,197,24,0.85);">
+            <span class="pointer-events-none select-none text-5xl font-black leading-none text-[#0F131C]" style="-webkit-text-stroke: 1.8px rgba(56,189,248,0.9);">
+
               02
             </span>
             <h3 class="mt-4 text-lg font-extrabold text-white">Pague via Pix</h3>
@@ -401,9 +412,8 @@
               Escaneie o QR Code ou use o Pix Copia e Cola direto no app do seu banco.
             </p>
           </div>
-
           <div class="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0F131C] p-6">
-            <span class="pointer-events-none select-none text-5xl font-black leading-none text-[#0F131C]" style="-webkit-text-stroke: 1.8px rgba(52,211,153,0.9);">
+            <span class="pointer-events-none select-none text-5xl font-black leading-none text-[#0F131C]" style="-webkit-text-stroke: 1.8px rgba(255,255,255,0.9);">
               03
             </span>
             <h3 class="mt-4 text-lg font-extrabold text-white">Liberação na hora</h3>
@@ -412,6 +422,7 @@
             </p>
           </div>
         </div>
+
 
   </section>
                 <!-- APLICATIVOS COMPATÍVEIS -->
@@ -2667,6 +2678,12 @@ function alternarCamposMac() {
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
+        function rolarCatalogo(direcao) {
+      const box = document.getElementById('listaCatalogoSite');
+      if (!box) return;
+      box.scrollBy({ left: direcao * 260, behavior: 'smooth' });
+    }
+
   </script>
 
 </body>
