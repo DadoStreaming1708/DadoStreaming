@@ -821,26 +821,29 @@
   <div class="text-center">
     <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Avaliações Reais</span>
     <h2 class="mt-2 text-2xl font-black sm:text-3xl">O que nossos <span class="gold-text">Clientes Dizem</span></h2>
-    <p class="mt-2 text-xs text-zinc-400">⭐⭐⭐⭐⭐ 4.9 / 5 baseado em clientes ativos</p>
+    <p class="mt-2 text-xs text-zinc-400">⭐⭐⭐⭐⭐ <strong class="text-white">4.9 / 5</strong> • <span id="total-feedbacks-texto">Avaliações de clientes ativos</span></p>
   </div>
 
-  <!-- Grade dos cards -->
+  <!-- Grade dos 3 cards principais -->
   <div id="lista-feedbacks" class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     <!-- Carrega automático do Supabase -->
   </div>
 
-  <!-- Botão para abrir o formulário -->
-  <div class="mt-6 text-center">
-    <button type="button" onclick="abrirModalFeedback()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-3 text-xs font-bold text-zinc-200 transition hover:border-gold/40 hover:text-gold">
-      <i class="fa-solid fa-star text-gold"></i> DEIXAR MINHA AVALIAÇÃO
+  <!-- Botões de ação -->
+  <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+    <button type="button" onclick="abrirModalFeedback()" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-5 py-3 text-xs font-bold text-gold transition hover:bg-gold hover:text-black sm:w-auto">
+      <i class="fa-solid fa-star"></i> DEIXAR MINHA AVALIAÇÃO
+    </button>
+    <button id="btn-ver-todas-fb" type="button" onclick="abrirModalTodasAvaliacoes()" class="hidden inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-3 text-xs font-bold text-zinc-200 transition hover:border-white/30 hover:text-white sm:w-auto">
+      <i class="fa-solid fa-comments text-gold"></i> VER TODAS AS AVALIAÇÕES (<span id="qtd-todas-fb">0</span>)
     </button>
   </div>
 </section>
 
 <!-- MODAL PARA ENVIAR FEEDBACK -->
-<div id="modal-feedback" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
+<div id="modal-feedback" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4" onclick="if(event.target===this) fecharModalFeedback()">
   <div class="w-full max-w-sm rounded-3xl border border-gold/40 bg-[#141414] p-5 shadow-2xl">
-    <div class="flex items-center justify-between mb-3">
+    <div class="mb-3 flex items-center justify-between">
       <span class="text-xs font-black uppercase tracking-wider text-gold">Avaliar DadoStreaming</span>
       <button type="button" onclick="fecharModalFeedback()" class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-white">X</button>
     </div>
@@ -881,6 +884,25 @@
     </div>
   </div>
 </div>
+
+<!-- MODAL VER TODAS AS AVALIAÇÕES -->
+<div id="modal-todas-avaliacoes" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4" onclick="if(event.target===this) fecharModalTodasAvaliacoes()">
+  <div class="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-3xl border border-gold/40 bg-[#141414] p-5 shadow-2xl">
+    <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Clientes Verificados</span>
+        <h3 class="text-base font-black text-white">Todas as Avaliações</h3>
+      </div>
+      <button type="button" onclick="fecharModalTodasAvaliacoes()" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white">X</button>
+    </div>
+
+    <!-- Lista com rolagem interna -->
+    <div id="lista-todas-feedbacks" class="grid gap-3 overflow-y-auto pr-1 sm:grid-cols-2">
+      <!-- Carrega todas as avaliações aprovadas -->
+    </div>
+  </div>
+</div>
+
 
   </main>
     <footer class="border-t border-white/10 bg-black px-4 pt-8 pb-24 sm:px-6 sm:pb-10 lg:px-8">
@@ -2776,6 +2798,8 @@ function alternarCamposMac() {
 
   </script>
 <script>
+  let todasAvaliacoesCache = [];
+
   function abrirModalFeedback() {
     const modal = document.getElementById('modal-feedback');
     modal.classList.remove('hidden');
@@ -2788,21 +2812,53 @@ function alternarCamposMac() {
     modal.classList.remove('flex');
   }
 
+  function abrirModalTodasAvaliacoes() {
+    const modal = document.getElementById('modal-todas-avaliacoes');
+    const listaModal = document.getElementById('lista-todas-feedbacks');
+
+    listaModal.innerHTML = todasAvaliacoesCache.map(item => `
+      <div class="rounded-2xl border border-white/[0.08] bg-black/40 p-4">
+        <div class="mb-2 text-xs text-gold">${'⭐'.repeat(item.estrelas)}</div>
+        <p class="mb-3 text-xs leading-relaxed text-zinc-300">"${item.comentario}"</p>
+        <div class="text-xs">
+          <strong class="text-white">${item.nome}</strong>
+          <span class="text-zinc-500"> • ${item.dispositivo || 'Cliente ativo'}</span>
+        </div>
+      </div>
+    `).join('');
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function fecharModalTodasAvaliacoes() {
+    const modal = document.getElementById('modal-todas-avaliacoes');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
   async function carregarFeedbacks() {
     const { data, error } = await supabase
       .from('feedbacks')
       .select('*')
       .eq('aprovado', true)
-      .order('criado_em', { ascending: false })
-      .limit(6);
+      .order('criado_em', { ascending: false });
 
     const container = document.getElementById('lista-feedbacks');
+    const btnVerTodas = document.getElementById('btn-ver-todas-fb');
+    const textoTotal = document.getElementById('total-feedbacks-texto');
+
     if (error || !data || data.length === 0) {
       container.innerHTML = '<p class="col-span-full text-center text-xs text-zinc-500">Seja o primeiro a deixar sua avaliação!</p>';
       return;
     }
 
-    container.innerHTML = data.map(item => `
+    todasAvaliacoesCache = data;
+    textoTotal.textContent = `${data.length} ${data.length === 1 ? 'avaliação verificada' : 'avaliações verificadas'}`;
+
+    // Mostra apenas os 3 primeiros cards na tela principal
+    const tresPrimeiros = data.slice(0, 3);
+    container.innerHTML = tresPrimeiros.map(item => `
       <div class="glass rounded-2xl border border-white/[0.08] p-5">
         <div class="mb-2 text-xs text-gold">${'⭐'.repeat(item.estrelas)}</div>
         <p class="mb-3 text-xs leading-relaxed text-zinc-300">"${item.comentario}"</p>
@@ -2812,6 +2868,13 @@ function alternarCamposMac() {
         </div>
       </div>
     `).join('');
+
+    // Só mostra o botão "Ver todas" quando houver mais de 3 avaliações aprovadas
+    if (data.length > 3) {
+      document.getElementById('qtd-todas-fb').textContent = data.length;
+      btnVerTodas.classList.remove('hidden');
+      btnVerTodas.classList.add('inline-flex');
+    }
   }
 
   async function enviarFeedback() {
@@ -2841,6 +2904,7 @@ function alternarCamposMac() {
 
   document.addEventListener('DOMContentLoaded', carregarFeedbacks);
 </script>
+
 
 </body>
 </html>
