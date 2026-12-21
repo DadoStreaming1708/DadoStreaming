@@ -2854,42 +2854,53 @@ function alternarCamposMac() {
   }
 
   async function carregarFeedbacks() {
-    const { data, error } = await supabase
-      .from('feedbacks')
-      .select('*')
-      .eq('aprovado', true)
-      .order('criado_em', { ascending: false });
-
     const container = document.getElementById('lista-feedbacks');
     const btnVerTodas = document.getElementById('btn-ver-todas-fb');
     const textoTotal = document.getElementById('total-feedbacks-texto');
 
-    if (error || !data || data.length === 0) {
-      container.innerHTML = '<p class="col-span-full text-center text-xs text-zinc-500">Seja o primeiro a deixar sua avaliação!</p>';
-      return;
-    }
+    try {
+      const res = await fetch(`${SUPA_URL}/rest/v1/feedbacks?aprovado=eq.true&order=criado_em.desc`, {
+        headers: {
+          'apikey': SUPA_KEY,
+          'Authorization': `Bearer ${SUPA_KEY}`
+        }
+      });
+      const data = await res.json();
 
-    todasAvaliacoesCache = data;
-    textoTotal.textContent = `${data.length} ${data.length === 1 ? 'avaliação verificada' : 'avaliações verificadas'}`;
+      if (!Array.isArray(data) || data.length === 0) {
+        container.innerHTML = '<p class="col-span-full text-center text-xs text-zinc-500">Seja o primeiro a deixar sua avaliação!</p>';
+        if (btnVerTodas) {
+          btnVerTodas.classList.add('hidden');
+          btnVerTodas.classList.remove('inline-flex');
+        }
+        return;
+      }
 
-    // Mostra apenas os 3 primeiros cards na tela principal
-    const tresPrimeiros = data.slice(0, 3);
-    container.innerHTML = tresPrimeiros.map(item => `
-      <div class="glass rounded-2xl border border-white/[0.08] p-5">
-        <div class="mb-2 text-xs text-gold">${'⭐'.repeat(item.estrelas)}</div>
-        <p class="mb-3 text-xs leading-relaxed text-zinc-300">"${item.comentario}"</p>
-        <div class="text-xs">
-          <strong class="text-white">${item.nome}</strong>
-          <span class="text-zinc-500"> • ${item.dispositivo || 'Cliente ativo'}</span>
+      todasAvaliacoesCache = data;
+      textoTotal.textContent = `${data.length} ${data.length === 1 ? 'avaliação verificada' : 'avaliações verificadas'}`;
+
+      const tresPrimeiros = data.slice(0, 3);
+      container.innerHTML = tresPrimeiros.map(item => `
+        <div class="glass rounded-2xl border border-white/[0.08] p-5">
+          <div class="mb-2 text-xs text-gold">${'⭐'.repeat(item.estrelas)}</div>
+          <p class="mb-3 text-xs leading-relaxed text-zinc-300">"${item.comentario}"</p>
+          <div class="text-xs">
+            <strong class="text-white">${item.nome}</strong>
+            <span class="text-zinc-500"> • ${item.dispositivo || 'Cliente ativo'}</span>
+          </div>
         </div>
-      </div>
-    `).join('');
+      `).join('');
 
-    // Só mostra o botão "Ver todas" quando houver mais de 3 avaliações aprovadas
-    if (data.length > 3) {
-      document.getElementById('qtd-todas-fb').textContent = data.length;
-      btnVerTodas.classList.remove('hidden');
-      btnVerTodas.classList.add('inline-flex');
+      if (data.length > 3) {
+        document.getElementById('qtd-todas-fb').textContent = data.length;
+        btnVerTodas.classList.remove('hidden');
+        btnVerTodas.classList.add('inline-flex');
+      } else {
+        btnVerTodas.classList.add('hidden');
+        btnVerTodas.classList.remove('inline-flex');
+      }
+    } catch (e) {
+      container.innerHTML = '<p class="col-span-full text-center text-xs text-zinc-500">Seja o primeiro a deixar sua avaliação!</p>';
     }
   }
 
@@ -2904,89 +2915,117 @@ function alternarCamposMac() {
       return;
     }
 
-    const { error } = await supabase
-      .from('feedbacks')
-      .insert([{ nome, dispositivo, estrelas, comentario }]);
+    try {
+      const res = await fetch(`${SUPA_URL}/rest/v1/feedbacks`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPA_KEY,
+          'Authorization': `Bearer ${SUPA_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ nome, dispositivo, estrelas, comentario })
+      });
 
-    if (error) {
-      alert('Erro ao enviar avaliação. Tente novamente.');
-    } else {
+      if (!res.ok) throw new Error('Erro ao salvar');
+
       alert('Obrigado! Sua avaliação foi enviada e aparecerá no site após aprovação.');
       document.getElementById('fb-nome').value = '';
       document.getElementById('fb-comentario').value = '';
       fecharModalFeedback();
+      carregarFeedbacksAdm();
+    } catch (e) {
+      alert('Erro ao enviar avaliação. Tente novamente.');
     }
   }
 
-    async function carregarFeedbacksAdm() {
+  async function carregarFeedbacksAdm() {
     const container = document.getElementById('lista-feedbacks-adm');
     if (!container) return;
 
-    const { data, error } = await supabase
-      .from('feedbacks')
-      .select('*')
-      .order('criado_em', { ascending: false });
+    try {
+      const res = await fetch(`${SUPA_URL}/rest/v1/feedbacks?order=criado_em.desc`, {
+        headers: {
+          'apikey': SUPA_KEY,
+          'Authorization': `Bearer ${SUPA_KEY}`
+        }
+      });
+      const data = await res.json();
 
-    if (error || !data || data.length === 0) {
-      container.innerHTML = '<p class="text-xs text-zinc-500">Nenhuma avaliação recebida ainda.</p>';
-      return;
-    }
+      if (!Array.isArray(data) || data.length === 0) {
+        container.innerHTML = '<p class="text-xs text-zinc-500">Nenhuma avaliação recebida ainda.</p>';
+        return;
+      }
 
-    container.innerHTML = data.map(item => `
-      <div class="rounded-xl border ${item.aprovado ? 'border-white/10 bg-white/[0.03]' : 'border-gold/50 bg-gold/5'} p-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <strong class="text-xs text-white">${item.nome}</strong>
-            <span class="text-[11px] text-zinc-400"> • ${item.dispositivo || 'Cliente'} (${item.estrelas}⭐)</span>
+      container.innerHTML = data.map(item => `
+        <div class="rounded-xl border ${item.aprovado ? 'border-white/10 bg-white/[0.03]' : 'border-gold/50 bg-gold/5'} p-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <strong class="text-xs text-white">${item.nome}</strong>
+              <span class="text-[11px] text-zinc-400"> • ${item.dispositivo || 'Cliente'} (${item.estrelas}⭐)</span>
+            </div>
+            <span class="rounded px-2 py-0.5 text-[10px] font-bold ${item.aprovado ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'}">
+              ${item.aprovado ? 'No ar' : 'Pendente'}
+            </span>
           </div>
-          <span class="rounded px-2 py-0.5 text-[10px] font-bold ${item.aprovado ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'}">
-            ${item.aprovado ? 'No ar' : 'Pendente'}
-          </span>
-        </div>
 
-        <p class="my-2 text-xs text-zinc-300">"${item.comentario}"</p>
+          <p class="my-2 text-xs text-zinc-300">"${item.comentario}"</p>
 
-        <div class="flex gap-2">
-          ${!item.aprovado ? `
-            <button type="button" onclick="aprovarFeedbackAdm(${item.id})" class="flex-1 rounded-lg bg-green-600 py-1.5 text-[11px] font-bold text-white hover:bg-green-500">
-              ✅ Aprovar
+          <div class="flex gap-2">
+            ${!item.aprovado ? `
+              <button type="button" onclick="aprovarFeedbackAdm(${item.id})" class="flex-1 rounded-lg bg-green-600 py-1.5 text-[11px] font-bold text-white hover:bg-green-500">
+                ✅ Aprovar
+              </button>
+            ` : ''}
+            <button type="button" onclick="excluirFeedbackAdm(${item.id})" class="flex-1 rounded-lg bg-red-600/80 py-1.5 text-[11px] font-bold text-white hover:bg-red-500">
+              🗑️ Excluir
             </button>
-          ` : ''}
-          <button type="button" onclick="excluirFeedbackAdm(${item.id})" class="flex-1 rounded-lg bg-red-600/80 py-1.5 text-[11px] font-bold text-white hover:bg-red-500">
-            🗑️ Excluir
-          </button>
+          </div>
         </div>
-      </div>
-    `).join('');
+      `).join('');
+    } catch (e) {
+      container.innerHTML = '<p class="text-xs text-red-400">Erro ao carregar avaliações.</p>';
+    }
   }
 
   async function aprovarFeedbackAdm(id) {
-    const { error } = await supabase
-      .from('feedbacks')
-      .update({ aprovado: true })
-      .eq('id', id);
+    try {
+      const res = await fetch(`${SUPA_URL}/rest/v1/feedbacks?id=eq.${id}`, {
+        method: 'PATCH',
+        headers: {
+          'apikey': SUPA_KEY,
+          'Authorization': `Bearer ${SUPA_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ aprovado: true })
+      });
 
-    if (error) {
-      alert('Erro ao aprovar avaliação.');
-    } else {
+      if (!res.ok) throw new Error('Erro ao aprovar');
       carregarFeedbacksAdm();
       carregarFeedbacks();
+    } catch (e) {
+      alert('Erro ao aprovar avaliação.');
     }
   }
 
   async function excluirFeedbackAdm(id) {
     if (!confirm('Deseja realmente excluir esta avaliação?')) return;
 
-    const { error } = await supabase
-      .from('feedbacks')
-      .delete()
-      .eq('id', id);
+    try {
+      const res = await fetch(`${SUPA_URL}/rest/v1/feedbacks?id=eq.${id}`, {
+        method: 'DELETE',
+        headers: {
+          'apikey': SUPA_KEY,
+          'Authorization': `Bearer ${SUPA_KEY}`
+        }
+      });
 
-    if (error) {
-      alert('Erro ao excluir avaliação.');
-    } else {
+      if (!res.ok) throw new Error('Erro ao excluir');
       carregarFeedbacksAdm();
       carregarFeedbacks();
+    } catch (e) {
+      alert('Erro ao excluir avaliação.');
     }
   }
 
@@ -2994,8 +3033,8 @@ function alternarCamposMac() {
     carregarFeedbacks();
     carregarFeedbacksAdm();
   });
-
 </script>
+
 
 
 </body>
