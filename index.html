@@ -2775,6 +2775,72 @@ function alternarCamposMac() {
     }
 
   </script>
+<script>
+  function abrirModalFeedback() {
+    const modal = document.getElementById('modal-feedback');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function fecharModalFeedback() {
+    const modal = document.getElementById('modal-feedback');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  async function carregarFeedbacks() {
+    const { data, error } = await supabase
+      .from('feedbacks')
+      .select('*')
+      .eq('aprovado', true)
+      .order('criado_em', { ascending: false })
+      .limit(6);
+
+    const container = document.getElementById('lista-feedbacks');
+    if (error || !data || data.length === 0) {
+      container.innerHTML = '<p class="col-span-full text-center text-xs text-zinc-500">Seja o primeiro a deixar sua avaliação!</p>';
+      return;
+    }
+
+    container.innerHTML = data.map(item => `
+      <div class="glass rounded-2xl border border-white/[0.08] p-5">
+        <div class="mb-2 text-xs text-gold">${'⭐'.repeat(item.estrelas)}</div>
+        <p class="mb-3 text-xs leading-relaxed text-zinc-300">"${item.comentario}"</p>
+        <div class="text-xs">
+          <strong class="text-white">${item.nome}</strong>
+          <span class="text-zinc-500"> • ${item.dispositivo || 'Cliente ativo'}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function enviarFeedback() {
+    const nome = document.getElementById('fb-nome').value.trim();
+    const dispositivo = document.getElementById('fb-dispositivo').value;
+    const estrelas = parseInt(document.getElementById('fb-estrelas').value);
+    const comentario = document.getElementById('fb-comentario').value.trim();
+
+    if (!nome || !comentario) {
+      alert('Por favor, preencha seu nome e seu comentário.');
+      return;
+    }
+
+    const { error } = await supabase
+      .from('feedbacks')
+      .insert([{ nome, dispositivo, estrelas, comentario }]);
+
+    if (error) {
+      alert('Erro ao enviar avaliação. Tente novamente.');
+    } else {
+      alert('Obrigado! Sua avaliação foi enviada e aparecerá no site após aprovação.');
+      document.getElementById('fb-nome').value = '';
+      document.getElementById('fb-comentario').value = '';
+      fecharModalFeedback();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', carregarFeedbacks);
+</script>
 
 </body>
 </html>
