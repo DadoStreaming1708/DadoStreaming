@@ -1301,6 +1301,22 @@
 
         <button type="button" onclick="salvarTudoAdm()" class="gold-button rounded-xl px-6 py-3 text-xs font-black">SALVAR TEXTOS</button>
       </div>
+      <!-- GERENCIAR AVALIAÇÕES NO ADM -->
+<div class="mt-6 rounded-2xl border border-gold/30 bg-[#141414] p-4">
+  <div class="mb-3 flex items-center justify-between">
+    <h3 class="text-sm font-black uppercase tracking-wider text-gold">
+      <i class="fa-solid fa-star mr-1"></i> Gerenciar Avaliações
+    </h3>
+    <button type="button" onclick="carregarFeedbacksAdm()" class="rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-bold text-zinc-200 hover:bg-white/20">
+      Atualizar
+    </button>
+  </div>
+
+  <div id="lista-feedbacks-adm" class="max-h-80 space-y-3 overflow-y-auto pr-1">
+    <p class="text-xs text-zinc-500">Carregando avaliações...</p>
+  </div>
+</div>
+
     </div>
   </div>
 
@@ -2902,7 +2918,83 @@ function alternarCamposMac() {
     }
   }
 
-  document.addEventListener('DOMContentLoaded', carregarFeedbacks);
+    async function carregarFeedbacksAdm() {
+    const container = document.getElementById('lista-feedbacks-adm');
+    if (!container) return;
+
+    const { data, error } = await supabase
+      .from('feedbacks')
+      .select('*')
+      .order('criado_em', { ascending: false });
+
+    if (error || !data || data.length === 0) {
+      container.innerHTML = '<p class="text-xs text-zinc-500">Nenhuma avaliação recebida ainda.</p>';
+      return;
+    }
+
+    container.innerHTML = data.map(item => `
+      <div class="rounded-xl border ${item.aprovado ? 'border-white/10 bg-white/[0.03]' : 'border-gold/50 bg-gold/5'} p-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <strong class="text-xs text-white">${item.nome}</strong>
+            <span class="text-[11px] text-zinc-400"> • ${item.dispositivo || 'Cliente'} (${item.estrelas}⭐)</span>
+          </div>
+          <span class="rounded px-2 py-0.5 text-[10px] font-bold ${item.aprovado ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'}">
+            ${item.aprovado ? 'No ar' : 'Pendente'}
+          </span>
+        </div>
+
+        <p class="my-2 text-xs text-zinc-300">"${item.comentario}"</p>
+
+        <div class="flex gap-2">
+          ${!item.aprovado ? `
+            <button type="button" onclick="aprovarFeedbackAdm(${item.id})" class="flex-1 rounded-lg bg-green-600 py-1.5 text-[11px] font-bold text-white hover:bg-green-500">
+              ✅ Aprovar
+            </button>
+          ` : ''}
+          <button type="button" onclick="excluirFeedbackAdm(${item.id})" class="flex-1 rounded-lg bg-red-600/80 py-1.5 text-[11px] font-bold text-white hover:bg-red-500">
+            🗑️ Excluir
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function aprovarFeedbackAdm(id) {
+    const { error } = await supabase
+      .from('feedbacks')
+      .update({ aprovado: true })
+      .eq('id', id);
+
+    if (error) {
+      alert('Erro ao aprovar avaliação.');
+    } else {
+      carregarFeedbacksAdm();
+      carregarFeedbacks();
+    }
+  }
+
+  async function excluirFeedbackAdm(id) {
+    if (!confirm('Deseja realmente excluir esta avaliação?')) return;
+
+    const { error } = await supabase
+      .from('feedbacks')
+      .delete()
+      .eq('id', id);
+
+    if (error) {
+      alert('Erro ao excluir avaliação.');
+    } else {
+      carregarFeedbacksAdm();
+      carregarFeedbacks();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    carregarFeedbacks();
+    carregarFeedbacksAdm();
+  });
+
 </script>
 
 
