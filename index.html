@@ -1316,6 +1316,46 @@
     <p class="text-xs text-zinc-500">Carregando avaliações...</p>
   </div>
 </div>
+<!-- HISTÓRICO DE RENOVAÇÕES NO ADM -->
+<div class="mt-6 rounded-2xl border border-gold/30 bg-[#141414] p-4">
+  <div class="mb-3 flex items-center justify-between">
+    <h3 class="text-sm font-black uppercase tracking-wider text-gold">
+      <i class="fa-solid fa-clock-rotate-left mr-1"></i> Últimas Renovações
+    </h3>
+    <button type="button" onclick="carregarHistoricoRenovacoesAdm()" class="rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-bold text-zinc-200 hover:bg-white/20">
+      Atualizar
+    </button>
+  </div>
+
+  <!-- Lista das 15 mais recentes -->
+  <div id="lista-historico-adm" class="space-y-2.5">
+    <p class="text-xs text-zinc-500">Carregando histórico...</p>
+  </div>
+
+  <!-- Botão Ver Todas (aparece quando tiver mais de 15) -->
+  <button id="btn-ver-todas-renovacoes" type="button" onclick="abrirModalTodasRenovacoes()" class="mt-3 hidden w-full rounded-xl border border-white/15 bg-white/[0.05] py-2.5 text-xs font-bold text-zinc-200 hover:border-gold/40 hover:text-gold">
+    VER TODAS AS RENOVAÇÕES (<span id="qtd-todas-renovacoes">0</span>)
+  </button>
+</div>
+
+<!-- MODAL VER TODAS AS RENOVAÇÕES (COM BUSCA) -->
+<div id="modal-todas-renovacoes" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4" onclick="if(event.target===this) fecharModalTodasRenovacoes()">
+  <div class="flex max-h-[85vh] w-full max-w-lg flex-col rounded-3xl border border-gold/40 bg-[#141414] p-5 shadow-2xl">
+    <div class="mb-3 flex items-center justify-between border-b border-white/10 pb-3">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Controle de Créditos</span>
+        <h3 class="text-base font-black text-white">Todas as Renovações</h3>
+      </div>
+      <button type="button" onclick="fecharModalTodasRenovacoes()" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white">X</button>
+    </div>
+
+    <!-- Campo de busca rápida -->
+    <input id="busca-renovacoes-adm" type="text" oninput="filtrarModalRenovacoes()" placeholder="Buscar por nome ou login..." class="mb-3 w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2 text-xs text-white">
+
+    <!-- Lista completa com rolagem -->
+    <div id="lista-todas-renovacoes-modal" class="space-y-2.5 overflow-y-auto pr-1"></div>
+  </div>
+</div>
 
     </div>
   </div>
