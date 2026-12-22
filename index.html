@@ -3068,11 +3068,94 @@ function alternarCamposMac() {
       alert('Erro ao excluir avaliação.');
     }
   }
+  let todasRenovacoesCache = [];
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function formatarItemRenovacao(item) {
+    const dt = new Date(item.criado_em);
+    const dataFormatada = dt.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' + dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const valorTxt = item.valor ? ` • R$ ${Number(item.valor).toFixed(2).replace('.', ',')}` : '';
+    return `
+      <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
+        <div>
+          <strong class="text-xs text-white">${item.nome || item.login}</strong>
+          <span class="block text-[11px] text-zinc-400">Login: ${item.login} • ${dataFormatada}</span>
+        </div>
+        <div class="text-right">
+          <span class="rounded bg-green-500/20 px-2 py-0.5 text-[11px] font-bold text-green-400">
+            +${item.meses} ${item.meses === 1 ? 'mês' : 'meses'}
+          </span>
+          <span class="mt-0.5 block text-[10px] text-zinc-400">${valorTxt}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  async function carregarHistoricoRenovacoesAdm() {
+    const container = document.getElementById('lista-historico-adm');
+    const btnVerTodas = document.getElementById('btn-ver-todas-renovacoes');
+    if (!container) return;
+
+    try {
+      const res = await fetch(`${SUPA_URL}/rest/v1/historico_renovacoes?order=criado_em.desc&limit=500`, {
+        headers: {
+          'apikey': SUPA_KEY,
+          'Authorization': `Bearer ${SUPA_KEY}`
+        }
+      });
+      const data = await res.json();
+
+      if (!Array.isArray(data) || data.length === 0) {
+        container.innerHTML = '<p class="text-xs text-zinc-500">Nenhuma renovação registrada ainda.</p>';
+        if (btnVerTodas) btnVerTodas.classList.add('hidden');
+        return;
+      }
+
+      todasRenovacoesCache = data;
+      const quinzePrimeiras = data.slice(0, 15);
+      container.innerHTML = quinzePrimeiras.map(formatarItemRenovacao).join('');
+
+      if (data.length > 15 && btnVerTodas) {
+        document.getElementById('qtd-todas-renovacoes').textContent = data.length;
+        btnVerTodas.classList.remove('hidden');
+      } else if (btnVerTodas) {
+        btnVerTodas.classList.add('hidden');
+      }
+    } catch (e) {
+      container.innerHTML = '<p class="text-xs text-red-400">Erro ao carregar histórico.</p>';
+    }
+  }
+
+  function abrirModalTodasRenovacoes() {
+    const modal = document.getElementById('modal-todas-renovacoes');
+    document.getElementById('busca-renovacoes-adm').value = '';
+    document.getElementById('lista-todas-renovacoes-modal').innerHTML = todasRenovacoesCache.map(formatarItemRenovacao).join('');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function fecharModalTodasRenovacoes() {
+    const modal = document.getElementById('modal-todas-renovacoes');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function filtrarModalRenovacoes() {
+    const termo = document.getElementById('busca-renovacoes-adm').value.trim().toLowerCase();
+    const filtrados = todasRenovacoesCache.filter(item =>
+      String(item.nome || '').toLowerCase().includes(termo) ||
+      String(item.login || '').toLowerCase().includes(termo)
+    );
+    document.getElementById('lista-todas-renovacoes-modal').innerHTML = filtrados.length > 0
+      ? filtrados.map(formatarItemRenovacao).join('')
+      : '<p class="text-center text-xs text-zinc-500">Nenhuma renovação encontrada.</p>';
+  }
+
+    document.addEventListener('DOMContentLoaded', () => {
     carregarFeedbacks();
     carregarFeedbacksAdm();
+    carregarHistoricoRenovacoesAdm();
   });
+
 </script>
 
 
