@@ -89,10 +89,9 @@
   position: fixed;
   bottom: 20px;
   right: 20px;
-  width: 62px;
-  height: 62px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -106,14 +105,32 @@
 .whatsapp-float-logo img {
   width: 100%;
   height: 100%;
+  border-radius: 50%;
   object-fit: cover;
-  transform: scale(1.04);
+}
+
+.whatsapp-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 22px;
+  height: 22px;
+  background: #25D366;
+  color: #ffffff;
+  border-radius: 50%;
+  border: 2px solid #0b0b0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
 .whatsapp-float-logo:hover {
   transform: scale(1.08);
   box-shadow: 0 8px 25px rgba(234, 179, 8, 0.65);
 }
+
 
   </style>
 </head>
@@ -943,13 +960,17 @@
       <a href="https://wa.me/5582987075016" target="_blank" rel="noopener noreferrer" class="text-xs text-gray-400 transition hover:text-gold"><i class="fa-brands fa-whatsapp mr-1 text-green-400"></i> WhatsApp: (82) 98707-5016</a>
     </div>
   </footer>
-      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Seguir no Instagram" class="fixed bottom-[92px] right-5 z-30 grid h-11 w-11 place-items-center rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-xl text-white shadow-lg transition hover:scale-110 sm:bottom-[95px] sm:right-5 sm:h-13 sm:w-13 sm:text-2xl"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://instagram.com/dadostreaming.oficial
+" target="_blank" rel="noopener noreferrer" aria-label="Seguir no Instagram" class="fixed bottom-[92px] right-5 z-30 grid h-11 w-11 place-items-center rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-xl text-white shadow-lg transition hover:scale-110 sm:bottom-[95px] sm:right-5 sm:h-13 sm:w-13 sm:text-2xl"><i class="fa-brands fa-instagram"></i></a>
 
 
 
-  <a href="https://wa.me/5582987075016" target="_blank" rel="noopener noreferrer" class="whatsapp-float-logo" aria-label="Falar no WhatsApp">
+  <a href="https://wa.me/5582987075016?text=Ol%C3%A1!%20Vim%20do%20site%20DadoStreaming%2C%20quero%20pedir%20um%20teste%20gr%C3%A1tis%20e%20preciso%20de%20ajuda.
+" target="_blank" rel="noopener noreferrer" class="whatsapp-float-logo" aria-label="Falar no WhatsApp">
   <img src="logo.png" alt="Suporte DadoStreaming" />
+  <span class="whatsapp-badge"><i class="fa-brands fa-whatsapp"></i></span>
 </a>
+
 
 
 
