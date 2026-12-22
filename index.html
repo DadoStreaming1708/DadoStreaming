@@ -1999,7 +1999,8 @@
         if (box3) {
           const preco3 = box3.querySelector('.text-2xl');
           if (preco3) preco3.innerHTML = `R$ ${cfgSite.trimestral}<span class="text-sm">,00</span>`;
-          const det3 = box3.querySelectorAll('.text-gold')[1];
+          const det3 = box3.querySelector('.border-t.text-gold');
+
           if (det3) det3.textContent = cfgSite.planDetail;
         }
       }
@@ -3261,9 +3262,7 @@ function alternarCamposMac() {
 
 </body>
 </html>
-;
-
-</script>
+/script>
 
 
 
