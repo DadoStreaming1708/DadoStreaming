@@ -714,7 +714,9 @@
                   </p>
 
                     <span class="mt-2 block text-2xl font-extrabold text-white">R$ 70<span class="text-sm font-semibold text-zinc-400">,00</span></span>
-                    <span class="mt-1 block text-xs text-zinc-400">90 dias de acesso</span>
+                    <span class="mes-badge mt-1 block text-xs text-zinc-400">90 dias de acesso • <strong class="text-white">R$ 23,33/mês</strong></span>
+
+
                     <span class="eco-badge mt-2 inline-block rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">Economize R$ 5,00</span>
                     <span class="mt-3 block border-t border-white/[0.06] pt-3 text-[11px] font-semibold text-gold">2 telas simultâneas • HD/4K</span>
                   </span>
@@ -729,7 +731,8 @@
 </p>
 
                     <span class="mt-2 block text-2xl font-extrabold text-white">R$ 130<span class="text-sm font-semibold text-zinc-400">,00</span></span>
-                    <span class="mt-1 block text-xs text-zinc-500">180 dias de acesso</span>
+                    <span class="mes-badge mt-1 block text-xs text-zinc-400">180 dias de acesso • <strong class="text-white">R$ 21,66/mês</strong></span>
+
                     <span class="eco-badge mt-2 inline-block rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">Economize R$ 20,00</span>
                     <span class="mt-3 block border-t border-white/[0.06] pt-3 text-[11px] font-semibold text-gold">2 telas simultâneas • HD/4K</span>
                   </span>
@@ -1592,14 +1595,28 @@
         if (!box) return;
         const priceEl = box.querySelector('.text-2xl');
         if (priceEl) priceEl.innerHTML = `R$ ${val}<span class="text-sm">,00</span>`;
-        const ecoEl = box.querySelector('.eco-badge');
-        if (ecoEl && eco) ecoEl.textContent = eco;
-        const detEl = box.querySelector('.text-gold');
+                const ecoEl = box.querySelector('.eco-badge');
+        if (ecoEl) {
+          if (eco) {
+            ecoEl.textContent = eco;
+            ecoEl.style.display = '';
+          } else {
+            ecoEl.style.display = 'none';
+          }
+        }
+        const mesEl = box.querySelector('.mes-badge');
+        if (mesEl && months > 1) {
+          const porMes = (val / months).toFixed(2).replace('.', ',');
+          mesEl.innerHTML = `${months * 30} dias de acesso • <strong class="text-white">R$ ${porMes}/mês</strong>`;
+        }
+        const golds = box.querySelectorAll('.text-gold');
+        const detEl = golds[golds.length - 1];
         if (detEl) detEl.textContent = cfgSite.planDetail;
       };
       setCard(1, p1);
-      setCard(3, p3, `Economize R$ ${p1 * 3 - p3},00`);
-      setCard(6, p6, `Economize R$ ${p1 * 6 - p6},00`);
+      setCard(3, p3, p1 * 3 > p3 ? `Economize R$ ${p1 * 3 - p3},00` : '');
+      setCard(6, p6, p1 * 6 > p6 ? `Economize R$ ${p1 * 6 - p6},00` : '');
+
       if (typeof updateSelectedTotal === 'function') updateSelectedTotal();
      
       const cardStatus = document.getElementById('statusAssinanteCard');
