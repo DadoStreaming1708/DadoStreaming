@@ -1609,9 +1609,9 @@
           const porMes = (val / months).toFixed(2).replace('.', ',');
           mesEl.innerHTML = `${months * 30} dias de acesso • <strong class="text-white">R$ ${porMes}/mês</strong>`;
         }
-        const golds = box.querySelectorAll('.text-gold');
-        const detEl = golds[golds.length - 1];
+                const detEl = box.querySelector('.border-t.text-gold');
         if (detEl) detEl.textContent = cfgSite.planDetail;
+
       };
       setCard(1, p1);
       setCard(3, p3, p1 * 3 > p3 ? `Economize R$ ${p1 * 3 - p3},00` : '');
@@ -3254,6 +3254,14 @@ function alternarCamposMac() {
     carregarFeedbacksAdm();
     carregarHistoricoRenovacoesAdm();
   });
+
+</script>
+
+
+
+</body>
+</html>
+;
 
 </script>
 
