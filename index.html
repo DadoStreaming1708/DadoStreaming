@@ -85,76 +85,80 @@
     }
     .modal-backdrop { background: rgba(4, 6, 10, 0.86); backdrop-filter: blur(12px); }
     .qr-placeholder { background: repeating-conic-gradient(#111 0% 25%, #fff 0% 50%) 0 0 / 14px 14px; }
-    .whatsapp-float-logo {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #000000;
-  border: 2px solid #eab308;
-  box-shadow: 0 6px 20px rgba(234, 179, 8, 0.4);
-  z-index: 9999;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
+        .whatsapp-pill {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #141820;
+      border: 1.5px solid #F59E0B;
+      padding: 7px 15px 7px 8px;
+      border-radius: 9999px;
+      text-decoration: none;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65), 0 0 15px rgba(245, 158, 11, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .whatsapp-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.45);
+    }
+    .whatsapp-pill-logo {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .whatsapp-pill-logo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #F59E0B;
+    }
+    .whatsapp-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 17px;
+      height: 17px;
+      background: #25D366;
+      color: #ffffff;
+      border-radius: 50%;
+      border: 1.5px solid #0b0b0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+    .instagram-float-logo {
+      position: fixed;
+      bottom: 84px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(18, 18, 24, 0.92);
+      border: 1.5px solid rgba(234, 179, 8, 0.6);
+      color: #facc15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      z-index: 9998;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .instagram-float-logo:hover {
+      transform: scale(1.08);
+      background: #eab308;
+      color: #000000;
+      border-color: #eab308;
+    }
 
-.whatsapp-float-logo img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.whatsapp-badge {
-  position: absolute;
-  bottom: -2px;
-  right: -2px;
-  width: 22px;
-  height: 22px;
-  background: #25D366;
-  color: #ffffff;
-  border-radius: 50%;
-  border: 2px solid #0b0b0f;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-}
-
-.whatsapp-float-logo:hover {
-  transform: scale(1.08);
-  box-shadow: 0 8px 25px rgba(234, 179, 8, 0.65);
-}
-.instagram-float-logo {
-  position: fixed;
-  bottom: 90px;
-  right: 28px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(18, 18, 24, 0.9);
-  border: 1.5px solid rgba(234, 179, 8, 0.6);
-  color: #facc15;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-  z-index: 9998;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-}
-
-.instagram-float-logo:hover {
-  transform: scale(1.1);
-  background: #eab308;
-  color: #000000;
-  border-color: #eab308;
-}
 
   </style>
 </head>
@@ -465,57 +469,148 @@
 
 
   </section>
-                <!-- APLICATIVOS COMPATÍVEIS -->
+                  <!-- APLICATIVOS E DISPOSITIVOS COMPATÍVEIS -->
   <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6 lg:px-8">
     <div class="text-center">
       <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Compatibilidade Total</span>
-      <h2 class="mt-2 text-2xl font-black sm:text-3xl">Aplicativos <span class="gold-text">Compatíveis</span></h2>
-      <p class="mt-2 text-xs text-zinc-400">Disponíveis na loja da sua Smart TV, TV Box, Celular ou Computador.</p>
+      <h2 class="mt-2 text-2xl font-black sm:text-3xl">Onde <span class="gold-text">Assistir</span></h2>
+      <p class="mt-2 text-xs text-zinc-400">Toque no seu aparelho para liberar seu teste grátis agora.</p>
     </div>
 
-    <div class="mt-6 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1017] py-3.5">
-                <div class="faixa-marcas items-center gap-6 px-4 text-xs font-extrabold tracking-widest uppercase">
-            <span><span class="text-white">BRASIL</span> <span class="text-sky-400">IPTV</span></span>
-            <span class="text-gold">•</span>
-            <span class="text-green-400">HD PLAYER</span>
-            <span class="text-gold">•</span>
-            <span class="text-sky-400">FLEX PLAYER</span>
-            <span class="text-gold">•</span>
-            <span><span class="text-blue-400">FAST</span> <span class="text-orange-400">PLAYER</span></span>
-            <span class="text-gold">•</span>
-            <span class="text-yellow-300">SEE PLAY</span>
-            <span class="text-gold">•</span>
-            <span class="text-purple-400">PURPLE PLAYER</span>
-            <span class="text-gold">•</span>
-            <span><span class="text-cyan-400">IPTV</span> <span class="text-pink-400">PLAYER IO</span></span>
-            <span class="text-gold">•</span>
-            <span><span class="text-amber-400">MAX</span> <span class="text-white">PLAYER</span></span>
-            <span class="text-gold">•</span>
-            <span><span class="text-sky-400">ZUXO</span> <span class="text-gold">PLAYER</span></span>
-            <span class="text-gold">•</span>
-            <span class="text-sky-400">WPLAY P2P</span>
-            <span class="text-gold">•</span>
-            <span><span class="text-white">BRASIL</span> <span class="text-sky-400">IPTV</span></span>
-            <span class="text-gold">•</span>
-            <span class="text-green-400">HD PLAYER</span>
-            <span class="text-gold">•</span>
-            <span class="text-sky-400">FLEX PLAYER</span>
-            <span class="text-gold">•</span>
-            <span><span class="text-blue-400">FAST</span> <span class="text-orange-400">PLAYER</span></span>
-            <span class="text-gold">•</span>
-            <span class="text-yellow-300">SEE PLAY</span>
-            <span class="text-gold">•</span>
-            <span class="text-purple-400">PURPLE PLAYER</span>
-            <span class="text-gold">•</span>
-            <span><span class="text-cyan-400">IPTV</span> <span class="text-pink-400">PLAYER IO</span></span>
-            <span class="text-gold">•</span>
-            <span><span class="text-amber-400">MAX</span> <span class="text-white">PLAYER</span></span>
-            <span class="text-gold">•</span>
-            <span><span class="text-sky-400">ZUXO</span> <span class="text-gold">PLAYER</span></span>
-            <span class="text-gold">•</span>
-            <span class="text-sky-400">WPLAY P2P</span>
-            <span class="text-gold">•</span>
-          </div>
+    <!-- Carrossel Compacto Estilo Zuxo ("Também disponível em") -->
+    <div class="mt-6">
+      <p class="mb-2.5 text-xs font-bold text-zinc-300">Também disponível em</p>
+      <div class="flex gap-2.5 overflow-x-auto pb-2" style="scrollbar-width: none;">
+        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+          <i class="fa-solid fa-tv text-xl text-white"></i>
+          <span class="mt-2 text-xs font-extrabold text-white leading-tight">Samsung TV</span>
+          <span class="mt-0.5 text-[10px] text-zinc-400">Tizen OS</span>
+        </button>
+
+        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+          <i class="fa-solid fa-tv text-xl text-sky-400"></i>
+          <span class="mt-2 text-xs font-extrabold text-white leading-tight">LG Smart TV</span>
+          <span class="mt-0.5 text-[10px] text-zinc-400">webOS</span>
+        </button>
+
+        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+          <i class="fa-solid fa-display text-xl text-purple-400"></i>
+          <span class="mt-2 text-xs font-extrabold text-white leading-tight">Roku TV</span>
+          <span class="mt-0.5 text-[10px] text-zinc-400">TV &amp; Express</span>
+        </button>
+
+        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+          <i class="fa-solid fa-box text-xl text-gold"></i>
+          <span class="mt-2 text-xs font-extrabold text-white leading-tight">TV Box</span>
+          <span class="mt-0.5 text-[10px] text-zinc-400">Android TV</span>
+        </button>
+
+        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+          <i class="fa-brands fa-amazon text-xl text-amber-400"></i>
+          <span class="mt-2 text-xs font-extrabold text-white leading-tight">Fire TV</span>
+          <span class="mt-0.5 text-[10px] text-zinc-400">Fire Stick</span>
+        </button>
+
+        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+          <i class="fa-brands fa-chromecast text-xl text-sky-400"></i>
+          <span class="mt-2 text-xs font-extrabold text-white leading-tight">Chromecast</span>
+          <span class="mt-0.5 text-[10px] text-zinc-400">Google TV</span>
+        </button>
+
+        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+          <i class="fa-brands fa-android text-xl text-green-400"></i>
+          <span class="mt-2 text-xs font-extrabold text-white leading-tight">Android</span>
+          <span class="mt-0.5 text-[10px] text-zinc-400">Celular &amp; Tablet</span>
+        </button>
+
+        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+          <i class="fa-brands fa-apple text-xl text-zinc-200"></i>
+          <span class="mt-2 text-xs font-extrabold text-white leading-tight">iPhone / iPad</span>
+          <span class="mt-0.5 text-[10px] text-zinc-400">iOS</span>
+        </button>
+
+        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+          <i class="fa-solid fa-laptop text-xl text-zinc-300"></i>
+          <span class="mt-2 text-xs font-extrabold text-white leading-tight">Computador</span>
+          <span class="mt-0.5 text-[10px] text-zinc-400">Windows / Mac</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Faixa Deslizante com os Aplicativos -->
+    <div class="mt-5 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1017] py-3.5">
+      <div class="faixa-marcas items-center gap-6 px-4 text-xs font-extrabold tracking-widest uppercase">
+        <span class="text-purple-400">RX PURPLE</span>
+        <span class="text-gold">•</span>
+        <span><span class="text-white">BRASIL</span> <span class="text-sky-400">IPTV</span></span>
+        <span class="text-gold">•</span>
+        <span><span class="text-blue-400">FAST</span> <span class="text-orange-400">PLAYER</span></span>
+        <span class="text-gold">•</span>
+        <span class="text-green-400">HD PLAYER</span>
+        <span class="text-gold">•</span>
+        <span class="text-sky-400">FLEXPLAY</span>
+        <span class="text-gold">•</span>
+        <span class="text-yellow-300">SEE PLAY</span>
+        <span class="text-gold">•</span>
+        <span><span class="text-cyan-400">IPTV</span> <span class="text-pink-400">PLAYER</span></span>
+        <span class="text-gold">•</span>
+        <span><span class="text-amber-400">MAX</span><span class="text-white">PLAYER</span></span>
+        <span class="text-gold">•</span>
+        <span class="text-orange-400">KAYROS PLAYER</span>
+        <span class="text-gold">•</span>
+        <span class="text-amber-300">KAYROS PRO</span>
+        <span class="text-gold">•</span>
+        <span class="text-emerald-400">ZUXO PLAYER</span>
+        <span class="text-gold">•</span>
+        <span class="text-purple-400">RX PURPLE</span>
+        <span class="text-gold">•</span>
+        <span><span class="text-white">BRASIL</span> <span class="text-sky-400">IPTV</span></span>
+        <span class="text-gold">•</span>
+        <span><span class="text-blue-400">FAST</span> <span class="text-orange-400">PLAYER</span></span>
+        <span class="text-gold">•</span>
+        <span class="text-green-400">HD PLAYER</span>
+        <span class="text-gold">•</span>
+        <span class="text-sky-400">FLEXPLAY</span>
+        <span class="text-gold">•</span>
+        <span class="text-yellow-300">SEE PLAY</span>
+        <span class="text-gold">•</span>
+        <span><span class="text-cyan-400">IPTV</span> <span class="text-pink-400">PLAYER</span></span>
+        <span class="text-gold">•</span>
+        <span><span class="text-amber-400">MAX</span><span class="text-white">PLAYER</span></span>
+        <span class="text-gold">•</span>
+        <span class="text-orange-400">KAYROS PLAYER</span>
+        <span class="text-gold">•</span>
+        <span class="text-amber-300">KAYROS PRO</span>
+        <span class="text-gold">•</span>
+        <span class="text-emerald-400">ZUXO PLAYER</span>
+        <span class="text-gold">•</span>
+      </div>
+    </div>
+
+    <!-- Explicação Clara dos 2 Servidores -->
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      <div class="rounded-2xl border border-white/10 bg-[#0F131C] p-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black uppercase tracking-wider text-sky-400">Servidor 1 • Telas Simultâneas</span>
+          <span class="rounded bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-300">Até 3 telas juntas</span>
+        </div>
+        <p class="mt-1.5 text-xs leading-relaxed text-zinc-300">
+          Assista em vários aparelhos ao mesmo tempo usando: <strong class="text-white">RX Purple, Brasil IPTV, Fast Player, HD Player, Flexplay, See Play, IPTV Player, Maxplayer</strong> ou <strong class="text-white">Wplay P2P</strong>.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-gold/30 bg-gradient-to-br from-[#17150E] to-[#0F131C] p-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black uppercase tracking-wider text-gold">👑 Servidor 2 • Mais Completo</span>
+          <span class="rounded bg-gold/15 px-2 py-0.5 text-[10px] font-bold text-gold">1 tela por vez</span>
+        </div>
+        <p class="mt-1.5 text-xs leading-relaxed text-zinc-300">
+          Catálogo mais completo nos apps <strong class="text-white">Kayros Player, Kayros Pro e Zuxo Player</strong>. Instale em até <strong class="text-white">2 aparelhos</strong> (2 TVs ou TV + celular) e use em horários alternados.
+        </p>
+      </div>
+    </div>
+  </section>
+
 
     </div>
   </section>
@@ -820,13 +915,18 @@
         <h2 class="mt-2 text-2xl font-black sm:text-3xl">Perguntas <span class="gold-text">Frequentes</span></h2>
       </div>
       <div class="mt-7 space-y-3">
-        <details class="glass group rounded-2xl border border-white/[0.08] p-4">
+                <details class="glass group rounded-2xl border border-white/[0.08] p-4">
           <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-white">
-            <span>Em quantos aparelhos posso assistir ao mesmo tempo?</span>
+            <span>Em quantos aparelhos posso assistir? Qual a diferença dos 2 servidores?</span>
             <i class="fa-solid fa-chevron-down text-xs text-gold transition group-open:rotate-180"></i>
           </summary>
-          <p class="mt-3 text-xs leading-relaxed text-zinc-400">Todos os planos liberam até <strong class="text-white">2 telas simultâneas</strong>. Você pode instalar em vários aparelhos e assistir em dois ao mesmo tempo sem travamentos.</p>
+          <p class="mt-3 text-xs leading-relaxed text-zinc-400">
+            Temos 2 opções pelo mesmo valor:<br><br>
+            • <strong class="text-white">Servidor 1 (Telas Simultâneas):</strong> Libera até <strong class="text-sky-400">3 telas ao mesmo tempo</strong> nos apps <em>RX Purple, Brasil IPTV, Fast Player, HD Player, Flexplay, See Play, IPTV Player, Maxplayer e Wplay P2P</em>.<br>
+            • <strong class="text-gold">Servidor 2 (O Mais Completo):</strong> Funciona <strong class="text-white">1 tela por vez</strong> nos apps <em>Kayros Player, Kayros Pro e Zuxo Player</em> — você pode deixar instalado em até <strong class="text-white">2 aparelhos</strong> (ex: 2 TVs ou 1 TV e 1 celular) e assistir em horários diferentes.
+          </p>
         </details>
+
         <details class="glass group rounded-2xl border border-white/[0.08] p-4">
           <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-white">
             <span>Quanto tempo demora para liberar após o pagamento Pix?</span>
@@ -956,18 +1056,21 @@
       <a href="https://wa.me/5582987075016" target="_blank" rel="noopener noreferrer" class="text-xs text-gray-400 transition hover:text-gold"><i class="fa-brands fa-whatsapp mr-1 text-green-400"></i> WhatsApp: (82) 98707-5016</a>
     </div>
   </footer>
-      <a href="https://instagram.com/dadostreaming.oficial
-" target="_blank" rel="noopener noreferrer" aria-label="Seguir no Instagram" class="instagram-float-logo"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://instagram.com/dadostreaming.oficial" target="_blank" rel="noopener noreferrer" aria-label="Seguir no Instagram" class="instagram-float-logo">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
 
+  <a href="https://wa.me/5582987075016" target="_blank" rel="noopener noreferrer" class="whatsapp-pill" aria-label="Falar no WhatsApp">
+    <div class="whatsapp-pill-logo">
+      <img src="logo.png" alt="Suporte DadoStreaming" />
+      <span class="whatsapp-badge"><i class="fa-brands fa-whatsapp"></i></span>
+    </div>
+    <div class="flex flex-col leading-tight">
+      <span class="text-[10px] font-medium text-zinc-400">Precisa de ajuda?</span>
+      <span class="text-xs font-extrabold text-white">Fale no WhatsApp</span>
+    </div>
+  </a>
 
-
-
-
-  <a href="https://wa.me/5582987075016?text=Ol%C3%A1!%20Vim%20do%20site%20DadoStreaming%2C%20quero%20pedir%20um%20teste%20gr%C3%A1tis%20e%20preciso%20de%20ajuda.
-" target="_blank" rel="noopener noreferrer" class="whatsapp-float-logo" aria-label="Falar no WhatsApp">
-  <img src="logo.png" alt="Suporte DadoStreaming" />
-  <span class="whatsapp-badge"><i class="fa-brands fa-whatsapp"></i></span>
-</a>
 
 
 
@@ -1053,15 +1156,24 @@
           <input type="text" id="testeNomeCli" placeholder="Seu Nome" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
 
           <div id="camposMacKey" class="hidden space-y-3">
-                        <select id="testeAppEscolhido" onchange="alternarCamposMac()" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
-
-              <option value="Max Player (Usuário e Senha)">Max Player (Entra com Usuário e Senha)</option>
-              <option value="HD Player">HD Player (MAC + Device Key)</option>
-              <option value="Brasil IPTV">Brasil IPTV (MAC + Device Key)</option>
-              <option value="Flex Player">Flex Player (MAC + Device Key)</option>
-              <option value="Fast Player">Fast Player (MAC + Device Key)</option>
-              <option value="See Player">See Player (MAC + Device Key)</option>
+                                    <select id="testeAppEscolhido" onchange="alternarCamposMac()" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
+              <optgroup label="Servidor 1 — Telas Simultâneas">
+                <option value="Maxplayer (Usuário e Senha)">Maxplayer (Entra com Usuário e Senha)</option>
+                <option value="RX Purple Official">RX Purple Official (MAC + Device Key)</option>
+                <option value="Brasil IPTV">Brasil IPTV (MAC + Device Key)</option>
+                <option value="Fast Player">Fast Player (MAC + Device Key)</option>
+                <option value="HD Player">HD Player (MAC + Device Key)</option>
+                <option value="Flexplay">Flexplay (MAC + Device Key)</option>
+                <option value="See Play">See Play (MAC + Device Key)</option>
+                <option value="IPTV Player (Roku)">IPTV Player Roku (MAC + Device Key)</option>
+              </optgroup>
+              <optgroup label="Servidor 2 — Mais Completo (1 Tela por vez)">
+                <option value="Kayros Player (1 Tela)">Kayros Player (MAC + Device Key)</option>
+                <option value="Kayros Pro (1 Tela)">Kayros Pro (MAC + Device Key)</option>
+                <option value="Zuxo Player (1 Tela)">Zuxo Player (MAC + Device Key)</option>
+              </optgroup>
             </select>
+
             <input type="text" id="testeMac" placeholder="Código MAC (ex: 00:1a:79:xx:xx:xx)" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
             <input type="text" id="testeKey" placeholder="Device Key (se aparecer na tela)" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
           </div>
@@ -3226,26 +3338,6 @@ function alternarCamposMac() {
     carregarFeedbacks();
     carregarFeedbacksAdm();
     carregarHistoricoRenovacoesAdm();
-  });
-
-</script>
-
-
-
-</body>
-</html>
-rregarFeedbacks();
-    carregarFeedbacksAdm();
-    carregarHistoricoRenovacoesAdm();
-  });
-
-</script>
-
-
-
-</body>
-</html>
-vacoesAdm();
   });
 
 </script>
