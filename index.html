@@ -477,65 +477,124 @@
       <p class="mt-2 text-xs text-zinc-400">Toque no seu aparelho para liberar seu teste grátis agora.</p>
     </div>
 
-    <!-- Carrossel Compacto Estilo Zuxo ("Também disponível em") -->
+        <!-- Carrossel Automático Estilo Zuxo ("Também disponível em") -->
     <div class="mt-6">
       <p class="mb-2.5 text-xs font-bold text-zinc-300">Também disponível em</p>
-      <div class="flex gap-2.5 overflow-x-auto pb-2" style="scrollbar-width: none;">
-        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
-          <i class="fa-solid fa-tv text-xl text-white"></i>
-          <span class="mt-2 text-xs font-extrabold text-white leading-tight">Samsung TV</span>
-          <span class="mt-0.5 text-[10px] text-zinc-400">Tizen OS</span>
-        </button>
+      <div class="overflow-hidden py-1">
+        <div class="faixa-marcas gap-2.5">
+          <!-- Conjunto 1 -->
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-solid fa-tv text-xl text-white"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">Samsung TV</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">Tizen OS</span>
+          </button>
 
-        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
-          <i class="fa-solid fa-tv text-xl text-sky-400"></i>
-          <span class="mt-2 text-xs font-extrabold text-white leading-tight">LG Smart TV</span>
-          <span class="mt-0.5 text-[10px] text-zinc-400">webOS</span>
-        </button>
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-solid fa-tv text-xl text-sky-400"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">LG Smart TV</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">webOS</span>
+          </button>
 
-        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
-          <i class="fa-solid fa-display text-xl text-purple-400"></i>
-          <span class="mt-2 text-xs font-extrabold text-white leading-tight">Roku TV</span>
-          <span class="mt-0.5 text-[10px] text-zinc-400">TV &amp; Express</span>
-        </button>
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-solid fa-display text-xl text-purple-400"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">Roku TV</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">TV &amp; Express</span>
+          </button>
 
-        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
-          <i class="fa-solid fa-box text-xl text-gold"></i>
-          <span class="mt-2 text-xs font-extrabold text-white leading-tight">TV Box</span>
-          <span class="mt-0.5 text-[10px] text-zinc-400">Android TV</span>
-        </button>
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-solid fa-box text-xl text-gold"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">TV Box</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">Android TV</span>
+          </button>
 
-        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
-          <i class="fa-brands fa-amazon text-xl text-amber-400"></i>
-          <span class="mt-2 text-xs font-extrabold text-white leading-tight">Fire TV</span>
-          <span class="mt-0.5 text-[10px] text-zinc-400">Fire Stick</span>
-        </button>
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-brands fa-amazon text-xl text-amber-400"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">Fire TV</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">Fire Stick</span>
+          </button>
 
-        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
-          <i class="fa-brands fa-chromecast text-xl text-sky-400"></i>
-          <span class="mt-2 text-xs font-extrabold text-white leading-tight">Chromecast</span>
-          <span class="mt-0.5 text-[10px] text-zinc-400">Google TV</span>
-        </button>
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-brands fa-chromecast text-xl text-sky-400"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">Chromecast</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">Google TV</span>
+          </button>
 
-        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
-          <i class="fa-brands fa-android text-xl text-green-400"></i>
-          <span class="mt-2 text-xs font-extrabold text-white leading-tight">Android</span>
-          <span class="mt-0.5 text-[10px] text-zinc-400">Celular &amp; Tablet</span>
-        </button>
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-brands fa-android text-xl text-green-400"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">Android</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">Celular &amp; Tablet</span>
+          </button>
 
-        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
-          <i class="fa-brands fa-apple text-xl text-zinc-200"></i>
-          <span class="mt-2 text-xs font-extrabold text-white leading-tight">iPhone / iPad</span>
-          <span class="mt-0.5 text-[10px] text-zinc-400">iOS</span>
-        </button>
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-brands fa-apple text-xl text-zinc-200"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">iPhone / iPad</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">iOS</span>
+          </button>
 
-        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
-          <i class="fa-solid fa-laptop text-xl text-zinc-300"></i>
-          <span class="mt-2 text-xs font-extrabold text-white leading-tight">Computador</span>
-          <span class="mt-0.5 text-[10px] text-zinc-400">Windows / Mac</span>
-        </button>
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-solid fa-laptop text-xl text-zinc-300"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">Computador</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">Windows / Mac</span>
+          </button>
+
+          <!-- Conjunto 2 (Repetição para rodar infinito sem buraco) -->
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-solid fa-tv text-xl text-white"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">Samsung TV</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">Tizen OS</span>
+          </button>
+
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-solid fa-tv text-xl text-sky-400"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">LG Smart TV</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">webOS</span>
+          </button>
+
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-solid fa-display text-xl text-purple-400"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">Roku TV</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">TV &amp; Express</span>
+          </button>
+
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-solid fa-box text-xl text-gold"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">TV Box</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">Android TV</span>
+          </button>
+
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-brands fa-amazon text-xl text-amber-400"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">Fire TV</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">Fire Stick</span>
+          </button>
+
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-brands fa-chromecast text-xl text-sky-400"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">Chromecast</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">Google TV</span>
+          </button>
+
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-brands fa-android text-xl text-green-400"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">Android</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">Celular &amp; Tablet</span>
+          </button>
+
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-brands fa-apple text-xl text-zinc-200"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">iPhone / iPad</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">iOS</span>
+          </button>
+
+          <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0F131C] p-2 text-center transition hover:border-gold">
+            <i class="fa-solid fa-laptop text-xl text-zinc-300"></i>
+            <span class="mt-2 text-xs font-extrabold text-white leading-tight">Computador</span>
+            <span class="mt-0.5 text-[10px] text-zinc-400">Windows / Mac</span>
+          </button>
+        </div>
       </div>
     </div>
+
 
     <!-- Faixa Deslizante com os Aplicativos -->
     <div class="mt-5 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1017] py-3.5">
