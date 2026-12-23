@@ -156,37 +156,6 @@
   border-color: #eab308;
 }
 
-/* Estilo das letras gigantes nas capas (Dourado e Branco) */
-/* Estilo das letras gigantes nas capas (Dourado e Branco) */
-.letra-capa {
-  position: absolute;
-  top: 44%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 115px;
-  font-weight: 900;
-  font-family: 'Arial Black', Impact, sans-serif;
-  line-height: 1;
-  pointer-events: none;
-  z-index: 5;
-  user-select: none;
-  opacity: 0.78;
-}
-
-.letra-dourada {
-  color: rgba(255, 215, 0, 0.14);
-  -webkit-text-stroke: 2px rgba(255, 215, 0, 0.95);
-  filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.75));
-}
-
-.letra-branca {
-  color: rgba(255, 255, 255, 0.12);
-  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.9);
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.65));
-}
-
-
-
   </style>
 </head>
 
@@ -2141,7 +2110,7 @@
       const box = document.getElementById('listaCatalogoSite');
       if (!box) return;
       const lista = (Array.isArray(cfgSite.catalogo) && cfgSite.catalogo.length) ? cfgSite.catalogo : CATALOGO_PADRAO;
-                  const letrasMarca = ['D', 'A', 'D', 'O', 'S', 'T', 'R', 'E', 'A', 'M'];
+                  
             box.innerHTML = lista.map((item, idx) => `
 
         <div onclick="abrirModalTeste(event)" class="group relative shrink-0 cursor-pointer pl-8 sm:pl-10">
@@ -2152,7 +2121,7 @@
             <div class="relative aspect-[2/3] w-full overflow-hidden bg-gradient-to-b from-amber-500/20 via-zinc-900 to-[#0d1017]">
               ${item.img ? `<img src="${item.img}" alt="${item.titulo}" onerror="this.style.display='none'" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />` : ''}
               <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent"></div>
-              ${letrasMarca[idx] ? `<span class="letra-capa ${idx % 2 === 0 ? 'letra-dourada' : 'letra-branca'}">${letrasMarca[idx]}</span>` : ''}
+              
 
               ${item.selo ? `<span class="absolute top-2 right-2 rounded bg-gold px-1.5 py-0.5 text-[9px] font-black uppercase text-black">${item.selo}</span>` : ''}
               <div class="absolute bottom-2.5 left-7 right-2 sm:left-9">
@@ -3229,6 +3198,37 @@ function alternarCamposMac() {
     modal.classList.remove('hidden');
     modal.classList.add('flex');
   }
+
+  function fecharModalTodasRenovacoes() {
+    const modal = document.getElementById('modal-todas-renovacoes');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function filtrarModalRenovacoes() {
+    const termo = document.getElementById('busca-renovacoes-adm').value.trim().toLowerCase();
+    const filtrados = todasRenovacoesCache.filter(item =>
+      String(item.nome || '').toLowerCase().includes(termo) ||
+      String(item.login || '').toLowerCase().includes(termo)
+    );
+    document.getElementById('lista-todas-renovacoes-modal').innerHTML = filtrados.length > 0
+      ? filtrados.map(formatarItemRenovacao).join('')
+      : '<p class="text-center text-xs text-zinc-500">Nenhuma renovação encontrada.</p>';
+  }
+
+    document.addEventListener('DOMContentLoaded', () => {
+    carregarFeedbacks();
+    carregarFeedbacksAdm();
+    carregarHistoricoRenovacoesAdm();
+  });
+
+</script>
+
+
+
+</body>
+</html>
+ }
 
   function fecharModalTodasRenovacoes() {
     const modal = document.getElementById('modal-todas-renovacoes');
