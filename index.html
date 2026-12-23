@@ -157,12 +157,13 @@
 }
 
 /* Estilo das letras gigantes nas capas (Dourado e Branco) */
+/* Estilo das letras gigantes nas capas (Dourado e Branco) */
 .letra-capa {
   position: absolute;
-  top: 50%;
+  top: 46%; /* Sobe só um pouquinho para não bater no título embaixo */
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 130px;
+  font-size: 120px;
   font-weight: 900;
   font-family: 'Arial Black', Impact, sans-serif;
   line-height: 1;
@@ -170,17 +171,19 @@
   pointer-events: none;
   z-index: 5;
   user-select: none;
+  opacity: 0.45; /* Deixa a letra bem mais transparente e suave */
 }
 
 .letra-dourada {
-  -webkit-text-stroke: 3px rgba(255, 215, 0, 0.9);
-  text-shadow: 0 0 18px rgba(255, 193, 7, 0.65);
+  -webkit-text-stroke: 2px rgba(255, 215, 0, 0.85);
+  text-shadow: 0 0 12px rgba(255, 193, 7, 0.4);
 }
 
 .letra-branca {
-  -webkit-text-stroke: 3px rgba(255, 255, 255, 0.85);
-  text-shadow: 0 0 18px rgba(255, 255, 255, 0.5);
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.8);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
 }
+
 
   </style>
 </head>
