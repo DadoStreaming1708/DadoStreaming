@@ -1711,9 +1711,10 @@
 
       const criarHtmlCard = (app, isSrv2) => `
         <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border ${isSrv2 ? 'border-gold/25 bg-[#13110C] hover:border-gold' : 'border-white/10 bg-[#0F131C] hover:border-sky-400'} p-2 text-center transition">
-          <img src="${app.img}" alt="${app.nome}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'" class="h-9 w-9 rounded-lg ${isSrv2 ? 'bg-[#13110C]' : 'bg-[#0F131C]'} object-contain" />
+                    <img src="${app.img}" alt="${app.nome}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'" class="h-11 w-11 rounded-lg ${isSrv2 ? 'bg-[#13110C]' : 'bg-[#0F131C]'} object-contain" />
           <i class="fa-solid fa-circle-play text-xl ${isSrv2 ? 'text-gold' : 'text-sky-400'}" style="display:none"></i>
-          <span class="mt-1.5 text-xs font-extrabold text-white leading-tight">${app.nome}</span>
+          <span class="mt-1 text-xs font-extrabold text-white leading-tight">${app.nome}</span>
+
           <span class="mt-0.5 text-[10px] text-zinc-400">${app.sub}</span>
         </button>
       `;
