@@ -596,83 +596,29 @@
     </div>
 
 
-       <!-- Faixa 1: Aplicativos do Servidor 1 (Telas Simultâneas) -->
+           <!-- Carrossel 1: Aplicativos do Servidor 1 (2 Telas Simultâneas) -->
     <div class="mt-5">
-      <div class="mb-1.5 flex items-center justify-between px-1">
+      <div class="mb-2 flex items-center justify-between px-1">
         <span class="text-[11px] font-black uppercase tracking-wider text-sky-400">❇️ Servidor 1 • Telas Simultâneas</span>
         <span class="text-[10px] font-bold text-zinc-400">Até 2 telas juntas</span>
       </div>
-      <div class="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1017] py-3">
-        <div class="faixa-marcas items-center gap-6 px-4 text-xs font-extrabold tracking-widest uppercase">
-          <span class="text-purple-400">RX PURPLE</span>
-          <span class="text-sky-400">•</span>
-          <span><span class="text-white">BRASIL</span> <span class="text-sky-400">IPTV</span></span>
-          <span class="text-sky-400">•</span>
-          <span><span class="text-blue-400">FAST</span> <span class="text-orange-400">PLAYER</span></span>
-          <span class="text-sky-400">•</span>
-          <span class="text-green-400">HD PLAYER</span>
-          <span class="text-sky-400">•</span>
-          <span class="text-sky-400">FLEXPLAY</span>
-          <span class="text-sky-400">•</span>
-          <span class="text-yellow-300">SEE PLAY</span>
-          <span class="text-sky-400">•</span>
-          <span><span class="text-cyan-400">IPTV</span> <span class="text-pink-400">PLAYER</span></span>
-          <span class="text-sky-400">•</span>
-          <span><span class="text-amber-400">MAX</span><span class="text-white">PLAYER</span></span>
-          <span class="text-sky-400">•</span>
-          <!-- Repetição para loop infinito -->
-          <span class="text-purple-400">RX PURPLE</span>
-          <span class="text-sky-400">•</span>
-          <span><span class="text-white">BRASIL</span> <span class="text-sky-400">IPTV</span></span>
-          <span class="text-sky-400">•</span>
-          <span><span class="text-blue-400">FAST</span> <span class="text-orange-400">PLAYER</span></span>
-          <span class="text-sky-400">•</span>
-          <span class="text-green-400">HD PLAYER</span>
-          <span class="text-sky-400">•</span>
-          <span class="text-sky-400">FLEXPLAY</span>
-          <span class="text-sky-400">•</span>
-          <span class="text-yellow-300">SEE PLAY</span>
-          <span class="text-sky-400">•</span>
-          <span><span class="text-cyan-400">IPTV</span> <span class="text-pink-400">PLAYER</span></span>
-          <span class="text-sky-400">•</span>
-          <span><span class="text-amber-400">MAX</span><span class="text-white">PLAYER</span></span>
-          <span class="text-sky-400">•</span>
-        </div>
+      <div class="overflow-hidden py-1">
+        <div id="carrossel-apps-srv1" class="faixa-marcas gap-2.5"></div>
       </div>
     </div>
 
-    <!-- Faixa 2: Aplicativos do Servidor 2 (Mais Completo) -->
-    <div class="mt-4">
-      <div class="mb-1.5 flex items-center justify-between px-1">
+    <!-- Carrossel 2: Aplicativos do Servidor 2 (Mais Completo - 1 Tela por vez) -->
+    <div class="mt-5">
+      <div class="mb-2 flex items-center justify-between px-1">
         <span class="text-[11px] font-black uppercase tracking-wider text-gold">💠 Servidor 2 • Mais Completo</span>
         <span class="text-[10px] font-bold text-gold">1 tela por vez</span>
       </div>
-      <div class="overflow-hidden rounded-2xl border border-gold/25 bg-[#13110C] py-3">
-        <div class="faixa-marcas items-center gap-6 px-4 text-xs font-extrabold tracking-widest uppercase">
-          <span class="text-emerald-400">ZUXO PLAYER</span>
-          <span class="text-gold">•</span>
-          <span class="text-amber-300">KAYROS PRO</span>
-          <span class="text-gold">•</span>
-          <span class="text-orange-400">KAYROS PLAYER</span>
-          <span class="text-gold">•</span>
-          <!-- Repetição para loop infinito -->
-          <span class="text-emerald-400">ZUXO PLAYER</span>
-          <span class="text-gold">•</span>
-          <span class="text-amber-300">KAYROS PRO</span>
-          <span class="text-gold">•</span>
-          <span class="text-orange-400">KAYROS PLAYER</span>
-          <span class="text-gold">•</span>
-          <span class="text-emerald-400">ZUXO PLAYER</span>
-          <span class="text-gold">•</span>
-          <span class="text-amber-300">KAYROS PRO</span>
-          <span class="text-gold">•</span>
-          <span class="text-orange-400">KAYROS PLAYER</span>
-          <span class="text-gold">•</span>
-        </div>
+      <div class="overflow-hidden py-1">
+        <div id="carrossel-apps-srv2" class="faixa-marcas gap-2.5"></div>
       </div>
     </div>
-
   </section>
+
 
                 <!-- 4 DIFERENCIAIS DE CONFIANÇA -->
       <section class="mx-auto max-w-5xl px-4 pt-10 sm:px-6 lg:px-8">
@@ -1564,6 +1510,67 @@
 </div>
 
 <!-- MODAL VER TODAS AS RENOVAÇÕES (COM BUSCA) -->
+              <!-- GERENCIAR APLICATIVOS DOS CARROSSÉIS -->
+        <div class="mt-6 rounded-2xl border border-gold/30 bg-[#141414] p-4">
+          <h3 class="mb-3 text-sm font-black uppercase tracking-wider text-gold">
+            <i class="fa-solid fa-mobile-screen-button mr-1"></i> Ícones e Nomes dos Apps
+          </h3>
+          <div class="space-y-3">
+            <div>
+              <label class="mb-1 block text-[11px] font-bold text-zinc-400">Escolha o Aplicativo para Editar</label>
+              <select id="adm-app-select" onchange="carregarAppNoAdm()" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white outline-none focus:border-gold">
+                <optgroup label="❇️ Servidor 1 (2 Telas Simultâneas)">
+                  <option value="0">1. RX Purple</option>
+                  <option value="1">2. Brasil IPTV</option>
+                  <option value="2">3. Fast Player</option>
+                  <option value="3">4. HD Player</option>
+                  <option value="4">5. Flexplay</option>
+                  <option value="5">6. See Play</option>
+                  <option value="6">7. IPTV Player</option>
+                  <option value="7">8. Maxplayer</option>
+                </optgroup>
+                <optgroup label="💠 Servidor 2 (Mais Completo - 1 Tela)">
+                  <option value="8">9. Zuxo Player</option>
+                  <option value="9">10. Kayros Pro</option>
+                  <option value="10">11. Kayros Player</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="mb-1 block text-[11px] font-bold text-zinc-400">Nome do App</label>
+                <input id="adm-app-nome" type="text" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2 text-xs text-white outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] font-bold text-zinc-400">Subtítulo</label>
+                <input id="adm-app-sub" type="text" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2 text-xs text-white outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-black/40 p-2.5">
+              <img id="adm-app-preview" src="rxpurple.png" alt="Preview" class="h-11 w-11 rounded-lg bg-[#0F131C] object-contain border border-white/15" />
+              <input type="hidden" id="adm-app-img-data" value="rxpurple.png" />
+              <div class="flex-1">
+                <label class="inline-block cursor-pointer rounded-lg bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-white/20">
+                  <i class="fa-solid fa-image mr-1 text-gold"></i> Trocar Ícone
+                  <input type="file" accept="image/*" onchange="lerImagemAppAdm(this)" class="hidden" />
+                </label>
+                <p class="mt-1 text-[10px] text-zinc-400">Redimensiona automaticamente (120x120).</p>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button type="button" onclick="salvarAppAdm()" class="flex-1 rounded-xl bg-gold py-2.5 text-xs font-black text-black transition hover:brightness-110">
+                SALVAR APP
+              </button>
+              <button type="button" onclick="restaurarAppAdm()" class="rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-bold text-zinc-300 hover:bg-white/10">
+                Padrão
+              </button>
+            </div>
+          </div>
+        </div>
+
 <div id="modal-todas-renovacoes" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4" onclick="if(event.target===this) fecharModalTodasRenovacoes()">
   <div class="flex max-h-[85vh] w-full max-w-lg flex-col rounded-3xl border border-gold/40 bg-[#141414] p-5 shadow-2xl">
     <div class="mb-3 flex items-center justify-between border-b border-white/10 pb-3">
@@ -1668,7 +1675,121 @@
         console.error('Erro ao carregar dados:', e);
       }
       verificarClienteInput();
+            renderizarAppsCarrossel();
     }
+
+    const APPS_PADRAO = [
+      { id: 0, srv: 1, nome: 'RX Purple', sub: 'Official', img: 'rxpurple.png' },
+      { id: 1, srv: 1, nome: 'Brasil IPTV', sub: 'Smart TV / Roku', img: 'brasiliptv.png' },
+      { id: 2, srv: 1, nome: 'Fast Player', sub: 'Smart TV', img: 'fastplayer.png' },
+      { id: 3, srv: 1, nome: 'HD Player', sub: 'Smart TV', img: 'hdplayer.png' },
+      { id: 4, srv: 1, nome: 'Flexplay', sub: 'Smart TV', img: 'flexplay.png' },
+      { id: 5, srv: 1, nome: 'See Play', sub: 'Smart TV', img: 'seeplay.png' },
+      { id: 6, srv: 1, nome: 'IPTV Player', sub: 'Roku / TV', img: 'iptvplayer.png' },
+      { id: 7, srv: 1, nome: 'Maxplayer', sub: 'Login e Senha', img: 'maxplayer.png' },
+      { id: 8, srv: 2, nome: 'Zuxo Player', sub: '1 Tela por vez', img: 'zuxo.png' },
+      { id: 9, srv: 2, nome: 'Kayros Pro', sub: '1 Tela por vez', img: 'kayrospro.png' },
+      { id: 10, srv: 2, nome: 'Kayros Player', sub: '1 Tela por vez', img: 'kayrosplayer.png' }
+    ];
+
+    function obterListaApps() {
+      const custom = cfgSite.appsCustom || {};
+      return APPS_PADRAO.map(app => ({
+        ...app,
+        ...(custom[app.id] || {})
+      }));
+    }
+
+    function renderizarAppsCarrossel() {
+      const c1 = document.getElementById('carrossel-apps-srv1');
+      const c2 = document.getElementById('carrossel-apps-srv2');
+      if (!c1 || !c2) return;
+
+      const lista = obterListaApps();
+      const srv1 = lista.filter(a => a.srv === 1);
+      const srv2 = lista.filter(a => a.srv === 2);
+
+      const criarHtmlCard = (app, isSrv2) => `
+        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border ${isSrv2 ? 'border-gold/25 bg-[#13110C] hover:border-gold' : 'border-white/10 bg-[#0F131C] hover:border-sky-400'} p-2 text-center transition">
+          <img src="${app.img}" alt="${app.nome}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'" class="h-9 w-9 rounded-lg ${isSrv2 ? 'bg-[#13110C]' : 'bg-[#0F131C]'} object-contain" />
+          <i class="fa-solid fa-circle-play text-xl ${isSrv2 ? 'text-gold' : 'text-sky-400'}" style="display:none"></i>
+          <span class="mt-1.5 text-xs font-extrabold text-white leading-tight">${app.nome}</span>
+          <span class="mt-0.5 text-[10px] text-zinc-400">${app.sub}</span>
+        </button>
+      `;
+
+      c1.innerHTML = [...srv1, ...srv1].map(a => criarHtmlCard(a, false)).join('');
+      c2.innerHTML = [...srv2, ...srv2, ...srv2].map(a => criarHtmlCard(a, true)).join('');
+    }
+
+    function carregarAppNoAdm() {
+      const sel = document.getElementById('adm-app-select');
+      if (!sel) return;
+      const app = obterListaApps().find(a => a.id === Number(sel.value));
+      if (!app) return;
+      document.getElementById('adm-app-nome').value = app.nome;
+      document.getElementById('adm-app-sub').value = app.sub;
+      document.getElementById('adm-app-preview').src = app.img;
+      document.getElementById('adm-app-img-data').value = app.img;
+    }
+
+    function lerImagemAppAdm(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          canvas.width = 120;
+          canvas.height = 120;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 120, 120);
+          const dataUrl = canvas.toDataURL('image/png', 0.9);
+          document.getElementById('adm-app-preview').src = dataUrl;
+          document.getElementById('adm-app-img-data').value = dataUrl;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function salvarAppAdm() {
+      const id = Number(document.getElementById('adm-app-select').value);
+      const nome = document.getElementById('adm-app-nome').value.trim();
+      const sub = document.getElementById('adm-app-sub').value.trim();
+      const img = document.getElementById('adm-app-img-data').value;
+      if (!nome) return alert('Digite o nome do aplicativo.');
+
+      if (!cfgSite.appsCustom) cfgSite.appsCustom = {};
+      cfgSite.appsCustom[id] = { nome, sub, img };
+
+      await supaFetch('configuracoes?id=eq.1', {
+        method: 'PATCH',
+        body: JSON.stringify({ dados: cfgSite })
+      });
+      renderizarAppsCarrossel();
+      alert('Aplicativo atualizado com sucesso no site!');
+    }
+
+    async function restaurarAppAdm() {
+      const id = Number(document.getElementById('adm-app-select').value);
+      if (cfgSite.appsCustom && cfgSite.appsCustom[id]) {
+        delete cfgSite.appsCustom[id];
+        await supaFetch('configuracoes?id=eq.1', {
+          method: 'PATCH',
+          body: JSON.stringify({ dados: cfgSite })
+        });
+      }
+      carregarAppNoAdm();
+      renderizarAppsCarrossel();
+      alert('Aplicativo restaurado para o padrão!');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderizarAppsCarrossel();
+      carregarAppNoAdm();
+    });
 
     function encontrarClienteNaLista(identificador) {
       const val = String(identificador || '').trim().toLowerCase();
@@ -3360,53 +3481,6 @@ function alternarCamposMac() {
 
       if (data.length > 15 && btnVerTodas) {
         document.getElementById('qtd-todas-renovacoes').textContent = data.length;
-        btnVerTodas.classList.remove('hidden');
-      } else if (btnVerTodas) {
-        btnVerTodas.classList.add('hidden');
-      }
-    } catch (e) {
-      container.innerHTML = '<p class="text-xs text-red-400">Erro ao carregar histórico.</p>';
-    }
-  }
-
-  function abrirModalTodasRenovacoes() {
-    const modal = document.getElementById('modal-todas-renovacoes');
-    document.getElementById('busca-renovacoes-adm').value = '';
-    document.getElementById('lista-todas-renovacoes-modal').innerHTML = todasRenovacoesCache.map(formatarItemRenovacao).join('');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-  }
-
-  function fecharModalTodasRenovacoes() {
-    const modal = document.getElementById('modal-todas-renovacoes');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-  }
-
-  function filtrarModalRenovacoes() {
-    const termo = document.getElementById('busca-renovacoes-adm').value.trim().toLowerCase();
-    const filtrados = todasRenovacoesCache.filter(item =>
-      String(item.nome || '').toLowerCase().includes(termo) ||
-      String(item.login || '').toLowerCase().includes(termo)
-    );
-    document.getElementById('lista-todas-renovacoes-modal').innerHTML = filtrados.length > 0
-      ? filtrados.map(formatarItemRenovacao).join('')
-      : '<p class="text-center text-xs text-zinc-500">Nenhuma renovação encontrada.</p>';
-  }
-
-    document.addEventListener('DOMContentLoaded', () => {
-    carregarFeedbacks();
-    carregarFeedbacksAdm();
-    carregarHistoricoRenovacoesAdm();
-  });
-
-</script>
-
-
-
-</body>
-</html>
-;
         btnVerTodas.classList.remove('hidden');
       } else if (btnVerTodas) {
         btnVerTodas.classList.add('hidden');
