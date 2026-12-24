@@ -548,9 +548,12 @@
   </div>
 
   <!-- Grid de Vídeos Tutoriais -->
-  <div class="mt-7 grid gap-5 sm:grid-cols-2">
+  <div id="grid-tutoriais" class="mt-7 flex flex-row overflow-x-auto snap-x snap-mandatory gap-4 pb-3 sm:grid sm:grid-cols-2 sm:overflow-visible">
+
     <!-- TUTORIAL 01: INSTALAR WPLAY -->
-    <div data-categoria="instalacao" class="card-tutorial overflow-hidden rounded-2xl border border-amber-400/25 bg-gradient-to-b from-[#151A26] to-[#0F131C] p-4 shadow-xl transition hover:border-amber-400/60">
+    <div data-categoria="instalacao" class="card-tutorial min-w-[85%] shrink-0 snap-center sm:min-w-0 overflow-hidden rounded-2xl border border-amber-400/25 bg-gradient-to-b from-[#151A26] to-[#0F131C] p-4 shadow-xl transition hover:border-amber-400/60">
+
+
       <div class="relative mx-auto w-full max-w-[260px] overflow-hidden rounded-xl border border-amber-400/30 bg-black">
         <video src="tutorial-wplay.mp4" poster="capa-wplay.png" controls playsinline preload="none" class="aspect-[9/16] w-full object-cover"></video>
 
@@ -573,7 +576,8 @@
     </div>
 
     <!-- TUTORIAL 02: ENTRAR NO ZUXO -->
-    <div data-categoria="acesso" class="card-tutorial overflow-hidden rounded-2xl border border-amber-400/25 bg-gradient-to-b from-[#151A26] to-[#0F131C] p-4 shadow-xl transition hover:border-amber-400/60">
+    <div data-categoria="acesso" class="card-tutorial min-w-[85%] shrink-0 snap-center sm:min-w-0 overflow-hidden rounded-2xl border border-amber-400/25 bg-gradient-to-b from-[#151A26] to-[#0F131C] p-4 shadow-xl transition hover:border-amber-400/60">
+
       <div class="relative mx-auto w-full max-w-[260px] overflow-hidden rounded-xl border border-amber-400/30 bg-black">
         <video src="tutorial-zuxo.mp4" poster="capa-zuxo.png" controls playsinline preload="none" class="aspect-[9/16] w-full object-cover"></video>
 
@@ -606,14 +610,21 @@
     botaoClicado.classList.remove('border-white/10', 'bg-[#151A26]', 'text-zinc-300', 'font-bold');
     botaoClicado.classList.add('border-amber-400', 'bg-amber-400/15', 'text-gold', 'font-extrabold');
 
-    document.querySelectorAll('.card-tutorial').forEach(card => {
-      if (categoria === 'todos' || card.dataset.categoria === categoria) {
-        card.style.display = 'block';
+      document.querySelectorAll('.card-tutorial').forEach(card => {
+    if (categoria === 'todos' || card.dataset.categoria === categoria) {
+      card.style.display = 'block';
+      if (categoria === 'todos') {
+        card.classList.remove('w-full');
+        card.classList.add('min-w-[85%]');
       } else {
-        card.style.display = 'none';
+        card.classList.remove('min-w-[85%]');
+        card.classList.add('w-full');
       }
-    });
-  }
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
 </script>
 
                   <!-- APLICATIVOS E DISPOSITIVOS COMPATÍVEIS -->
