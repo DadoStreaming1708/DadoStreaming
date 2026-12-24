@@ -535,7 +535,8 @@
   </div>
 
   <!-- Botões de Filtro (Igual ao Zuxo) -->
-  <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+  <div class="relative z-30 mt-6 flex flex-wrap items-center justify-center gap-2.5">
+
     <button type="button" onclick="filtrarTutoriais('todos', this)" class="btn-filtro-tut inline-flex items-center gap-2 rounded-full border border-amber-400 bg-amber-400/15 px-4 py-1.5 text-xs font-extrabold text-gold transition">
       Todos <span class="rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px]">2</span>
     </button>
@@ -545,7 +546,7 @@
     <button type="button" onclick="filtrarTutoriais('acesso', this)" class="btn-filtro-tut inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#151A26] px-4 py-1.5 text-xs font-bold text-zinc-300 transition hover:border-amber-400/40">
       Como Entrar <span class="rounded-full bg-white/10 px-2 py-0.5 text-[10px]">1</span>
     </button>
-  </div>
+  </>
 
   <!-- Grid de Vídeos Tutoriais -->
   <div id="grid-tutoriais" class="mt-7 flex flex-row overflow-x-auto snap-x snap-mandatory gap-4 pb-3 sm:grid sm:grid-cols-2 sm:overflow-visible">
@@ -600,32 +601,6 @@
     </div>
   </div>
 </section>
-
-<script>
-  function filtrarTutoriais(categoria, botaoClicado) {
-    document.querySelectorAll('.btn-filtro-tut').forEach(btn => {
-      btn.classList.remove('border-amber-400', 'bg-amber-400/15', 'text-gold', 'font-extrabold');
-      btn.classList.add('border-white/10', 'bg-[#151A26]', 'text-zinc-300', 'font-bold');
-    });
-    botaoClicado.classList.remove('border-white/10', 'bg-[#151A26]', 'text-zinc-300', 'font-bold');
-    botaoClicado.classList.add('border-amber-400', 'bg-amber-400/15', 'text-gold', 'font-extrabold');
-
-      document.querySelectorAll('.card-tutorial').forEach(card => {
-    if (categoria === 'todos' || card.dataset.categoria === categoria) {
-      card.style.display = 'block';
-      if (categoria === 'todos') {
-        card.classList.remove('w-full');
-        card.classList.add('min-w-[85%]');
-      } else {
-        card.classList.remove('min-w-[85%]');
-        card.classList.add('w-full');
-      }
-    } else {
-      card.style.display = 'none';
-    }
-  });
-
-</script>
 
                   <!-- APLICATIVOS E DISPOSITIVOS COMPATÍVEIS -->
 <section id="onde-assistir" class="scroll-mt-24 mx-auto max-w-5xl px-4 pt-12 sm:px-6 lg:px-8">
@@ -3626,6 +3601,34 @@ function alternarCamposMac() {
 
 </script>
 
+<script>
+  window.filtrarTutoriais = function(categoria, botaoClicado) {
+    document.querySelectorAll('.btn-filtro-tut').forEach(btn => {
+      btn.classList.remove('border-amber-400', 'bg-amber-400/15', 'text-gold', 'font-extrabold');
+      btn.classList.add('border-white/10', 'bg-[#151A26]', 'text-zinc-300', 'font-bold');
+    });
+
+    if (botaoClicado) {
+      botaoClicado.classList.remove('border-white/10', 'bg-[#151A26]', 'text-zinc-300', 'font-bold');
+      botaoClicado.classList.add('border-amber-400', 'bg-amber-400/15', 'text-gold', 'font-extrabold');
+    }
+
+    document.querySelectorAll('.card-tutorial').forEach(card => {
+      if (categoria === 'todos' || card.dataset.categoria === categoria) {
+        card.style.display = 'block';
+        if (categoria === 'todos') {
+          card.classList.remove('w-full');
+          card.classList.add('min-w-[85%]');
+        } else {
+          card.classList.remove('min-w-[85%]');
+          card.classList.add('w-full');
+        }
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  };
+</script>
 
 
 </body>
