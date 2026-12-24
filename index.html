@@ -1250,9 +1250,10 @@
                 <option value="IPTV Player (Roku)">IPTV Player Roku (MAC + Device Key)</option>
               </optgroup>
               <optgroup label="Servidor 2 — Mais Completo (1 Tela por vez)">
-                <option value="Kayros Player (1 Tela)">Kayros Player (MAC + Device Key)</option>
-                <option value="Kayros Pro (1 Tela)">Kayros Pro (MAC + Device Key)</option>
-                <option value="Zuxo Player (1 Tela)">Zuxo Player (MAC + Device Key)</option>
+                        <option value="Kayros Player (Código 2234 / 2233 / 2222)">Kayros Player (Código: 2234, 2233 ou 2222)</option>
+        <option value="Kayros Pro (Código 2234 / 2233 / 2232)">Kayros Pro (Código: 2234, 2233 ou 2232)</option>
+        <option value="Zuxo Player (Código rboys)">Zuxo Player (Código: rboys)</option>
+
               </optgroup>
             </select>
 
@@ -2862,9 +2863,9 @@ Toque no link abaixo para abrir seu *Pix QR Code ou Copia e Cola* pronto para pa
   document.getElementById('testeModal').classList.remove('hidden');
   document.getElementById('testeModal').classList.add('flex');
 
-  if (nomeApp) {
-    selecionarAparelhoTeste('tv');
-    const select = document.getElementById('testeAppSelect');
+      selecionarAparelhoTeste('tv');
+    const select = document.getElementById('testeAppEscolhido');
+
     if (select) {
       for (let i = 0; i < select.options.length; i++) {
         if (select.options[i].value.toLowerCase().includes(nomeApp.toLowerCase())) {
@@ -2928,11 +2929,12 @@ Toque no link abaixo para abrir seu *Pix QR Code ou Copia e Cola* pronto para pa
 }
 
 function alternarCamposMac() {
-  const app = document.getElementById('testeAppEscolhido').value;
-  const ehMax = app.includes('Max Player');
-  document.getElementById('testeMac').classList.toggle('hidden', ehMax);
-  document.getElementById('testeKey').classList.toggle('hidden', ehMax);
+  const app = document.getElementById('testeAppEscolhido').value.toLowerCase();
+  const semMac = app.includes('maxplayer') || app.includes('zuxo') || app.includes('kayros');
+  document.getElementById('testeMac').classList.toggle('hidden', semMac);
+  document.getElementById('testeKey').classList.toggle('hidden', semMac);
 }
+
 
     function enviarPedidoTesteZap() {
       const nome = (document.getElementById('testeNomeCli').value || '').trim();
