@@ -1786,7 +1786,8 @@
       const srv2 = lista.filter(a => a.srv === 2);
 
       const criarHtmlCard = (app, isSrv2) => `
-        <button type="button" onclick="abrirModalTeste(event)" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border ${isSrv2 ? 'border-gold/25 bg-[#13110C] hover:border-gold' : 'border-white/10 bg-[#0F131C] hover:border-sky-400'} p-2 text-center transition">
+        <button type="button" onclick="abrirModalTeste(event, '${app.nome}')" class="flex h-[92px] w-[105px] shrink-0 flex-col items-center justify-center rounded-2xl border ${isSrv2 ? 'border-gold/25 bg-[#13110C] hover:border-gold' : 'border-white/10 bg-[#0F131C] hover:border-sky-400'} p-2 text-center transition">
+
                     <img src="${app.img}" alt="${app.nome}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'" class="h-11 w-11 rounded-lg ${isSrv2 ? 'bg-[#13110C]' : 'bg-[#0F131C]'} object-contain" />
           <i class="fa-solid fa-circle-play text-xl ${isSrv2 ? 'text-gold' : 'text-sky-400'}" style="display:none"></i>
           <span class="mt-1 text-xs font-extrabold text-white leading-tight">${app.nome}</span>
@@ -2856,13 +2857,29 @@ Toque no link abaixo para abrir seu *Pix QR Code ou Copia e Cola* pronto para pa
     });
     if (new URLSearchParams(window.location.search).get('adm') === '1') setTimeout(abrirLoginAdm, 300);
     let aparelhoTesteAtual = '';
-    function abrirModalTeste(e) {
-      if (e) e.preventDefault();
-      document.getElementById('testeStep1').classList.remove('hidden');
-      document.getElementById('testeStep2').classList.add('hidden');
-      document.getElementById('testeModal').classList.remove('hidden');
-      document.getElementById('testeModal').classList.add('flex');
+    function abrirModalTeste(e, nomeApp) {
+  if (e) e.preventDefault();
+  document.getElementById('testeModal').classList.remove('hidden');
+  document.getElementById('testeModal').classList.add('flex');
+
+  if (nomeApp) {
+    selecionarAparelhoTeste('tv');
+    const select = document.getElementById('testeAppSelect');
+    if (select) {
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.toLowerCase().includes(nomeApp.toLowerCase())) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      if (typeof alternarCamposMac === 'function') alternarCamposMac();
     }
+  } else {
+    document.getElementById('testeStep1').classList.remove('hidden');
+    document.getElementById('testeStep2').classList.add('hidden');
+  }
+}
+
     function fecharModalTeste() {
       document.getElementById('testeModal').classList.add('hidden');
       document.getElementById('testeModal').classList.remove('flex');
