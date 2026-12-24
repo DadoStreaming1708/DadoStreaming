@@ -2862,6 +2862,7 @@ Toque no link abaixo para abrir seu *Pix QR Code ou Copia e Cola* pronto para pa
   if (e) e.preventDefault();
   document.getElementById('testeModal').classList.remove('hidden');
   document.getElementById('testeModal').classList.add('flex');
+  if (nomeApp) {
 
       selecionarAparelhoTeste('tv');
     const select = document.getElementById('testeAppEscolhido');
