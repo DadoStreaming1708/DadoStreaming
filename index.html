@@ -36,8 +36,15 @@
 
   <style>
     html { scroll-behavior: smooth; }
-    body {
-      background-color: #07090E;
+        body {
+      background-color: #06080D;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 158, 11, 0.14), transparent),
+        radial-gradient(circle at 12% 38%, rgba(56, 189, 248, 0.06), transparent 35%),
+        radial-gradient(circle at 88% 68%, rgba(245, 158, 11, 0.08), transparent 40%),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+      background-attachment: fixed;
       color: #F8FAFC;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
@@ -59,9 +66,19 @@
     }
     .hero-bg {
       background:
-        radial-gradient(circle at 80% 15%, rgba(245, 158, 11, 0.12), transparent 45%),
-        radial-gradient(circle at 15% 60%, rgba(59, 130, 246, 0.06), transparent 40%),
-        linear-gradient(180deg, #07090E 0%, #0B0F17 100%);
+        radial-gradient(circle at 75% 20%, rgba(245, 158, 11, 0.18), transparent 50%),
+        radial-gradient(circle at 15% 65%, rgba(56, 189, 248, 0.08), transparent 45%),
+        linear-gradient(180deg, rgba(6, 8, 13, 0.4) 0%, #06080D 100%);
+    }
+    .section-glow {
+      position: relative;
+    }
+    .section-glow::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 65% 45% at 50% 50%, rgba(245, 158, 11, 0.07), transparent 70%);
+      pointer-events: none;
     }
     .glass {
       background: rgba(15, 19, 28, 0.78);
@@ -71,18 +88,21 @@
     .plan-option input { position: absolute; opacity: 0; pointer-events: none; }
     .plan-option .plan-box {
       transition: all .22s ease;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 19, 28, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.6);
     }
     .plan-option input:checked + .plan-box {
       border-color: #F59E0B;
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0.03) 100%);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.3), 0 12px 28px -8px rgba(245, 158, 11, 0.25);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.16) 0%, rgba(15, 19, 28, 0.85) 100%);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 14px 32px -8px rgba(245, 158, 11, 0.28);
     }
     .plan-option .plan-box:hover {
       transform: translateY(-2px);
       border-color: rgba(245, 158, 11, 0.45);
     }
+
     .modal-backdrop { background: rgba(4, 6, 10, 0.86); backdrop-filter: blur(12px); }
     .qr-placeholder { background: repeating-conic-gradient(#111 0% 25%, #fff 0% 50%) 0 0 / 14px 14px; }
         .whatsapp-pill {
@@ -238,9 +258,10 @@
 
   <main>
                         <section id="inicio" class="hero-bg relative overflow-hidden border-b border-white/[0.08]">
-                <img src="capa.png" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45" />
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07090E]/55 via-[#07090E]/75 to-[#07090E]"></div>
-                <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,193,7,0.12),transparent_60%)]"></div>
+                                <img src="capa.png" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 mix-blend-lighten" />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#06080D] via-[#06080D]/80 to-transparent"></div>
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06080D] via-transparent to-[#06080D]/60"></div>
+
 
                 <div class="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
                     <div class="max-w-2xl">
@@ -476,7 +497,8 @@
 
   <div class="mt-7 grid gap-4 sm:grid-cols-3">
     <!-- PASSO 01 -->
-    <div class="group relative overflow-hidden rounded-2xl border border-amber-400/25 bg-gradient-to-b from-[#151A26] to-[#0F131C] p-6 shadow-lg shadow-black/40 transition-all duration-300 hover:border-amber-400/60">
+        <div class="glass group relative overflow-hidden rounded-2xl border border-amber-400/25 p-6 shadow-xl shadow-black/50 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/60">
+
       <div class="flex items-center justify-between">
         <span class="pointer-events-none select-none text-5xl font-black leading-none text-[#0F131C]" style="-webkit-text-stroke: 1.8px rgba(245,197,24,0.9);">
           01
@@ -492,7 +514,8 @@
     </div>
 
     <!-- PASSO 02 -->
-    <div class="group relative overflow-hidden rounded-2xl border border-amber-400/25 bg-gradient-to-b from-[#151A26] to-[#0F131C] p-6 shadow-lg shadow-black/40 transition-all duration-300 hover:border-amber-400/60">
+        <div class="glass group relative overflow-hidden rounded-2xl border border-amber-400/25 p-6 shadow-xl shadow-black/50 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/60">
+
       <div class="flex items-center justify-between">
         <span class="pointer-events-none select-none text-5xl font-black leading-none text-[#0F131C]" style="-webkit-text-stroke: 1.8px rgba(245,197,24,0.9);">
           02
@@ -508,7 +531,8 @@
     </div>
 
     <!-- PASSO 03 -->
-    <div class="group relative overflow-hidden rounded-2xl border border-amber-400/25 bg-gradient-to-b from-[#151A26] to-[#0F131C] p-6 shadow-lg shadow-black/40 transition-all duration-300 hover:border-amber-400/60">
+        <div class="glass group relative overflow-hidden rounded-2xl border border-amber-400/25 p-6 shadow-xl shadow-black/50 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/60">
+
       <div class="flex items-center justify-between">
         <span class="pointer-events-none select-none text-5xl font-black leading-none text-[#0F131C]" style="-webkit-text-stroke: 1.8px rgba(245,197,24,0.9);">
           03
@@ -753,7 +777,8 @@
   </section>
 
     <!-- RENOVAÇÃO -->
-    <section id="renovacao" class="scroll-mt-24 bg-[#0d0d0d] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <section id="renovacao" class="section-glow scroll-mt-24 border-y border-white/10 bg-white/[0.015] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+
       <div class="mx-auto max-w-4xl">
         <div class="mb-9 text-center">
           <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Área do assinante</span>
@@ -813,7 +838,8 @@
           </div>
 
         </div>
-        <div class="rounded-3xl border border-gold/50 bg-gradient-to-b from-[#1b1913] to-[#111] p-5 shadow-2xl sm:p-9">
+            <div class="glass relative rounded-3xl border border-gold/40 p-5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.85),0_0_40px_-15px_rgba(245,158,11,0.2)] sm:p-9">
+
           <form id="renewalForm" class="space-y-7">
             <div>
               <label for="customerLogin" class="mb-2 block text-sm font-bold text-gray-200">Usuário / Login ou WhatsApp cadastrado</label>
@@ -948,7 +974,8 @@
     </section>
         <!-- SEÇÃO INDIQUE E GANHE -->
     <section id="indicacao" class="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
-              <div class="rounded-3xl border border-white/10 bg-gradient-to-br from-[#141822] via-[#0F131C] to-[#0B0E14] p-6 sm:p-8">
+                  <div class="glass rounded-3xl border border-gold/25 p-6 shadow-2xl shadow-black/60 sm:p-8">
+
           <div class="flex flex-col items-center text-center">
             <span class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[.2em] text-gold">
               <i class="fa-solid fa-gift"></i> Programa de Recompensas
