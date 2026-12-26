@@ -959,6 +959,56 @@
         </div>
 
     </section>
+<!-- SEÇÃO SEJA UM REVENDEDOR -->
+<section id="revenda" class="section-glow border-t border-white/10 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+  <div class="mx-auto max-w-5xl">
+    <div class="glass relative overflow-hidden rounded-3xl border border-gold/30 p-6 shadow-2xl shadow-black/70 sm:p-10">
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        
+        <div class="max-w-xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-gold">
+            <i class="fa-solid fa-crown"></i> Renda Extra • Painel Próprio
+          </span>
+          <h2 class="mt-4 text-2xl font-black tracking-tight text-white sm:text-3xl">
+            Tenha seu próprio negócio como <span class="gold-text">Revendedor Oficial</span>
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-300">
+            Comece hoje mesmo trabalhando pelo celular com painel completo para criar testes, ativar clientes na hora e lucrar todos os meses com alta procura.
+          </p>
+
+          <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl border border-white/10 bg-black/30 p-3.5">
+              <p class="text-xs font-extrabold text-gold">Painel Completo</p>
+              <p class="mt-1 text-[11px] text-zinc-400">Gere testes e renove clientes em segundos.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-black/30 p-3.5">
+              <p class="text-xs font-extrabold text-gold">Suporte Dedicado</p>
+              <p class="mt-1 text-[11px] text-zinc-400">Treinamento e ajuda para você começar.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-black/30 p-3.5">
+              <p class="text-xs font-extrabold text-gold">Baixo Investimento</p>
+              <p class="mt-1 text-[11px] text-zinc-400">Painel inicial a partir de R$ 70,00.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-stretch rounded-2xl border border-gold/25 bg-black/40 p-5 text-center sm:min-w-[270px]">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Comece agora mesmo</span>
+          <p class="mt-1 text-2xl font-black text-white">Painel <span class="gold-text">R$ 70</span></p>
+          <p class="mt-1 text-xs text-zinc-400">Ativação rápida + material de divulgação</p>
+
+          <a href="https://wa.me/5582987075016"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="gold-button mt-5 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-xs font-black uppercase tracking-wider">
+            <i class="fa-brands fa-whatsapp text-base"></i> Quero Ser Revendedor
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
 
         <!-- DÚVIDAS FREQUENTES (FAQ) -->
     <section class="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
@@ -3547,81 +3597,6 @@ function alternarCamposMac() {
       container.innerHTML = quinzePrimeiras.map(formatarItemRenovacao).join('');
 
       if (data.length > 15 && btnVerTodas) {
-        document.getElementById('qtd-todas-renovacoes').textContent = data.length;
-        btnVerTodas.classList.remove('hidden');
-      } else if (btnVerTodas) {
-        btnVerTodas.classList.add('hidden');
-      }
-    } catch (e) {
-      container.innerHTML = '<p class="text-xs text-red-400">Erro ao carregar histórico.</p>';
-    }
-  }
-
-  function abrirModalTodasRenovacoes() {
-    const modal = document.getElementById('modal-todas-renovacoes');
-    document.getElementById('busca-renovacoes-adm').value = '';
-    document.getElementById('lista-todas-renovacoes-modal').innerHTML = todasRenovacoesCache.map(formatarItemRenovacao).join('');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-  }
-
-  function fecharModalTodasRenovacoes() {
-    const modal = document.getElementById('modal-todas-renovacoes');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-  }
-
-  function filtrarModalRenovacoes() {
-    const termo = document.getElementById('busca-renovacoes-adm').value.trim().toLowerCase();
-    const filtrados = todasRenovacoesCache.filter(item =>
-      String(item.nome || '').toLowerCase().includes(termo) ||
-      String(item.login || '').toLowerCase().includes(termo)
-    );
-    document.getElementById('lista-todas-renovacoes-modal').innerHTML = filtrados.length > 0
-      ? filtrados.map(formatarItemRenovacao).join('')
-      : '<p class="text-center text-xs text-zinc-500">Nenhuma renovação encontrada.</p>';
-  }
-
-    document.addEventListener('DOMContentLoaded', () => {
-    carregarFeedbacks();
-    carregarFeedbacksAdm();
-    carregarHistoricoRenovacoesAdm();
-  });
-
-</script>
-
-<script>
-  window.filtrarTutoriais = function(categoria, botaoClicado) {
-    document.querySelectorAll('.btn-filtro-tut').forEach(btn => {
-      btn.classList.remove('border-amber-400', 'bg-amber-400/15', 'text-gold', 'font-extrabold');
-      btn.classList.add('border-white/10', 'bg-[#151A26]', 'text-zinc-300', 'font-bold');
-    });
-
-    if (botaoClicado) {
-      botaoClicado.classList.remove('border-white/10', 'bg-[#151A26]', 'text-zinc-300', 'font-bold');
-      botaoClicado.classList.add('border-amber-400', 'bg-amber-400/15', 'text-gold', 'font-extrabold');
-    }
-
-    document.querySelectorAll('.card-tutorial').forEach(card => {
-      if (categoria === 'todos' || card.dataset.categoria === categoria) {
-        card.style.display = 'block';
-        if (categoria === 'todos') {
-          card.classList.remove('w-full');
-          card.classList.add('min-w-[85%]');
-        } else {
-          card.classList.remove('min-w-[85%]');
-          card.classList.add('w-full');
-        }
-      } else {
-        card.style.display = 'none';
-      }
-    });
-  };
-</script>
-
-
-</body>
-</html>& btnVerTodas) {
         document.getElementById('qtd-todas-renovacoes').textContent = data.length;
         btnVerTodas.classList.remove('hidden');
       } else if (btnVerTodas) {
