@@ -228,7 +228,8 @@
   </div>
 
   <!-- Barra de navegação rápida no celular (Estilo Zuxo) -->
-  <nav class="flex items-center justify-around border-t border-white/[0.07] bg-black/40 px-2 py-2.5 text-[11px] font-bold text-zinc-300 md:hidden">
+          <nav class="no-scrollbar flex items-center justify-between gap-2 overflow-x-auto border-t border-white/[0.07] bg-black/40 px-3 py-2.5 text-[10px] font-bold text-zinc-300 md:hidden">
+
     <a href="#inicio" class="flex flex-col items-center gap-1 transition hover:text-gold">
       <i class="fa-solid fa-house text-sm text-gold"></i>
       <span>Início</span>
@@ -251,6 +252,11 @@
       <i class="fa-solid fa-circle-play text-sm text-gold"></i>
       <span>Tutoriais</span>
     </a>
+                      <a href="#revenda" class="flex shrink-0 flex-col items-center gap-1 transition hover:text-gold">
+            <i class="fa-solid fa-crown text-sm text-gold"></i>
+            <span>Revenda</span>
+          </a>
+
   </nav>
 </header>
 
@@ -3754,12 +3760,7 @@ function alternarCamposMac() {
 
 
 </body>
-</html>[#151A26]', 'text-zinc-300', 'font-bold');
-      botaoClicado.classList.add('border-amber-400', 'bg-amber-400/15', 'text-gold', 'font-extrabold');
-    }
-
-    document.querySelectorAll('.card-tutorial').forEach(card => {
-      if (categoria === 'todos' || card.dataset.categoria === categoria) {
+</html> === categoria) {
         card.style.display = 'block';
         if (categoria === 'todos') {
           card.classList.remove('w-full');
