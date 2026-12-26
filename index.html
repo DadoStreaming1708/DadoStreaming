@@ -934,50 +934,7 @@
         </div>
       </div>
     </section>
-        <!-- SEÇÃO INDIQUE E GANHE -->
-    <section id="indicacao" class="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
-                  <div class="glass rounded-3xl border border-gold/25 p-6 shadow-2xl shadow-black/60 sm:p-8">
-
-          <div class="flex flex-col items-center text-center">
-            <span class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[.2em] text-gold">
-              <i class="fa-solid fa-gift"></i> Programa de Recompensas
-            </span>
-            <h2 class="mt-3 text-2xl font-black text-white sm:text-3xl">Indique amigos e <span class="gold-text">ganhe mensalidades!</span></h2>
-            <p class="mt-2 max-w-lg text-sm leading-relaxed text-zinc-300">Já é cliente DadoStreaming? Indique amigos e garanta descontos automáticos na sua próxima renovação:</p>
-          </div>
-
-          <div class="mt-7 grid gap-4 sm:grid-cols-2">
-            <div class="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-black/40 p-5">
-              <span class="pointer-events-none shrink-0 select-none text-4xl font-black leading-none text-[#0F131C] sm:text-5xl" style="-webkit-text-stroke: 1.8px rgba(245,197,24,0.9);">
-                50%
-              </span>
-              <div>
-                <span class="inline-block rounded bg-gold/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-gold">1 Indicação Ativada</span>
-                <h3 class="mt-1.5 text-base font-extrabold text-white">Metade do preço</h3>
-                <p class="mt-1 text-xs leading-relaxed text-zinc-300">Sua próxima mensalidade sai com 50% de desconto automático.</p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-4 rounded-2xl border border-sky-500/30 bg-sky-500/[0.06] p-5">
-              <span class="pointer-events-none shrink-0 select-none text-4xl font-black leading-none text-[#0F131C] sm:text-5xl" style="-webkit-text-stroke: 1.8px rgba(52,211,153,0.95);">
-                100%
-              </span>
-              <div>
-                <span class="inline-block rounded bg-sky-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-400">2 Indicações Ativadas</span>
-                <h3 class="mt-1.5 text-base font-extrabold text-white">1 Mês Totalmente Grátis</h3>
-                <p class="mt-1 text-xs leading-relaxed text-zinc-300">Renovamos mais 30 dias completos no seu acesso sem você pagar nada.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 text-center">
-            <button type="button" onclick="abrirModalIndicacao()" class="gold-button inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-4 text-xs font-black uppercase tracking-wider sm:w-auto">
-              <i class="fa-brands fa-whatsapp text-base"></i> INDICAR UM AMIGO AGORA
-            </button>
-          </div>
-        </div>
-
-    </section>
+      
 <!-- SEÇÃO SEJA UM REVENDEDOR -->
 <section id="revenda" class="section-glow border-t border-white/10 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
   <div class="mx-auto max-w-5xl">
@@ -3719,6 +3676,85 @@ function alternarCamposMac() {
 
     if (botaoClicado) {
       botaoClicado.classList.remove('border-white/10', 'bg-[#151A26]', 'text-zinc-300', 'font-bold');
+      botaoClicado.classList.add('border-amber-400', 'bg-amber-400/15', 'text-gold', 'font-extrabold');
+    }
+
+    document.querySelectorAll('.card-tutorial').forEach(card => {
+      if (categoria === 'todos' || card.dataset.categoria === categoria) {
+        card.style.display = 'block';
+        if (categoria === 'todos') {
+          card.classList.remove('w-full');
+          card.classList.add('min-w-[85%]');
+        } else {
+          card.classList.remove('min-w-[85%]');
+          card.classList.add('w-full');
+        }
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  };
+</script>
+<script>
+  const heroSlides = [
+    {
+      badge: "Entretenimento Completo",
+      title: 'Filmes, séries e esportes ao vivo <span class="gold-text">onde você estiver.</span>',
+      desc: "Canais abertos, fechados, estreias do cinema e os melhores campeonatos em uma experiência rápida e estável nos seus dispositivos."
+    },
+    {
+      badge: "Transmissão em Alta Definição",
+      title: 'Todos os jogos e campeonatos <span class="gold-text">ao vivo sem travar.</span>',
+      desc: "Acompanhe Brasileirão, Libertadores, Champions League, Premiere, Combate e canais esportivos 24h na sua TV ou celular."
+    },
+    {
+      badge: "Renda Extra • Painel Próprio",
+      title: 'Lucre todos os meses como <span class="gold-text">Revendedor Oficial.</span>',
+      desc: "Tenha seu próprio painel Warez ou RBOYS2 com créditos a R$ 8,00 (mín. 10 créditos) ou revenda Internet Ilimitada pelo celular."
+    }
+  ];
+
+  let slideAtual = 0;
+  let timerHero = null;
+
+  function mudarHeroSlide(index) {
+    slideAtual = index;
+    const content = document.getElementById("heroContent");
+    const tabs = document.querySelectorAll(".hero-tab");
+
+    tabs.forEach((btn, i) => {
+      if (i === index) {
+        btn.className = "hero-tab active inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-gold/15 px-3.5 py-1.5 text-[11px] font-bold text-gold transition";
+      } else {
+        btn.className = "hero-tab inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-semibold text-zinc-300 transition hover:border-gold/40";
+      }
+    });
+
+    content.style.opacity = "0";
+    setTimeout(() => {
+      document.getElementById("heroBadge").innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-gold animate-pulse"></span> ${heroSlides[index].badge}`;
+      document.getElementById("heroTitle").innerHTML = heroSlides[index].title;
+      document.getElementById("heroDesc").textContent = heroSlides[index].desc;
+      content.style.opacity = "1";
+    }, 180);
+
+    reiniciarTimerHero();
+  }
+
+  function reiniciarTimerHero() {
+    clearInterval(timerHero);
+    timerHero = setInterval(() => {
+      const proximo = (slideAtual + 1) % heroSlides.length;
+      mudarHeroSlide(proximo);
+    }, 5000);
+  }
+
+  reiniciarTimerHero();
+</script>
+
+
+</body>
+</html>[#151A26]', 'text-zinc-300', 'font-bold');
       botaoClicado.classList.add('border-amber-400', 'bg-amber-400/15', 'text-gold', 'font-extrabold');
     }
 
